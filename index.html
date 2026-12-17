@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="acid">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global &amp; Indian Recipe Hub — Veg &amp; Non-Veg World Cuisine Explorer</title>
+  <title>Global &amp; Indian Recipe Hub — Acid-Pop World Kitchen</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display & Inter -->
+
+  <!-- Google Fonts: Bricolage Grotesque, Space Grotesk & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'serif'],
+            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            cream: '#FAF8F5',
-            espresso: '#1C1917',
-            terracotta: {
-              50: '#FFF7ED',
-              100: '#FFEDD5',
-              500: '#EA580C',
-              600: '#C2410C',
-              700: '#9A3412',
-            },
-            veg: '#16A34A',
-            nonveg: '#DC2626',
+            paper: '#F6F4EC',
+            ink: '#111111',
+            limepop: '#D4FF00',
+            tangerine: '#FF4D00',
+            violetpop: '#8B5CF6',
+            hotpink: '#FF3EA5',
+            midnight: '#0D0D12',
+            midnightCard: '#171721',
           }
         }
       }
@@ -38,36 +38,137 @@
   </script>
 
   <style>
+    /* =========================================================================
+       THEME TOKENS (Acid Pop Light & Midnight Neon Dark)
+       ========================================================================= */
+    :root,
+    [data-theme="acid"] {
+      --bg-page: #F6F4EC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFECE0;
+      --text-main: #111111;
+      --text-muted: #4B4A45;
+      --border-ink: #111111;
+      --shadow-ink: #111111;
+      --accent-lime: #D4FF00;
+      --accent-orange: #FF4D00;
+      --accent-violet: #8B5CF6;
+      --accent-pink: #FF3EA5;
+      --grid-dot: rgba(17, 17, 17, 0.08);
+    }
+
+    [data-theme="midnight"] {
+      --bg-page: #0D0D12;
+      --bg-card: #171722;
+      --bg-subtle: #222233;
+      --text-main: #F8FAFC;
+      --text-muted: #A6AAB8;
+      --border-ink: #D4FF00;
+      --shadow-ink: #FF4D00;
+      --accent-lime: #D4FF00;
+      --accent-orange: #FF4D00;
+      --accent-violet: #A78BFA;
+      --accent-pink: #FF3EA5;
+      --grid-dot: rgba(212, 255, 0, 0.09);
+    }
+
     body {
-      background-color: #FAF8F5;
-      color: #1C1917;
-      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    /* Neo-Brutalist Surfaces & Tactile Press Effects */
+    .neo-box {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .neo-box-lg {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 6px 6px 0px var(--shadow-ink);
     }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+
+    .neo-btn {
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--shadow-ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
     }
+    .neo-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+    }
+    .neo-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--shadow-ink);
+    }
+
+    .neo-card {
+      background-color: var(--bg-card);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 5px 5px 0px var(--shadow-ink);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .neo-card:hover {
+      transform: translate(-3px, -4px);
+      box-shadow: 8px 9px 0px var(--shadow-ink);
+    }
+
+    .neo-input {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 2.5px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--shadow-ink);
+    }
+    .neo-input:focus {
+      outline: none;
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px var(--accent-orange);
+    }
+
+    .text-muted-var { color: var(--text-muted); }
+    .bg-subtle-var { background-color: var(--bg-subtle); }
+    .border-ink-var { border-color: var(--border-ink); }
+
+    /* Infinite Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Hide scrollbar for pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animations */
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-in { animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
 
     @keyframes shimmer {
       0% { background-position: -400px 0; }
       100% { background-position: 400px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, #ede9e3 25%, #f6f4f0 50%, #ede9e3 75%);
+      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-card) 50%, var(--bg-subtle) 75%);
       background-size: 800px 100%;
-      animation: shimmer 1.4s infinite linear;
+      animation: shimmer 1.3s infinite linear;
     }
 
     /* FSSAI-style Veg & Non-Veg Symbol */
@@ -81,36 +182,28 @@
       background: #ffffff;
       flex-shrink: 0;
     }
-    .diet-mark-veg {
-      border: 1.8px solid #16a34a;
-    }
+    .diet-mark-veg { border: 2px solid #16A34A; }
     .diet-mark-veg::after {
       content: '';
       width: 8px;
       height: 8px;
       border-radius: 9999px;
-      background: #16a34a;
+      background: #16A34A;
     }
-    .diet-mark-nonveg {
-      border: 1.8px solid #dc2626;
-    }
+    .diet-mark-nonveg { border: 2px solid #DC2626; }
     .diet-mark-nonveg::after {
       content: '';
       width: 0;
       height: 0;
       border-left: 4.5px solid transparent;
       border-right: 4.5px solid transparent;
-      border-bottom: 8px solid #dc2626;
+      border-bottom: 8px solid #DC2626;
     }
 
-    /* Print only the active recipe modal cleanly */
+    /* Clean Print Styles for Active Recipe Modal */
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      #recipeModalContent, #recipeModalContent * {
-        visibility: visible;
-      }
+      body * { visibility: hidden; }
+      #recipeModalContent, #recipeModalContent * { visibility: visible; }
       #recipeModalContent {
         position: absolute;
         left: 0;
@@ -121,111 +214,138 @@
         border: none !important;
         margin: 0 !important;
         padding: 0 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
       }
-      .no-print {
-        display: none !important;
-      }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-terracotta-100 selection:text-terracotta-700">
 
-  <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-      <!-- Row 1: Brand, Search, Actions -->
+<body class="min-h-screen flex flex-col antialiased selection:bg-limepop selection:text-ink">
+
+  <!-- Top Infinite Acid-Pop Marquee Ticker -->
+  <div class="marquee-wrap bg-ink text-limepop border-b-[2.5px] border-ink overflow-hidden py-2 select-none">
+    <div class="marquee-track font-mono text-xs font-bold tracking-wider uppercase">
+      <span class="px-4">🔥 LIVE GLOBAL &amp; INDIAN KITCHEN</span>
+      <span class="px-4 text-hotpink">•</span>
+      <span class="px-4 text-white">🟢 VEG &amp; 🔴 NON-VEG FSSAI LABELED</span>
+      <span class="px-4 text-tangerine">•</span>
+      <span class="px-4">⚡ AUTO-SYNCED WITH RECIPES.JSON + THEMEALDB</span>
+      <span class="px-4 text-hotpink">•</span>
+      <span class="px-4 text-white">🎲 SPIN SURPRISE ME</span>
+      <span class="px-4 text-tangerine">•</span>
+      <span class="px-4">⏱️ BUILT-IN STEP TIMERS &amp; COOK MODE</span>
+      <span class="px-4 text-hotpink">•</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="px-4">🔥 LIVE GLOBAL &amp; INDIAN KITCHEN</span>
+      <span class="px-4 text-hotpink">•</span>
+      <span class="px-4 text-white">🟢 VEG &amp; 🔴 NON-VEG FSSAI LABELED</span>
+      <span class="px-4 text-tangerine">•</span>
+      <span class="px-4">⚡ AUTO-SYNCED WITH RECIPES.JSON + THEMEALDB</span>
+      <span class="px-4 text-hotpink">•</span>
+      <span class="px-4 text-white">🎲 SPIN SURPRISE ME</span>
+      <span class="px-4 text-tangerine">•</span>
+      <span class="px-4">⏱️ BUILT-IN STEP TIMERS &amp; COOK MODE</span>
+      <span class="px-4 text-hotpink">•</span>
+    </div>
+  </div>
+
+  <!-- Sticky Neo-Brutalist Header -->
+  <header class="sticky top-0 z-30 border-b-[2.5px] border-ink-var backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <!-- Row 1: Brand + Search + Vibe/Fav/Spin Controls -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center justify-between gap-3">
-          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-2.5 text-left group">
-            <div class="w-10 h-10 rounded-xl bg-terracotta-600 text-white flex items-center justify-center shadow-sm group-hover:bg-terracotta-700 transition shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 0-2.5 1-2.5 2.5S10.5 8 12 8s2.5-1 2.5-2.5S13.5 3 12 3zM5 10h14l-1.2 8.2A2.5 2.5 0 0115.3 20H8.7a2.5 2.5 0 01-2.5-1.8L5 10zM3 10h18" />
-              </svg>
+          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-3 text-left group">
+            <div class="w-11 h-11 rounded-xl bg-tangerine text-white neo-btn flex items-center justify-center shrink-0 -rotate-3 group-hover:rotate-0 transition-transform">
+              <span class="text-2xl">🍜</span>
             </div>
             <div>
-              <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-espresso leading-none">Global &amp; Indian Recipe Hub</h1>
-              <div class="flex items-center gap-2 mt-1">
-                <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-500">
-                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                  Connecting to Live API...
+              <h1 class="font-display text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+                GLOBAL &amp; INDIAN <span class="px-1.5 py-0.5 rounded-md bg-limepop text-ink border-2 border-ink ml-0.5">HUB</span>
+              </h1>
+              <div class="flex items-center gap-2 mt-1.5">
+                <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-muted-var">
+                  <span class="w-2 h-2 rounded-full bg-tangerine animate-ping"></span>
+                  SYNCING LIVE API...
                 </span>
               </div>
             </div>
           </button>
 
-          <!-- Mobile Actions -->
-          <div class="flex lg:hidden items-center gap-1.5">
-            <button onclick="openSurpriseRecipe()" class="p-2.5 rounded-xl bg-terracotta-600 text-white text-xs font-semibold shadow-sm" title="Surprise Me">
-              🎲
+          <!-- Mobile Compact Actions -->
+          <div class="flex lg:hidden items-center gap-2">
+            <button onclick="toggleThemeVibe()" id="mobileThemeBtn" class="neo-btn px-2.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold" title="Switch Theme Vibe">
+              ☀️
             </button>
-            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-stone-200 bg-white text-xs font-semibold text-stone-700">
+            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white text-ink font-mono text-xs font-extrabold">
               <span>❤️</span>
               <span id="mobileFavCount">0</span>
             </button>
           </div>
         </div>
 
-        <!-- Live Search Bar -->
+        <!-- Live Search Bar with '/' Shortcut Hint -->
         <div class="flex-1 max-w-xl relative">
-          <svg class="w-5 h-5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-          </svg>
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔎</span>
           <input
             id="searchInput"
             type="text"
-            placeholder="Search any dish globally (e.g., Paneer, Biryani, Pasta, Tacos, Ramen)..."
-            class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-white border border-stone-200 text-sm text-espresso placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta-500/30 focus:border-terracotta-500 transition shadow-sm"
+            placeholder="Search Paneer, Biryani, Ramen, Tacos, Pasta..."
+            class="neo-input w-full pl-11 pr-16 py-2.5 rounded-xl text-sm font-medium placeholder:opacity-60"
           />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1" aria-label="Clear search">
+          <kbd id="searchShortcutHint" class="hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-subtle-var border border-ink-var text-muted-var pointer-events-none">/</kbd>
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-hotpink text-white border-2 border-ink font-bold text-xs flex items-center justify-center" aria-label="Clear search">
             ✕
           </button>
         </div>
 
         <!-- Desktop Action Buttons -->
-        <div class="hidden lg:flex items-center gap-2">
-          <button onclick="openSurpriseRecipe()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-sm font-semibold shadow-sm transition">
-            <span>🎲</span>
-            <span>Surprise Me</span>
+        <div class="hidden lg:flex items-center gap-2.5">
+          <button onclick="toggleThemeVibe()" id="desktopThemeBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold">
+            <span>☀️</span>
+            <span>Acid Pop</span>
           </button>
 
-          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-sm font-medium text-stone-700 hover:border-terracotta-500 transition shadow-sm">
+          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-ink text-xs font-bold">
             <span>❤️</span>
-            <span>Favorites</span>
-            <span id="desktopFavCount" class="px-1.5 py-0.5 text-xs rounded-full bg-stone-100 text-stone-700 font-semibold">0</span>
+            <span>Saved</span>
+            <span id="desktopFavCount" class="px-1.5 py-0.5 rounded-md bg-hotpink text-white font-mono text-[11px] font-extrabold border border-ink">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: Prominent Segmented Diet Filter (All / Veg / Non-Veg) + Quick (<30m) -->
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="inline-flex items-center bg-white p-1 rounded-xl border border-stone-200 shadow-sm" role="group" aria-label="Diet Filter">
+      <!-- Row 2: Segmented FSSAI Diet Filter + Quick (<30m) + Refresh -->
+      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="inline-flex items-center p-1 rounded-xl neo-box gap-1" role="group" aria-label="Diet Filter">
           <button id="dietBtnAll" onclick="setDietFilter('all')"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
             <span>All</span>
-            <span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-stone-100 text-stone-700">0</span>
+            <span id="countAll" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
           </button>
           <button id="dietBtnVeg" onclick="setDietFilter('veg')"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
             <span class="diet-mark diet-mark-veg"></span>
             <span>Veg Only</span>
-            <span id="countVeg" class="px-1.5 py-0.5 rounded-full text-[11px] bg-green-50 text-green-700">0</span>
+            <span id="countVeg" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
           </button>
           <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
             <span class="diet-mark diet-mark-nonveg"></span>
-            <span>Non-Veg Only</span>
-            <span id="countNonVeg" class="px-1.5 py-0.5 rounded-full text-[11px] bg-red-50 text-red-700">0</span>
+            <span>Non-Veg</span>
+            <span id="countNonVeg" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
           </button>
         </div>
 
         <div class="flex items-center gap-2">
           <button id="quickFilterBtn" onclick="toggleQuickFilter()"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-stone-700 hover:border-terracotta-500 transition shadow-sm">
+            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold">
             <span>⚡</span>
             <span>Quick (&lt;30m)</span>
           </button>
           <button onclick="refreshCurrentView()"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-stone-700 hover:border-terracotta-500 transition shadow-sm"
+            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetpop text-white text-xs sm:text-sm font-bold"
             title="Refresh Live Recipes">
             <span>🔄</span>
             <span class="hidden sm:inline">Refresh</span>
@@ -233,8 +353,8 @@
         </div>
       </div>
 
-      <!-- Row 3: Horizontal Scrollable Cuisine Selector Pills -->
-      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="cuisineTabs">
+      <!-- Row 3: Horizontally Scrollable Chunky Cuisine Pill Tabs -->
+      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="cuisineTabs">
         <!-- Populated dynamically -->
       </div>
     </div>
@@ -242,45 +362,74 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- Hero Banner -->
-    <section class="mb-6 rounded-2xl bg-gradient-to-r from-stone-900 via-stone-800 to-terracotta-700 text-white p-5 sm:p-7 shadow-md relative overflow-hidden">
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase text-amber-200 mb-2.5">
+
+    <!-- Asymmetric Neo-Brutalist Bento Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-8">
+      <!-- Left Main Bento Tile -->
+      <div class="lg:col-span-8 neo-box-lg rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-violetpop text-white">
+        <!-- Quirky Rotated Sticker Badges -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-limepop text-ink border-2 border-ink font-mono text-xs font-extrabold -rotate-2 shadow-[2px_2px_0_#111]">
+            ✨ FRESH DROPS
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-hotpink text-white border-2 border-ink font-mono text-xs font-extrabold rotate-1 shadow-[2px_2px_0_#111]">
+            📡 LIVE API + RECIPES.JSON
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white text-ink border-2 border-ink font-mono text-xs font-bold">
             <span class="diet-mark diet-mark-veg"></span>
             <span class="diet-mark diet-mark-nonveg"></span>
-            <span>All World Cuisines · Veg &amp; Non-Veg Labeled</span>
-          </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">
-            Exact Recipes &amp; Visuals Across Every Cuisine
-          </h2>
-          <p class="text-stone-200 text-sm mt-2 leading-relaxed">
-            28 curated Indian &amp; World Veg/Non-Veg classics merged live with TheMealDB API. Scale servings, convert Metric/Imperial units, run step timers, or launch Cook Mode.
-          </p>
+            FSSAI TAGGED
+          </span>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="px-4 py-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-center">
-            <div id="heroTotalCount" class="text-2xl font-bold text-white">--</div>
-            <div class="text-[11px] text-stone-200 uppercase tracking-wider">Matching</div>
-          </div>
-          <div class="px-4 py-3 rounded-xl bg-white/10 backdrop-blur-sm border border-white/15 text-center">
-            <div id="heroCuisineCount" class="text-2xl font-bold text-amber-300">--</div>
-            <div class="text-[11px] text-stone-200 uppercase tracking-wider">Cuisines</div>
-          </div>
+
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight">
+          COOK LOUD.<br />
+          <span class="text-limepop">GLOBAL &amp; INDIAN</span> CLASSICS.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-white/90 max-w-xl font-medium leading-relaxed">
+          28 hand-crafted Indian &amp; World Veg/Non-Veg staples merged live with TheMealDB &amp; your auto-updated <code class="font-mono bg-ink/30 px-1.5 py-0.5 rounded">recipes.json</code>. Scale servings, flip Metric/Imperial, and launch Cook Mode.
+        </p>
+      </div>
+
+      <!-- Right Stacked Bento Tiles -->
+      <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-2 gap-4">
+        <!-- Stat Tile 1: Matching Recipes -->
+        <div class="neo-box rounded-3xl p-4 sm:p-5 bg-limepop text-ink flex flex-col justify-between">
+          <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider opacity-80">Matching Dishes</span>
+          <div id="heroTotalCount" class="font-display text-4xl sm:text-5xl font-extrabold mt-2">--</div>
+          <span class="font-mono text-[11px] font-bold mt-1">READY TO COOK</span>
         </div>
+
+        <!-- Stat Tile 2: World Cuisines -->
+        <div class="neo-box rounded-3xl p-4 sm:p-5 bg-hotpink text-white flex flex-col justify-between">
+          <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider opacity-90">World Cuisines</span>
+          <div id="heroCuisineCount" class="font-display text-4xl sm:text-5xl font-extrabold mt-2">--</div>
+          <span class="font-mono text-[11px] font-bold mt-1">COUNTRIES LIVE</span>
+        </div>
+
+        <!-- Big Funky Spin Button Tile -->
+        <button onclick="openSurpriseRecipe()"
+          class="col-span-2 neo-btn rounded-3xl p-4 sm:p-5 bg-tangerine text-white flex items-center justify-between gap-3 text-left group">
+          <div>
+            <div class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-limepop">Can't Decide?</div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">Spin a Random Dish</div>
+          </div>
+          <span class="text-4xl group-hover:rotate-180 transition-transform duration-300">🎲</span>
+        </button>
       </div>
     </section>
 
-    <!-- Live Result Count Banner -->
+    <!-- Live Section Heading & Veg/Non-Veg Breakdown Pill -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
       <div>
-        <h3 id="sectionTitle" class="font-serif text-xl sm:text-2xl font-bold text-espresso">🌍 All Cuisines</h3>
-        <p id="sectionSubtitle" class="text-xs sm:text-sm text-stone-500 mt-0.5">Loading curated &amp; live recipes...</p>
+        <h3 id="sectionTitle" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">🌍 All World Cuisines</h3>
+        <p id="sectionSubtitle" class="text-xs sm:text-sm text-muted-var font-medium mt-0.5">Syncing curated classics, recipes.json &amp; live API...</p>
       </div>
-      <div id="liveBreakdownBadge" class="inline-flex items-center gap-3 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-700 shadow-sm">
-        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span> Veg</span>
-        <span class="text-stone-300">|</span>
-        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span> Non-Veg</span>
+
+      <div class="neo-box inline-flex items-center gap-3 px-4 py-2 rounded-xl font-mono text-xs font-extrabold">
+        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span> VEG</span>
+        <span class="opacity-30">|</span>
+        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span> NON-VEG</span>
       </div>
     </div>
 
@@ -290,45 +439,45 @@
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16 px-4">
-      <div class="text-5xl mb-3">🍽️</div>
-      <h3 class="font-serif text-2xl font-bold text-espresso">No matching recipes found</h3>
-      <p class="text-stone-500 text-sm mt-1 max-w-md mx-auto">Try switching the Veg/Non-Veg filter to "All", clearing the Quick filter, or exploring All Cuisines.</p>
-      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-terracotta-600 text-white text-sm font-semibold hover:bg-terracotta-700 transition shadow-sm">
-        Reset All Filters
+    <div id="emptyState" class="hidden neo-box-lg rounded-3xl text-center py-14 px-6 max-w-lg mx-auto my-8">
+      <div class="text-6xl mb-3">🍽️</div>
+      <h3 class="font-display text-2xl font-extrabold">No matching recipes found</h3>
+      <p class="text-muted-var text-sm mt-2">Try switching the Diet filter to "All", turning off Quick (&lt;30m), or jumping back to All Cuisines.</p>
+      <button onclick="resetAllFilters()" class="mt-5 neo-btn px-6 py-3 rounded-xl bg-limepop text-ink font-display text-sm font-extrabold">
+        🔄 Reset All Filters
       </button>
     </div>
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-espresso text-white text-sm font-medium shadow-xl">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-ink text-limepop border-2 border-limepop font-mono text-xs sm:text-sm font-extrabold shadow-[4px_4px_0_#FF4D00]">
   </div>
 
   <!-- Recipe Detail Modal -->
-  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-stone-950/65 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
+  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-2 sm:p-5">
     <div class="min-h-full flex items-start justify-center">
-      <div id="recipeModalContent" class="bg-white w-full max-w-4xl sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-in my-0 sm:my-4 relative">
+      <div id="recipeModalContent" class="neo-box-lg w-full max-w-4xl rounded-3xl overflow-hidden animate-pop-in my-2 sm:my-4 relative">
         <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
   <!-- Full-Screen Distraction-Free Cook Mode -->
-  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-stone-950 text-white flex flex-col">
+  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-midnight text-white flex flex-col">
     <!-- Populated dynamically -->
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-stone-200 bg-white mt-12 py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-      <p><span class="font-serif font-bold text-espresso text-sm">Global &amp; Indian Recipe Hub</span> · Powered by TheMealDB Live API &amp; Curated World Kitchen</p>
-      <p>GitHub Pages Ready · Optional <code class="bg-stone-100 px-1.5 py-0.5 rounded">./recipes.json</code> supported</p>
+  <footer class="border-t-[2.5px] border-ink-var mt-14 py-6" style="background-color: var(--bg-card);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-muted-var">
+      <p><span class="font-display font-extrabold text-sm" style="color: var(--text-main);">GLOBAL &amp; INDIAN RECIPE HUB</span> · Acid-Pop Bento Edition</p>
+      <p>GitHub Pages Ready · Live TheMealDB + <code class="px-1.5 py-0.5 rounded bg-subtle-var border border-ink-var">./recipes.json</code></p>
     </div>
   </footer>
 
   <script>
     /* =========================================================================
-       1. CONSTANTS, FLAGS & DIET CLASSIFICATION ENGINE
+       1. CONSTANTS, FLAGS & FSSAI DIET CLASSIFICATION ENGINE
        ========================================================================= */
     const API_BASE = 'https://www.themealdb.com/api/json/v1/1';
 
@@ -359,12 +508,8 @@
       'bone broth', 'chicken stock', 'beef stock', 'chicken broth', 'beef broth'
     ];
 
-    // Official Vegetarian & Vegan MealDB IDs populated on startup
     const vegMealIds = new Set();
 
-    /**
-     * Accurately classifies any recipe as Veg (true) or Non-Veg (false).
-     */
     function classifyDiet(mealName = '', category = '', ingredients = [], idMeal = '', explicitIsVeg = undefined) {
       if (typeof explicitIsVeg === 'boolean') return explicitIsVeg;
       if (idMeal && vegMealIds.has(String(idMeal))) return true;
@@ -373,17 +518,14 @@
       if (NON_VEG_CATEGORIES.has(catLower)) return false;
 
       const titleLower = (mealName || '').toLowerCase();
-      // Check title for explicit non-veg keywords (word-boundary safe)
       for (const kw of NON_VEG_KEYWORDS) {
         const regex = new RegExp(`\\b${kw.replace(/\s+/g, '\\s+')}\\b`, 'i');
         if (regex.test(titleLower)) {
-          // Exception: "eggplant" is veg
           if (kw === 'egg' && /\beggplant\b/i.test(titleLower)) continue;
           return false;
         }
       }
 
-      // Check ingredients if available
       if (Array.isArray(ingredients) && ingredients.length > 0) {
         const ingText = ingredients.map(i => (typeof i === 'string' ? i : i.item || '')).join(' ').toLowerCase();
         for (const kw of NON_VEG_KEYWORDS) {
@@ -400,30 +542,26 @@
         return true;
       }
 
-      // Default conservative fallback for unclassified meat-heavy API dishes
       return false;
     }
 
-    /**
-     * Generates the FSSAI-style Veg or Non-Veg badge HTML.
-     */
-    function renderDietBadge(isVeg, compact = false) {
+    function renderDietBadge(isVeg) {
       if (isVeg) {
         return `
-          <span class="inline-flex items-center gap-1.5 ${compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]'} rounded-lg bg-white/95 backdrop-blur-sm border border-green-600/30 text-green-700 font-bold tracking-wide shadow-sm">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-green-700 font-mono text-[11px] font-extrabold shadow-[2px_2px_0_#111]">
             <span class="diet-mark diet-mark-veg"></span>
             <span>VEG</span>
           </span>`;
       }
       return `
-        <span class="inline-flex items-center gap-1.5 ${compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]'} rounded-lg bg-white/95 backdrop-blur-sm border border-red-600/30 text-red-700 font-bold tracking-wide shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-red-600 font-mono text-[11px] font-extrabold shadow-[2px_2px_0_#111]">
           <span class="diet-mark diet-mark-nonveg"></span>
           <span>NON-VEG</span>
         </span>`;
     }
 
     /* =========================================================================
-       2. 28 CURATED GLOBAL & INDIAN VEG / NON-VEG RECIPES
+       2. 28 CURATED INDIAN & WORLD VEG / NON-VEG RECIPES
        ========================================================================= */
     const CURATED_RECIPES = [
       // ==================== INDIAN VEG (11) ====================
@@ -432,7 +570,7 @@
         title: 'Kolhapuri / Puneri Misal Pav', cuisine: 'Indian', region: 'Maharashtra',
         category: 'Street Food', prepMin: 15, cookMin: 25, servings: 4, calories: 420,
         image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80',
-        palette: ['#DC2626', '#F59E0B', '#7F1D1D'],
+        palette: ['#FF4D00', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+maharashtrian+misal+pav+recipe',
         ingredients: [
           { amount: 250, unit: 'g', item: 'Sprouted matki (moth beans)' },
@@ -460,7 +598,7 @@
         title: 'Smoky Paneer Tikka Masala', cuisine: 'Indian', region: 'North India',
         category: 'Curry', prepMin: 20, cookMin: 25, servings: 4, calories: 480,
         image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
-        palette: ['#EA580C', '#FDE68A', '#9A3412'],
+        palette: ['#FF4D00', '#FDE68A', '#8B5CF6'],
         youtube: 'https://www.youtube.com/results?search_query=restaurant+paneer+tikka+masala+recipe',
         ingredients: [
           { amount: 350, unit: 'g', item: 'Fresh paneer, cut into 1-inch cubes' },
@@ -484,7 +622,7 @@
         title: 'Crispy South Indian Masala Dosa', cuisine: 'Indian', region: 'South India',
         category: 'Breakfast', prepMin: 15, cookMin: 20, servings: 4, calories: 360,
         image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
-        palette: ['#B45309', '#FDE68A', '#15803D'],
+        palette: ['#D4FF00', '#FF4D00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=crispy+hotel+masala+dosa+recipe',
         ingredients: [
           { amount: 600, unit: 'ml', item: 'Fermented rice & urad dal dosa batter' },
@@ -506,7 +644,7 @@
         title: 'Punjabi Chole Bhature', cuisine: 'Indian', region: 'Punjab',
         category: 'North Indian', prepMin: 25, cookMin: 35, servings: 4, calories: 590,
         image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=900&q=80',
-        palette: ['#78350F', '#FDE68A', '#451A03'],
+        palette: ['#8B5CF6', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=delhi+style+chole+bhature+recipe',
         ingredients: [
           { amount: 300, unit: 'g', item: 'Kabuli chana (chickpeas), soaked overnight' },
@@ -528,7 +666,7 @@
         title: 'Slow-Simmered Dal Makhani', cuisine: 'Indian', region: 'Punjab',
         category: 'Lentil Curry', prepMin: 15, cookMin: 55, servings: 4, calories: 440,
         image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
-        palette: ['#7C2D12', '#FDBA74', '#451A03'],
+        palette: ['#FF3EA5', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=restaurant+dal+makhani+recipe',
         ingredients: [
           { amount: 200, unit: 'g', item: 'Whole black urad dal, soaked overnight' },
@@ -550,7 +688,7 @@
         title: 'Emerald Palak Paneer', cuisine: 'Indian', region: 'North India',
         category: 'Curry', prepMin: 10, cookMin: 18, servings: 4, calories: 380,
         image: 'https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=900&q=80',
-        palette: ['#15803D', '#DCFCE7', '#065F46'],
+        palette: ['#16A34A', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=dhaba+palak+paneer+recipe',
         ingredients: [
           { amount: 400, unit: 'g', item: 'Fresh baby spinach leaves' },
@@ -571,7 +709,7 @@
         title: 'Mumbai Chowpatty Pav Bhaji', cuisine: 'Indian', region: 'Maharashtra',
         category: 'Street Food', prepMin: 15, cookMin: 25, servings: 4, calories: 470,
         image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80',
-        palette: ['#DC2626', '#FBBF24', '#991B1B'],
+        palette: ['#FF4D00', '#FF3EA5', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=mumbai+street+pav+bhaji+recipe',
         ingredients: [
           { amount: 450, unit: 'g', item: 'Potatoes, cauliflower & green peas (boiled)' },
@@ -593,7 +731,7 @@
         title: 'Mumbai Style Vada Pav', cuisine: 'Indian', region: 'Maharashtra',
         category: 'Street Food', prepMin: 12, cookMin: 15, servings: 4, calories: 390,
         image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
-        palette: ['#CA8A04', '#FEF08A', '#DC2626'],
+        palette: ['#D4FF00', '#FF4D00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=mumbai+vada+pav+recipe',
         ingredients: [
           { amount: 500, unit: 'g', item: 'Boiled & mashed potatoes' },
@@ -614,7 +752,7 @@
         title: 'Maharashtrian Puran Poli', cuisine: 'Indian', region: 'Maharashtra',
         category: 'Festive Sweet', prepMin: 25, cookMin: 30, servings: 5, calories: 340,
         image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D97706', '#FEF3C7', '#92400E'],
+        palette: ['#F59E0B', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=maharashtrian+puran+poli+recipe',
         ingredients: [
           { amount: 200, unit: 'g', item: 'Chana dal, soaked 2 hours' },
@@ -634,7 +772,7 @@
         title: 'Spongy Gujarati Khaman Dhokla', cuisine: 'Indian', region: 'Gujarat',
         category: 'Snack', prepMin: 10, cookMin: 18, servings: 4, calories: 230,
         image: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80',
-        palette: ['#EAB308', '#FEF9C3', '#15803D'],
+        palette: ['#D4FF00', '#16A34A', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=soft+spongy+khaman+dhokla+recipe',
         ingredients: [
           { amount: 180, unit: 'g', item: 'Fine besan (gram flour), sifted' },
@@ -654,7 +792,7 @@
         title: 'Royal Veg Dum Biryani', cuisine: 'Indian', region: 'Hyderabad',
         category: 'Rice', prepMin: 25, cookMin: 35, servings: 4, calories: 460,
         image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D97706', '#16A34A', '#78350F'],
+        palette: ['#8B5CF6', '#D4FF00', '#16A34A'],
         youtube: 'https://www.youtube.com/results?search_query=hyderabadi+veg+dum+biryani+recipe',
         ingredients: [
           { amount: 350, unit: 'g', item: 'Aged basmati rice, soaked 30 min' },
@@ -677,7 +815,7 @@
         title: 'Old Delhi Butter Chicken (Murgh Makhani)', cuisine: 'Indian', region: 'North India',
         category: 'Chicken', prepMin: 20, cookMin: 30, servings: 4, calories: 560,
         image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
-        palette: ['#C2410C', '#FDBA74', '#7C2D12'],
+        palette: ['#FF4D00', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+butter+chicken+recipe',
         ingredients: [
           { amount: 700, unit: 'g', item: 'Boneless chicken thighs, cubed' },
@@ -700,7 +838,7 @@
         title: 'Hyderabadi Chicken Dum Biryani', cuisine: 'Indian', region: 'Hyderabad',
         category: 'Chicken', prepMin: 30, cookMin: 40, servings: 5, calories: 640,
         image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D97706', '#FEF3C7', '#78350F'],
+        palette: ['#FF4D00', '#8B5CF6', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=hyderabadi+chicken+dum+biryani+recipe',
         ingredients: [
           { amount: 750, unit: 'g', item: 'Bone-in chicken pieces' },
@@ -721,7 +859,7 @@
         title: 'Kashmiri Mutton Rogan Josh', cuisine: 'Indian', region: 'Kashmir',
         category: 'Lamb', prepMin: 20, cookMin: 60, servings: 4, calories: 610,
         image: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80',
-        palette: ['#991B1B', '#FCA5A5', '#450A0A'],
+        palette: ['#DC2626', '#FF3EA5', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+kashmiri+mutton+rogan+josh+recipe',
         ingredients: [
           { amount: 750, unit: 'g', item: 'Bone-in mutton / lamb shoulder pieces' },
@@ -743,7 +881,7 @@
         title: 'Goan Coconut Fish Curry', cuisine: 'Indian', region: 'Goa',
         category: 'Seafood', prepMin: 15, cookMin: 20, servings: 4, calories: 410,
         image: 'https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#EA580C', '#FDE047', '#7C2D12'],
+        palette: ['#FF4D00', '#D4FF00', '#8B5CF6'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+goan+fish+curry+recipe',
         ingredients: [
           { amount: 600, unit: 'g', item: 'Kingfish (Surmai) or Pomfret steaks' },
@@ -765,7 +903,7 @@
         title: 'Fiery Chicken Chettinad', cuisine: 'Indian', region: 'Tamil Nadu',
         category: 'Chicken', prepMin: 20, cookMin: 30, servings: 4, calories: 490,
         image: 'https://images.unsplash.com/photo-1610057099443-fde8c8d50f9b?auto=format&fit=crop&w=900&q=80',
-        palette: ['#B91C1C', '#F59E0B', '#450A0A'],
+        palette: ['#FF3EA5', '#FF4D00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+chicken+chettinad+recipe',
         ingredients: [
           { amount: 700, unit: 'g', item: 'Bone-in chicken, curry cut' },
@@ -789,7 +927,7 @@
         title: 'Neapolitan Margherita Pizza', cuisine: 'Italian', region: 'Naples',
         category: 'Vegetarian', prepMin: 15, cookMin: 12, servings: 2, calories: 580,
         image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
-        palette: ['#DC2626', '#FEF9C3', '#16A34A'],
+        palette: ['#FF4D00', '#D4FF00', '#16A34A'],
         youtube: 'https://www.youtube.com/results?search_query=neapolitan+margherita+pizza+recipe',
         ingredients: [
           { amount: 300, unit: 'g', item: 'Pizza dough ball (00 flour, proofed)' },
@@ -810,7 +948,7 @@
         title: 'Crispy Tofu Veg Pad Thai', cuisine: 'Thai', region: 'Bangkok',
         category: 'Vegetarian', prepMin: 15, cookMin: 12, servings: 2, calories: 490,
         image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D97706', '#FEF3C7', '#16A34A'],
+        palette: ['#8B5CF6', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+vegetarian+pad+thai+recipe',
         ingredients: [
           { amount: 200, unit: 'g', item: 'Flat rice noodles, soaked in warm water' },
@@ -831,7 +969,7 @@
         title: 'Sichuan Veg Mapo Tofu', cuisine: 'Chinese', region: 'Sichuan',
         category: 'Vegetarian', prepMin: 10, cookMin: 15, servings: 3, calories: 340,
         image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=80',
-        palette: ['#DC2626', '#FDE68A', '#7F1D1D'],
+        palette: ['#FF4D00', '#FF3EA5', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=vegan+sichuan+mapo+tofu+recipe',
         ingredients: [
           { amount: 400, unit: 'g', item: 'Silken or soft tofu, cut into cubes' },
@@ -852,7 +990,7 @@
         title: 'Guacamole & Spiced Black Bean Tacos', cuisine: 'Mexican', region: 'Oaxaca',
         category: 'Vegetarian', prepMin: 12, cookMin: 12, servings: 4, calories: 390,
         image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=80',
-        palette: ['#16A34A', '#FDE047', '#9A3412'],
+        palette: ['#16A34A', '#D4FF00', '#FF4D00'],
         youtube: 'https://www.youtube.com/results?search_query=black+bean+guacamole+tacos+recipe',
         ingredients: [
           { amount: 8, unit: 'pcs', item: 'Warm corn tortillas' },
@@ -872,7 +1010,7 @@
         title: 'Vegetable Tempura Udon', cuisine: 'Japanese', region: 'Kyoto',
         category: 'Vegetarian', prepMin: 15, cookMin: 15, servings: 2, calories: 470,
         image: 'https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=900&q=80',
-        palette: ['#92400E', '#FEF3C7', '#16A34A'],
+        palette: ['#8B5CF6', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=vegetarian+tempura+udon+recipe',
         ingredients: [
           { amount: 400, unit: 'g', item: 'Fresh thick udon noodles' },
@@ -891,7 +1029,7 @@
         title: 'Crispy Falafel Mezze Bowl', cuisine: 'Greek', region: 'Mediterranean',
         category: 'Vegetarian', prepMin: 15, cookMin: 15, servings: 4, calories: 450,
         image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
-        palette: ['#15803D', '#FEF3C7', '#B45309'],
+        palette: ['#16A34A', '#D4FF00', '#8B5CF6'],
         youtube: 'https://www.youtube.com/results?search_query=crispy+herb+falafel+mezze+bowl+recipe',
         ingredients: [
           { amount: 250, unit: 'g', item: 'Dried chickpeas, soaked overnight (not canned)' },
@@ -913,7 +1051,7 @@
         title: 'Creamy Chicken Alfredo Pasta', cuisine: 'Italian', region: 'Rome',
         category: 'Chicken', prepMin: 10, cookMin: 18, servings: 4, calories: 670,
         image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D97706', '#FEF9C3', '#78350F'],
+        palette: ['#D4FF00', '#8B5CF6', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=creamy+chicken+alfredo+fettuccine+recipe',
         ingredients: [
           { amount: 350, unit: 'g', item: 'Fettuccine pasta' },
@@ -934,7 +1072,7 @@
         title: 'Sichuan Kung Pao Chicken', cuisine: 'Chinese', region: 'Sichuan',
         category: 'Chicken', prepMin: 12, cookMin: 12, servings: 3, calories: 480,
         image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#B91C1C', '#F59E0B', '#450A0A'],
+        palette: ['#FF4D00', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+kung+pao+chicken+recipe',
         ingredients: [
           { amount: 500, unit: 'g', item: 'Boneless chicken thighs, diced' },
@@ -954,7 +1092,7 @@
         title: 'Crispy Beef Birria Tacos (Quesabirria)', cuisine: 'Mexican', region: 'Jalisco',
         category: 'Beef', prepMin: 20, cookMin: 90, servings: 5, calories: 630,
         image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=900&q=80',
-        palette: ['#991B1B', '#F59E0B', '#450A0A'],
+        palette: ['#FF3EA5', '#FF4D00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+beef+birria+tacos+consomme+recipe',
         ingredients: [
           { amount: 800, unit: 'g', item: 'Beef chuck roast, cubed' },
@@ -974,7 +1112,7 @@
         title: 'Thai Green Chicken Curry', cuisine: 'Thai', region: 'Central Thailand',
         category: 'Chicken', prepMin: 10, cookMin: 18, servings: 4, calories: 510,
         image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=900&q=80',
-        palette: ['#15803D', '#DCFCE7', '#065F46'],
+        palette: ['#16A34A', '#D4FF00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=authentic+thai+green+chicken+curry+recipe',
         ingredients: [
           { amount: 550, unit: 'g', item: 'Boneless chicken thighs, sliced' },
@@ -994,7 +1132,7 @@
         title: 'Glazed Chicken Teriyaki Donburi', cuisine: 'Japanese', region: 'Tokyo',
         category: 'Chicken', prepMin: 10, cookMin: 15, servings: 2, calories: 540,
         image: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=900&q=80',
-        palette: ['#78350F', '#FDE68A', '#1C1917'],
+        palette: ['#8B5CF6', '#FF4D00', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=japanese+chicken+teriyaki+donburi+recipe',
         ingredients: [
           { amount: 400, unit: 'g', item: 'Skin-on boneless chicken thighs' },
@@ -1013,7 +1151,7 @@
         title: 'Classic Double Smash Burger', cuisine: 'American', region: 'Midwest',
         category: 'Beef', prepMin: 8, cookMin: 10, servings: 2, calories: 690,
         image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
-        palette: ['#B45309', '#FDE047', '#7F1D1D'],
+        palette: ['#FF4D00', '#D4FF00', '#FF3EA5'],
         youtube: 'https://www.youtube.com/results?search_query=classic+crispy+double+smash+burger+recipe',
         ingredients: [
           { amount: 360, unit: 'g', item: '80/20 ground beef, rolled into 4 loose balls' },
@@ -1031,9 +1169,10 @@
     ];
 
     /* =========================================================================
-       3. APPLICATION STATE
+       3. APPLICATION STATE & THEME VIBE
        ========================================================================= */
     const state = {
+      theme: localStorage.getItem('global_hub_theme_v3') || 'acid', // 'acid' | 'midnight'
       areas: [],
       activeCuisine: 'All Cuisines',
       dietFilter: 'all',          // 'all' | 'veg' | 'nonveg'
@@ -1042,37 +1181,58 @@
       searchQuery: '',
       apiConnected: false,
       customRecipes: [],
-      rawPool: [],                // Unfiltered recipes for current cuisine/search
-      displayedRecipes: [],       // Filtered recipes currently rendered
+      rawPool: [],
+      displayedRecipes: [],
       mealCache: {},
       favorites: JSON.parse(localStorage.getItem('global_indian_hub_favs_v2') || '[]'),
       activeRecipe: null,
       servings: 4,
-      unitSystem: 'metric',       // 'metric' | 'imperial'
+      unitSystem: 'metric',
       checkedIngredients: {},
-      activeTimers: {},           // stepIdx -> { remainingSec, intervalId, running }
+      activeTimers: {},
       cookStepIdx: 0
     };
 
+    function applyThemeVibe() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      localStorage.setItem('global_hub_theme_v3', state.theme);
+      const isDark = state.theme === 'midnight';
+      const desktopBtn = document.getElementById('desktopThemeBtn');
+      const mobileBtn = document.getElementById('mobileThemeBtn');
+      if (desktopBtn) {
+        desktopBtn.innerHTML = isDark ? '<span>🌙</span><span>Midnight Neon</span>' : '<span>☀️</span><span>Acid Pop</span>';
+        desktopBtn.className = isDark
+          ? 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetpop text-white font-mono text-xs font-extrabold'
+          : 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold';
+      }
+      if (mobileBtn) {
+        mobileBtn.textContent = isDark ? '🌙' : '☀️';
+        mobileBtn.className = isDark
+          ? 'neo-btn px-2.5 py-2 rounded-xl bg-violetpop text-white font-mono text-xs font-extrabold'
+          : 'neo-btn px-2.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold';
+      }
+    }
+
+    function toggleThemeVibe() {
+      state.theme = state.theme === 'acid' ? 'midnight' : 'acid';
+      applyThemeVibe();
+      showToast(state.theme === 'midnight' ? '🌙 Midnight Neon mode ON' : '☀️ Acid Pop mode ON');
+    }
+
     /* =========================================================================
-       4. SVG FALLBACK GENERATOR & WEB AUDIO CHIME
+       4. COLORFUL SVG FALLBACK GENERATOR & WEB AUDIO CHIME
        ========================================================================= */
     function generateDishFallbackSVG(title, cuisine, palette) {
-      const [c1, c2, c3] = palette || ['#C2410C', '#FDE68A', '#1C1917'];
+      const [c1, c2, c3] = palette || ['#8B5CF6', '#D4FF00', '#111111'];
       const flag = AREA_FLAGS[cuisine] || '🍽️';
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${c1}" />
-              <stop offset="100%" stop-color="${c3}" />
-            </linearGradient>
-          </defs>
-          <rect width="600" height="400" fill="url(#g)"/>
-          <circle cx="300" cy="195" r="120" fill="#FAF8F5" opacity="0.95"/>
-          <circle cx="300" cy="195" r="95" fill="${c2}" opacity="0.88"/>
-          <circle cx="300" cy="195" r="68" fill="${c1}" opacity="0.9"/>
-          <text x="300" y="362" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${flag} ${cuisine || 'World'} Cuisine</text>
+          <rect width="600" height="400" fill="${c1}"/>
+          <circle cx="300" cy="185" r="118" fill="${c3}"/>
+          <circle cx="294" cy="179" r="115" fill="#F6F4EC" stroke="${c3}" stroke-width="6"/>
+          <circle cx="294" cy="179" r="78" fill="${c2}" stroke="${c3}" stroke-width="5"/>
+          <rect x="130" y="325" width="340" height="46" rx="12" fill="${c2}" stroke="${c3}" stroke-width="5"/>
+          <text x="300" y="356" font-family="monospace" font-size="20" font-weight="bold" fill="${c3}" text-anchor="middle">${flag} ${(cuisine || 'WORLD').toUpperCase()} KITCHEN</text>
         </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
@@ -1087,17 +1247,17 @@
     function playTimerChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
+          osc.type = 'triangle';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.5);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.16);
-          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.45);
         });
       } catch (_) {}
     }
@@ -1123,7 +1283,7 @@
             isVeg: classifyDiet(r.title, r.category, r.ingredients, '', r.isVeg),
             title: r.title || 'Custom Recipe',
             cuisine: r.cuisine || 'Indian',
-            region: r.region || 'Community',
+            region: r.region || r.cuisine || 'Community',
             category: r.category || 'Custom',
             prepMin: r.prepMin || 15,
             cookMin: r.cookMin || 25,
@@ -1138,7 +1298,6 @@
       } catch (_) {}
     }
 
-    // Parse a TheMealDB measure string into numeric amount + unit when possible for scaling
     function parseMeasure(str) {
       const clean = (str || '').trim();
       const match = clean.match(/^(\d+(?:\.\d+)?|\d+\/\d+)\s*(g|kg|ml|l|oz|lb|cup|cups|tbsp|tsp|pcs)?(.*)$/i);
@@ -1206,24 +1365,25 @@
     function updateApiStatusBadge(connected) {
       state.apiConnected = connected;
       const el = document.getElementById('apiStatusBadge');
+      const customNote = state.customRecipes.length ? ` + ${state.customRecipes.length} JSON` : '';
       if (connected) {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-600"></span><span class="text-green-700">Live API Connected</span>`;
+        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-green-500 border border-ink"></span><span class="text-green-600 dark:text-limepop">LIVE API${customNote}</span>`;
       } else {
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span class="text-amber-700">Curated Offline Mode</span>`;
+        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-tangerine border border-ink"></span><span class="text-tangerine">CURATED MODE${customNote}</span>`;
       }
     }
 
     /* =========================================================================
-       6. INITIALIZATION (Fetch Veg/Vegan IDs + All World Cuisines)
+       6. INITIALIZATION
        ========================================================================= */
     async function initApp() {
+      applyThemeVibe();
       renderSkeletons(8);
       updateFavUI();
       updateDietFilterButtons();
       await loadCustomRecipesJSON();
 
       try {
-        // Fetch Vegetarian & Vegan official IDs + All World Areas in parallel
         const [vegRes, veganRes, areasRes] = await Promise.all([
           fetchJSON(`${API_BASE}/filter.php?c=Vegetarian`).catch(() => ({ meals: [] })),
           fetchJSON(`${API_BASE}/filter.php?c=Vegan`).catch(() => ({ meals: [] })),
@@ -1267,10 +1427,10 @@
         const active = !state.showingFavorites && !state.searchQuery && state.activeCuisine === t.id;
         return `
           <button onclick="selectCuisine('${t.id}')"
-            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition border ${
+            class="shrink-0 neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${
               active
-                ? 'bg-espresso text-white border-espresso shadow-sm'
-                : 'bg-white text-stone-700 border-stone-200 hover:border-terracotta-500 hover:text-terracotta-700'
+                ? 'bg-limepop text-ink'
+                : 'bg-white text-ink hover:bg-limepop/40'
             }">
             <span>${t.icon}</span>
             <span>${t.label}</span>
@@ -1279,13 +1439,13 @@
     }
 
     /* =========================================================================
-       7. LOADING & FILTERING RECIPES (All Cuisines + Diet + Quick + Search)
+       7. LOADING & FILTERING RECIPES
        ========================================================================= */
     function deduplicateRecipes(list) {
       const seen = new Set();
       return list.filter(r => {
-        const key = r.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (seen.has(key)) return false;
+        const key = (r.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!key || seen.has(key)) return false;
         seen.add(key);
         return true;
       });
@@ -1297,6 +1457,7 @@
       state.searchQuery = '';
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('searchShortcutHint').classList.remove('hidden');
       updateFavUI();
       renderCuisineTabs();
       renderSkeletons(8);
@@ -1306,7 +1467,7 @@
 
       if (cuisine === 'All Cuisines') {
         titleEl.textContent = '🌍 All World Cuisines';
-        subEl.textContent = 'All 28 curated Veg & Non-Veg classics + live dishes from India, Italy, China, Mexico, Thailand & Japan';
+        subEl.textContent = 'Curated Veg & Non-Veg classics + recipes.json + live TheMealDB drops';
 
         const fetchAreas = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese'];
         let apiList = [];
@@ -1320,7 +1481,6 @@
             )
           ]);
 
-          // Include live vegetarian dishes
           (vegApi.meals || []).slice(0, 8).forEach(m => {
             vegMealIds.add(String(m.idMeal));
             apiList.push({
@@ -1336,7 +1496,6 @@
             });
           });
 
-          // Include live dishes from each major world cuisine
           areaResults.forEach(({ area, meals }) => {
             meals.slice(0, 5).forEach(m => {
               apiList.push({
@@ -1362,7 +1521,7 @@
 
       const flag = AREA_FLAGS[cuisine] || '🍽️';
       titleEl.textContent = `${flag} ${cuisine} Cuisine`;
-      subEl.textContent = `Curated Veg & Non-Veg ${cuisine} specialties merged with live TheMealDB dishes`;
+      subEl.textContent = `Curated Veg & Non-Veg ${cuisine} dishes merged with live API & recipes.json`;
 
       let apiMeals = [];
       try {
@@ -1384,7 +1543,7 @@
       }
 
       const localMatches = [...state.customRecipes, ...CURATED_RECIPES].filter(
-        r => r.cuisine.toLowerCase() === cuisine.toLowerCase()
+        r => (r.cuisine || '').toLowerCase() === cuisine.toLowerCase()
       );
 
       state.rawPool = deduplicateRecipes([...localMatches, ...apiMeals]);
@@ -1395,6 +1554,7 @@
       const q = query.trim();
       state.searchQuery = q;
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+      document.getElementById('searchShortcutHint').classList.toggle('hidden', !!q);
 
       if (!q) {
         selectCuisine(state.activeCuisine);
@@ -1406,15 +1566,15 @@
       renderCuisineTabs();
       renderSkeletons(6);
 
-      document.getElementById('sectionTitle').textContent = `🔍 Search: "${q}"`;
-      document.getElementById('sectionSubtitle').textContent = 'Searching curated Veg/Non-Veg recipes & live global API';
+      document.getElementById('sectionTitle').textContent = `🔎 Search: "${q}"`;
+      document.getElementById('sectionSubtitle').textContent = 'Scanning curated classics, recipes.json & live global API';
 
       const ql = q.toLowerCase();
       const localMatches = [...state.customRecipes, ...CURATED_RECIPES].filter(r =>
         r.title.toLowerCase().includes(ql) ||
-        r.cuisine.toLowerCase().includes(ql) ||
+        (r.cuisine && r.cuisine.toLowerCase().includes(ql)) ||
         (r.region && r.region.toLowerCase().includes(ql)) ||
-        r.ingredients.some(i => i.item.toLowerCase().includes(ql))
+        (Array.isArray(r.ingredients) && r.ingredients.some(i => (i.item || '').toLowerCase().includes(ql)))
       );
 
       let apiMatches = [];
@@ -1434,8 +1594,6 @@
 
     function applyFiltersAndRender() {
       const basePool = state.showingFavorites ? state.favorites : state.rawPool;
-
-      // Apply Quick (<30m) filter first so diet counts reflect it
       const afterQuick = state.quickOnly
         ? basePool.filter(r => ((r.prepMin || 15) + (r.cookMin || 25)) <= 30)
         : basePool;
@@ -1443,7 +1601,6 @@
       const vegList = afterQuick.filter(r => r.isVeg);
       const nonVegList = afterQuick.filter(r => !r.isVeg);
 
-      // Update live counts in segmented Diet bar & breakdown banner
       document.getElementById('countAll').textContent = afterQuick.length;
       document.getElementById('countVeg').textContent = vegList.length;
       document.getElementById('countNonVeg').textContent = nonVegList.length;
@@ -1475,14 +1632,14 @@
         const active = state.dietFilter === key;
         if (active) {
           if (key === 'veg') {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-green-600 text-white shadow-sm';
+            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-green-600 text-white border-2 border-ink';
           } else if (key === 'nonveg') {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-red-600 text-white shadow-sm';
+            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-red-600 text-white border-2 border-ink';
           } else {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-espresso text-white shadow-sm';
+            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-limepop text-ink border-2 border-ink';
           }
         } else {
-          btn.className = 'inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-stone-700 hover:bg-stone-100';
+          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition';
         }
       });
     }
@@ -1491,11 +1648,9 @@
       state.quickOnly = !state.quickOnly;
       const btn = document.getElementById('quickFilterBtn');
       if (state.quickOnly) {
-        btn.classList.add('bg-terracotta-600', 'text-white', 'border-terracotta-600');
-        btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-200');
+        btn.className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tangerine text-white text-xs sm:text-sm font-extrabold';
       } else {
-        btn.classList.remove('bg-terracotta-600', 'text-white', 'border-terracotta-600');
-        btn.classList.add('bg-white', 'text-stone-700', 'border-stone-200');
+        btn.className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold';
       }
       applyFiltersAndRender();
     }
@@ -1505,9 +1660,7 @@
       state.quickOnly = false;
       state.showingFavorites = false;
       updateDietFilterButtons();
-      const qBtn = document.getElementById('quickFilterBtn');
-      qBtn.classList.remove('bg-terracotta-600', 'text-white', 'border-terracotta-600');
-      qBtn.classList.add('bg-white', 'text-stone-700', 'border-stone-200');
+      document.getElementById('quickFilterBtn').className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold';
       selectCuisine('All Cuisines');
     }
 
@@ -1529,27 +1682,27 @@
     function refreshCurrentView() {
       if (state.showingFavorites) {
         applyFiltersAndRender();
-        showToast('Favorites refreshed');
+        showToast('❤️ Favorites refreshed');
       } else if (state.searchQuery) {
         performLiveSearch(state.searchQuery);
       } else {
         selectCuisine(state.activeCuisine);
-        showToast(`🔄 Refreshed ${state.activeCuisine}`);
+        showToast(`🔄 Synced ${state.activeCuisine}`);
       }
     }
 
-    async function openSurpriseRecipe() {
+    function openSurpriseRecipe() {
       const pool = state.displayedRecipes.length > 0 ? state.displayedRecipes : CURATED_RECIPES;
       const matchingPool = pool.filter(r =>
         state.dietFilter === 'all' ? true : (state.dietFilter === 'veg' ? r.isVeg : !r.isVeg)
       );
       if (matchingPool.length > 0) {
         const pick = matchingPool[Math.floor(Math.random() * matchingPool.length)];
-        showToast(`🎲 Surprise ${pick.isVeg ? 'Veg' : 'Non-Veg'} pick: ${pick.title}`);
+        showToast(`🎲 Spin Pick: ${pick.title}`);
         handleCardClick(pick.id);
         return;
       }
-      showToast('No recipes match current filter for Surprise Me');
+      showToast('No dishes match current filter!');
     }
 
     /* =========================================================================
@@ -1559,12 +1712,12 @@
       const grid = document.getElementById('recipeGrid');
       document.getElementById('emptyState').classList.add('hidden');
       grid.innerHTML = Array.from({ length: count }).map(() => `
-        <div class="bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm">
+        <div class="neo-box rounded-2xl overflow-hidden">
           <div class="aspect-[4/3] skeleton"></div>
-          <div class="p-4 space-y-2.5">
+          <div class="p-4 space-y-3">
             <div class="h-3 w-24 rounded skeleton"></div>
             <div class="h-5 w-3/4 rounded skeleton"></div>
-            <div class="h-3 w-1/2 rounded skeleton"></div>
+            <div class="h-8 w-full rounded-xl skeleton"></div>
           </div>
         </div>
       `).join('');
@@ -1589,43 +1742,45 @@
 
         return `
           <article onclick="handleCardClick('${r.id}')"
-            class="group bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
-            <div class="relative aspect-[4/3] overflow-hidden bg-stone-100">
+            class="group neo-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-subtle-var border-b-[2.5px] border-ink-var">
               <img src="${r.image}" alt="${r.title}" loading="lazy"
                 onerror="onImgError(this, '${r.title.replace(/'/g, '')}', '${r.cuisine}')"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
 
-              <!-- Prominent Top-Left FSSAI Veg / Non-Veg Badge -->
+              <!-- Top-Left FSSAI Veg / Non-Veg Badge -->
               <div class="absolute top-3 left-3 z-10">
                 ${renderDietBadge(r.isVeg)}
               </div>
 
-              <!-- Favorite Button -->
+              <!-- Top-Right Heart Button -->
               <button onclick="event.stopPropagation(); toggleFavoriteById('${r.id}')"
                 aria-label="Save favorite"
-                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition">
+                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-xl bg-white border-2 border-ink flex items-center justify-center shadow-[2px_2px_0_#111] hover:scale-110 transition">
                 <span>${isFav ? '❤️' : '🤍'}</span>
               </button>
 
-              <!-- Bottom Overlay: Cuisine + Time -->
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-semibold text-white">
-                <span class="px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-sm">${flag} ${r.cuisine}</span>
-                <span class="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-sm">⏱️ ${totalMin}m</span>
+              <!-- Bottom Tilted Sticker Pills -->
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 font-mono text-[11px] font-extrabold">
+                <span class="px-2.5 py-0.5 rounded-lg bg-limepop text-ink border-2 border-ink -rotate-1 shadow-[2px_2px_0_#111]">${flag} ${r.cuisine}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-white text-ink border-2 border-ink rotate-1 shadow-[2px_2px_0_#111]">⏱️ ${totalMin}m</span>
               </div>
             </div>
 
             <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-semibold text-stone-500 truncate">${r.region && r.region !== r.cuisine ? r.region + ' · ' : ''}${r.category || 'Classic'}</span>
-                ${r.calories ? `<span class="text-[11px] text-stone-400 shrink-0">${r.calories} kcal</span>` : ''}
+              <div class="flex items-center justify-between gap-2 mb-1.5 font-mono text-[11px] font-bold text-muted-var">
+                <span class="truncate uppercase">${r.region && r.region !== r.cuisine ? r.region + ' · ' : ''}${r.category || 'Classic'}</span>
+                ${r.calories ? `<span class="shrink-0">${r.calories} kcal</span>` : ''}
               </div>
-              <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-terracotta-600 transition leading-snug flex-1">
+              <h3 class="font-display text-lg font-extrabold leading-snug flex-1 group-hover:text-tangerine transition">
                 ${r.title}
               </h3>
-              <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-                <span class="text-stone-400">Exact Recipe &amp; Timers</span>
-                <span class="font-semibold text-terracotta-600 group-hover:translate-x-0.5 transition-transform">Cook →</span>
+              <div class="mt-4 pt-3 border-t-2 border-dashed border-ink-var/30 flex items-center justify-between font-mono text-xs font-extrabold">
+                <span class="text-muted-var">TIMERS &amp; SCALE</span>
+                <span class="px-2.5 py-1 rounded-lg bg-tangerine text-white border-2 border-ink group-hover:bg-limepop group-hover:text-ink transition">
+                  LET'S COOK →
+                </span>
               </div>
             </div>
           </article>`;
@@ -1716,7 +1871,7 @@
     function updateTimerDisplays() {
       Object.entries(state.activeTimers).forEach(([idx, t]) => {
         document.querySelectorAll(`[data-timer-btn="${idx}"]`).forEach(el => {
-          el.textContent = t.running ? `⏸ ${formatSec(t.remainingSec)}` : (t.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(t.remainingSec)}`);
+          el.textContent = t.running ? `⏸ ${formatSec(t.remainingSec)}` : (t.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(t.remainingSec)}`);
         });
       });
     }
@@ -1738,9 +1893,9 @@
       document.getElementById('recipeModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       document.getElementById('recipeModalContent').innerHTML = `
-        <div class="p-10 text-center space-y-4">
-          <div class="w-12 h-12 mx-auto rounded-full border-4 border-terracotta-200 border-t-terracotta-600 animate-spin"></div>
-          <p class="font-serif text-lg font-bold text-espresso">Fetching exact ingredients &amp; instructions...</p>
+        <div class="p-12 text-center space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full border-4 border-limepop border-t-tangerine animate-spin"></div>
+          <p class="font-display text-xl font-extrabold">Fetching exact recipe &amp; timers...</p>
         </div>`;
 
       try {
@@ -1754,7 +1909,7 @@
       } catch (_) {}
 
       closeRecipeModal();
-      showToast('Could not load recipe details. Please try again.');
+      showToast('Could not load recipe details. Try again!');
     }
 
     function openRecipeModalWithData(recipe) {
@@ -1793,72 +1948,72 @@
       const flag = AREA_FLAGS[r.cuisine] || '🍽️';
 
       document.getElementById('recipeModalContent').innerHTML = `
-        <!-- Hero Image with Veg / Non-Veg Symbol -->
-        <div class="relative h-64 sm:h-80 bg-stone-900">
+        <!-- Hero Image -->
+        <div class="relative h-64 sm:h-80 bg-ink border-b-[2.5px] border-ink-var">
           <img src="${r.image}" alt="${r.title}"
             onerror="onImgError(this, '${r.title.replace(/'/g, '')}', '${r.cuisine}')"
             class="w-full h-full object-cover opacity-90" />
-          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/30 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
 
           <div class="no-print absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
               ${renderDietBadge(r.isVeg)}
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white/95 text-xs font-bold text-espresso shadow">
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-limepop text-ink border-2 border-ink font-mono text-xs font-extrabold shadow-[2px_2px_0_#111]">
                 ${flag} ${r.cuisine}
               </span>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="toggleFavoriteActive()" class="w-10 h-10 rounded-full bg-white/95 flex items-center justify-center shadow hover:scale-105 transition" title="Save Favorite">
+              <button onclick="toggleFavoriteActive()" class="neo-btn w-10 h-10 rounded-xl bg-white flex items-center justify-center" title="Save Favorite">
                 ${isFav ? '❤️' : '🤍'}
               </button>
-              <button onclick="window.print()" class="w-10 h-10 rounded-full bg-white/95 flex items-center justify-center shadow hover:scale-105 transition text-espresso" title="Print Recipe">
+              <button onclick="window.print()" class="neo-btn w-10 h-10 rounded-xl bg-white text-ink flex items-center justify-center" title="Print Recipe">
                 🖨️
               </button>
-              <button onclick="closeRecipeModal()" class="w-10 h-10 rounded-full bg-espresso/90 text-white flex items-center justify-center shadow hover:bg-black transition font-bold" aria-label="Close">
+              <button onclick="closeRecipeModal()" class="neo-btn w-10 h-10 rounded-xl bg-hotpink text-white flex items-center justify-center font-extrabold" aria-label="Close">
                 ✕
               </button>
             </div>
           </div>
 
           <div class="absolute bottom-5 left-5 right-5 text-white">
-            <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">${r.title}</h2>
-            <div class="flex flex-wrap items-center gap-2 mt-3 text-xs font-semibold">
-              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm">Prep: ${r.prepMin || 15}m</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm">Cook: ${r.cookMin || 25}m</span>
-              ${r.calories ? `<span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm">${r.calories} kcal / serving</span>` : ''}
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">${r.title}</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30">PREP: ${r.prepMin || 15}M</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30">COOK: ${r.cookMin || 25}M</span>
+              ${r.calories ? `<span class="px-2.5 py-1 rounded-lg bg-limepop text-ink border border-ink">${r.calories} KCAL</span>` : ''}
             </div>
           </div>
         </div>
 
-        <!-- Precision Controls Bar: Servings, Units, Cook Mode, Video -->
-        <div class="no-print bg-cream border-b border-stone-200 px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Precision Controls Bar -->
+        <div class="no-print bg-subtle-var border-b-[2.5px] border-ink-var px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
             <!-- Servings Scaler -->
-            <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-stone-200 shadow-sm">
-              <span class="text-xs font-semibold text-stone-500">Servings</span>
-              <button onclick="changeServings(-1)" class="w-6 h-6 rounded-md bg-stone-100 hover:bg-stone-200 font-bold text-sm">−</button>
-              <span class="w-5 text-center font-bold text-sm text-espresso">${state.servings}</span>
-              <button onclick="changeServings(1)" class="w-6 h-6 rounded-md bg-stone-100 hover:bg-stone-200 font-bold text-sm">+</button>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white text-ink border-2 border-ink shadow-[2px_2px_0_#111]">
+              <span class="font-mono text-xs font-extrabold">SERVINGS</span>
+              <button onclick="changeServings(-1)" class="w-7 h-7 rounded-lg bg-limepop border-2 border-ink font-extrabold text-sm">−</button>
+              <span class="w-6 text-center font-mono font-extrabold text-sm">${state.servings}</span>
+              <button onclick="changeServings(1)" class="w-7 h-7 rounded-lg bg-limepop border-2 border-ink font-extrabold text-sm">+</button>
             </div>
 
             <!-- Metric / Imperial Toggle -->
-            <div class="inline-flex bg-white p-0.5 rounded-xl border border-stone-200 shadow-sm text-xs font-semibold">
-              <button onclick="setUnitSystem('metric')" class="px-2.5 py-1.5 rounded-lg transition ${state.unitSystem === 'metric' ? 'bg-espresso text-white' : 'text-stone-600'}">Metric</button>
-              <button onclick="setUnitSystem('imperial')" class="px-2.5 py-1.5 rounded-lg transition ${state.unitSystem === 'imperial' ? 'bg-espresso text-white' : 'text-stone-600'}">Imperial</button>
+            <div class="inline-flex p-0.5 rounded-xl bg-white text-ink border-2 border-ink shadow-[2px_2px_0_#111] font-mono text-xs font-extrabold">
+              <button onclick="setUnitSystem('metric')" class="px-3 py-1.5 rounded-lg transition ${state.unitSystem === 'metric' ? 'bg-ink text-limepop' : ''}">METRIC</button>
+              <button onclick="setUnitSystem('imperial')" class="px-3 py-1.5 rounded-lg transition ${state.unitSystem === 'imperial' ? 'bg-ink text-limepop' : ''}">IMPERIAL</button>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2.5">
             ${r.youtube ? `
               <a href="${r.youtube}" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 text-white font-mono text-xs font-extrabold">
                 <span>▶</span>
-                <span>Video</span>
+                <span>VIDEO</span>
               </a>` : ''}
             <button onclick="openCookMode()"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              class="neo-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tangerine text-white font-mono text-xs sm:text-sm font-extrabold">
               <span>👨‍🍳</span>
-              <span>Cook Mode</span>
+              <span>LAUNCH COOK MODE</span>
             </button>
           </div>
         </div>
@@ -1866,10 +2021,10 @@
         <!-- Body: Ingredients + Steps -->
         <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div class="lg:col-span-5">
-            <div class="bg-cream/80 rounded-2xl p-5 border border-stone-200/80">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="font-serif text-xl font-bold text-espresso">Exact Ingredients</h3>
-                <span class="text-xs font-semibold text-stone-500">${checked.size}/${r.ingredients.length}</span>
+            <div class="neo-box rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-extrabold">Ingredients</h3>
+                <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-limepop text-ink border-2 border-ink">${checked.size}/${r.ingredients.length}</span>
               </div>
               <ul class="space-y-2">
                 ${r.ingredients.map((ing, idx) => {
@@ -1877,13 +2032,13 @@
                   const measure = formatIngredientMeasure(ing, r.servings || 4, state.servings, state.unitSystem);
                   return `
                     <li onclick="toggleIngredientCheck(${idx})"
-                      class="flex items-start gap-3 p-2 rounded-xl hover:bg-white cursor-pointer transition select-none">
-                      <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-xs transition ${
-                        done ? 'bg-green-600 border-green-600 text-white' : 'border-stone-300 bg-white'
-                      }">${done ? '✓' : ''}</span>
-                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through text-stone-400' : 'text-espresso'}">
-                        <span class="font-bold text-terracotta-700 ${done ? '!text-stone-400' : ''}">${measure}</span>
-                        <span> ${ing.item}</span>
+                      class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-subtle-var cursor-pointer transition select-none border-2 border-transparent hover:border-ink-var/20">
+                      <span class="mt-0.5 w-5 h-5 rounded-md border-2 border-ink flex items-center justify-center shrink-0 text-xs font-extrabold transition ${
+                        done ? 'bg-limepop text-ink' : 'bg-white text-transparent'
+                      }">✓</span>
+                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through opacity-45' : ''}">
+                        <span class="font-mono font-extrabold text-tangerine ${done ? '!text-current' : ''}">${measure}</span>
+                        <span class="font-medium"> ${ing.item}</span>
                       </div>
                     </li>`;
                 }).join('')}
@@ -1892,26 +2047,26 @@
           </div>
 
           <div class="lg:col-span-7">
-            <h3 class="font-serif text-xl font-bold text-espresso mb-4">Step-by-Step Instructions</h3>
+            <h3 class="font-display text-xl font-extrabold mb-4">Step-by-Step Instructions</h3>
             <ol class="space-y-4">
               ${r.steps.map((step, i) => {
                 const text = convertStepTemps(step.text || step, state.unitSystem);
                 const tMin = step.timerMin;
                 const activeT = state.activeTimers[i];
                 const timerLabel = activeT
-                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
-                  : `⏱️ Start ${tMin}m Timer`;
+                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(activeT.remainingSec)}`))
+                  : `⏱️ START ${tMin}M TIMER`;
 
                 return `
-                  <li class="flex gap-3.5 bg-white rounded-2xl border border-stone-200/80 p-4 shadow-sm">
-                    <span class="w-8 h-8 rounded-xl bg-terracotta-50 text-terracotta-700 font-bold text-sm flex items-center justify-center shrink-0 border border-terracotta-200">
+                  <li class="neo-box flex gap-3.5 rounded-2xl p-4">
+                    <span class="w-9 h-9 rounded-xl bg-violetpop text-white border-2 border-ink font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
                       ${i + 1}
                     </span>
-                    <div class="flex-1 space-y-2.5">
-                      <p class="text-sm text-stone-700 leading-relaxed pt-0.5">${text}</p>
+                    <div class="flex-1 space-y-3">
+                      <p class="text-sm sm:text-base leading-relaxed font-medium">${text}</p>
                       ${tMin ? `
                         <button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})"
-                          class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 text-xs font-semibold border border-terracotta-200 transition">
+                          class="no-print neo-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold">
                           ${timerLabel}
                         </button>` : ''}
                     </div>
@@ -1960,55 +2115,55 @@
       const tMin = step.timerMin;
       const activeT = state.activeTimers[idx];
       const timerLabel = activeT
-        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
-        : `⏱️ Start ${tMin}m Timer`;
+        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(activeT.remainingSec)}`))
+        : `⏱️ START ${tMin}M TIMER`;
 
       document.getElementById('cookModeOverlay').innerHTML = `
-        <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b border-stone-800">
+        <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b-2 border-limepop/30">
           <div class="flex items-center gap-3">
             ${renderDietBadge(r.isVeg)}
             <div>
-              <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">${r.title}</h3>
-              <p class="text-xs text-stone-400">Step ${idx + 1} of ${total} · Use ← / → arrow keys</p>
+              <h3 class="font-display text-lg sm:text-xl font-extrabold text-white leading-tight">${r.title}</h3>
+              <p class="font-mono text-xs text-limepop">STEP ${idx + 1} / ${total} · USE ← / → KEYS</p>
             </div>
           </div>
-          <button onclick="closeCookMode()" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-sm font-semibold">
-            Exit Cook Mode ✕
+          <button onclick="closeCookMode()" class="neo-btn px-4 py-2 rounded-xl bg-hotpink text-white font-mono text-xs font-extrabold">
+            EXIT ✕
           </button>
         </div>
 
-        <div class="w-full h-1.5 bg-stone-800">
-          <div class="h-full bg-terracotta-500 transition-all duration-300" style="width: ${((idx + 1) / total) * 100}%"></div>
+        <div class="w-full h-2.5 bg-white/10">
+          <div class="h-full bg-limepop transition-all duration-300" style="width: ${((idx + 1) / total) * 100}%"></div>
         </div>
 
         <div class="flex-1 flex flex-col items-center justify-center px-6 sm:px-12 max-w-3xl mx-auto text-center">
-          <span class="px-3.5 py-1 rounded-full bg-terracotta-600/20 text-terracotta-500 border border-terracotta-500/30 text-xs font-bold uppercase tracking-wider mb-6">
-            Step ${idx + 1}
+          <span class="px-4 py-1.5 rounded-xl bg-violetpop text-white border-2 border-limepop font-mono text-xs font-extrabold uppercase tracking-wider mb-6">
+            STEP ${idx + 1} OF ${total}
           </span>
-          <p class="font-serif text-2xl sm:text-4xl leading-relaxed text-stone-100">${text}</p>
+          <p class="font-display text-2xl sm:text-4xl font-bold leading-snug text-white">${text}</p>
           ${tMin ? `
             <button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})"
-              class="mt-8 px-6 py-3 rounded-2xl bg-terracotta-600 hover:bg-terracotta-700 text-white text-base font-bold shadow-lg transition">
+              class="mt-8 neo-btn px-6 py-3.5 rounded-2xl bg-limepop text-ink font-mono text-base font-extrabold">
               ${timerLabel}
             </button>` : ''}
         </div>
 
-        <div class="px-6 sm:px-10 py-5 border-t border-stone-800 flex items-center justify-between max-w-3xl w-full mx-auto">
+        <div class="px-6 sm:px-10 py-5 border-t-2 border-limepop/30 flex items-center justify-between max-w-3xl w-full mx-auto">
           <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''}
-            class="px-5 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 disabled:opacity-30 text-sm font-semibold transition">
-            ← Previous
+            class="neo-btn px-5 py-3 rounded-xl bg-white text-ink disabled:opacity-30 font-mono text-xs sm:text-sm font-extrabold">
+            ← PREV
           </button>
-          <span class="text-sm font-semibold text-stone-400">${idx + 1} / ${total}</span>
+          <span class="font-mono text-sm font-extrabold text-limepop">${idx + 1} / ${total}</span>
           <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}"
-            class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-700 text-sm font-semibold transition">
-            ${idx === total - 1 ? 'Finish 🎉' : 'Next →'}
+            class="neo-btn px-5 py-3 rounded-xl bg-tangerine text-white font-mono text-xs sm:text-sm font-extrabold">
+            ${idx === total - 1 ? 'FINISH 🎉' : 'NEXT →'}
           </button>
         </div>
       `;
     }
 
     /* =========================================================================
-       11. FAVORITES & EVENT LISTENERS
+       11. FAVORITES & KEYBOARD / INPUT LISTENERS
        ========================================================================= */
     function saveFavorites() {
       localStorage.setItem('global_indian_hub_favs_v2', JSON.stringify(state.favorites));
@@ -2019,21 +2174,22 @@
       const count = state.favorites.length;
       document.getElementById('desktopFavCount').textContent = count;
       document.getElementById('mobileFavCount').textContent = count;
-      [document.getElementById('desktopFavBtn'), document.getElementById('mobileFavBtn')].forEach(btn => {
-        if (!btn) return;
-        if (state.showingFavorites) {
-          btn.classList.add('border-terracotta-500', 'bg-terracotta-50', 'text-terracotta-700');
-        } else {
-          btn.classList.remove('border-terracotta-500', 'bg-terracotta-50', 'text-terracotta-700');
-        }
-      });
+      const dBtn = document.getElementById('desktopFavBtn');
+      const mBtn = document.getElementById('mobileFavBtn');
+      if (state.showingFavorites) {
+        if (dBtn) dBtn.className = 'neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-hotpink text-white text-xs font-extrabold';
+        if (mBtn) mBtn.className = 'neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-hotpink text-white font-mono text-xs font-extrabold';
+      } else {
+        if (dBtn) dBtn.className = 'neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-ink text-xs font-bold';
+        if (mBtn) mBtn.className = 'neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white text-ink font-mono text-xs font-extrabold';
+      }
     }
 
     function toggleFavoriteById(id) {
       const idx = state.favorites.findIndex(f => f.id === id);
       if (idx > -1) {
         state.favorites.splice(idx, 1);
-        showToast('Removed from Favorites');
+        showToast('Removed from Saved');
       } else {
         const found = state.displayedRecipes.find(r => r.id === id) || state.mealCache[id];
         if (found) {
@@ -2051,7 +2207,7 @@
       const idx = state.favorites.findIndex(f => f.id === id);
       if (idx > -1) {
         state.favorites.splice(idx, 1);
-        showToast('Removed from Favorites');
+        showToast('Removed from Saved');
       } else {
         state.favorites.push(state.activeRecipe);
         showToast('❤️ Saved to Favorites');
@@ -2079,7 +2235,7 @@
     document.getElementById('searchInput').addEventListener('input', (e) => {
       clearTimeout(searchTimeout);
       const val = e.target.value;
-      searchTimeout = setTimeout(() => performLiveSearch(val), 350);
+      searchTimeout = setTimeout(() => performLiveSearch(val), 320);
     });
 
     document.getElementById('recipeModal').addEventListener('click', (e) => {
@@ -2094,10 +2250,18 @@
         else if (e.key === 'Escape') closeCookMode();
         return;
       }
-      if (e.key === 'Escape') closeRecipeModal();
+      if (e.key === 'Escape') {
+        closeRecipeModal();
+        return;
+      }
+      // '/' shortcut to focus search when not typing in an input
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
     });
 
-    // Boot Application
+    // Boot App
     initApp();
   </script>
 </body>
