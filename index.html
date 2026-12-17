@@ -3,19 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>FlavorDrop — Global, Indian &amp; Upvas Recipe Hub</title>
+  <title>Saffron &amp; Salt — Global &amp; Indian Recipe Archive</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Bricolage Grotesque', 'Noto Sans Devanagari', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Noto Sans Devanagari', 'Georgia', 'serif'],
+            sans: ['DM Sans', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF7F2',
+            linen: '#F2ECE3',
+            ink: '#1E1916',
+            clay: '#C85A28',
+            clayDark: '#A3441A',
+            sand: '#E6DDD0',
           }
         }
       }
@@ -24,86 +32,43 @@
 
   <style>
     html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-
     body {
-      background-color: #FFF9F5;
-      color: #1A1625;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    }
-
-    /* Animated Aurora Mesh Background */
-    .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      background: linear-gradient(135deg, #FFF7ED 0%, #FDF2F8 45%, #EEF2FF 100%);
-    }
-    .aurora-blob {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(80px);
-      opacity: 0.55;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-    .blob-1 { width: 420px; height: 420px; background: #FDBA74; top: -120px; left: -100px; }
-    .blob-2 { width: 380px; height: 380px; background: #F472B6; top: 20%; right: -120px; animation-delay: -4s; }
-    .blob-3 { width: 440px; height: 440px; background: #A78BFA; bottom: -140px; left: 25%; animation-delay: -8s; }
-    .blob-4 { width: 320px; height: 320px; background: #6EE7B7; bottom: 10%; right: 15%; animation-delay: -11s; opacity: 0.4; }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -25px) scale(1.08); }
-      100% { transform: translate(-25px, 30px) scale(0.95); }
-    }
-
-    /* Frosted Glass Surfaces */
-    .glass {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 30px rgba(31, 20, 60, 0.06);
-    }
-
-    .glass-card {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 28px rgba(31, 20, 60, 0.06);
-      transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease;
-    }
-    @media (hover: hover) {
-      .glass-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 18px 40px rgba(124, 58, 237, 0.14);
-      }
+      background-color: #FAF7F2;
+      color: #1E1916;
+      font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-in { animation: fadeIn 0.24s ease-out forwards; }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-7px) rotate(4deg); }
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #EAE2D6;
+      box-shadow: 0 2px 12px rgba(30, 25, 22, 0.04);
+      transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .animate-float { animation: floatSlow 3.8s ease-in-out infinite; }
+    @media (hover: hover) {
+      .editorial-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(30, 25, 22, 0.08);
+        border-color: #D8CBB8;
+      }
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
 
     @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
-    .skeleton { background: linear-gradient(90deg, rgba(226,220,235,0.5) 25%, rgba(255,255,255,0.85) 50%, rgba(226,220,235,0.5) 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
+    .skeleton { background: linear-gradient(90deg, #EFE9DF 25%, #F8F5F0 50%, #EFE9DF 75%); background-size: 800px 100%; animation: shimmer 1.4s infinite linear; }
 
-    /* Diet Symbols: Veg (Green), Egg (Amber), Non-Veg (Red) */
-    .diet-mark { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 4px; background: #fff; flex-shrink: 0; }
-    .diet-mark-veg { border: 1.8px solid #16a34a; }
-    .diet-mark-veg::after { content: ''; width: 7px; height: 7px; border-radius: 9999px; background: #16a34a; }
-    .diet-mark-egg { border: 1.8px solid #d97706; }
-    .diet-mark-egg::after { content: ''; width: 7px; height: 7px; border-radius: 9999px; background: #d97706; }
-    .diet-mark-nonveg { border: 1.8px solid #dc2626; }
-    .diet-mark-nonveg::after { content: ''; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 7px solid #dc2626; }
+    /* Diet Marks: Veg (Green), Egg (Amber), Non-Veg (Red) */
+    .diet-mark { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 3px; background: #fff; flex-shrink: 0; }
+    .diet-mark-veg { border: 1.6px solid #1E7A44; }
+    .diet-mark-veg::after { content: ''; width: 6px; height: 6px; border-radius: 9999px; background: #1E7A44; }
+    .diet-mark-egg { border: 1.6px solid #C67D1B; }
+    .diet-mark-egg::after { content: ''; width: 6px; height: 6px; border-radius: 9999px; background: #C67D1B; }
+    .diet-mark-nonveg { border: 1.6px solid #B92B27; }
+    .diet-mark-nonveg::after { content: ''; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-bottom: 6px solid #B92B27; }
 
     @media print {
       body * { visibility: hidden; }
@@ -113,203 +78,169 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-fuchsia-200 selection:text-fuchsia-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-100 selection:text-ink">
 
-  <!-- Cool Animated Aurora Background -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-blob blob-1"></div>
-    <div class="aurora-blob blob-2"></div>
-    <div class="aurora-blob blob-3"></div>
-    <div class="aurora-blob blob-4"></div>
-  </div>
-
-  <!-- Sticky Frosted Glass Header -->
-  <header class="sticky top-0 z-30 glass border-b border-white/70">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+  <!-- Refined Minimal Header -->
+  <header class="sticky top-0 z-30 bg-alabaster/92 backdrop-blur-md border-b border-sand/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <!-- Row 1: Brand + Search + Actions -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center justify-between gap-2">
-          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-2.5 text-left group min-w-0">
-            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 via-pink-500 to-violet-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition shrink-0 text-lg">
-              🌶️
+          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-3 text-left group min-w-0">
+            <div class="w-9 h-9 rounded-full bg-ink text-alabaster flex items-center justify-center font-serif text-lg font-semibold shrink-0 group-hover:bg-clay transition">
+              S
             </div>
             <div class="min-w-0">
-              <h1 id="brandTitle" class="font-display text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-violet-800 to-orange-600 bg-clip-text text-transparent leading-none truncate">
-                FlavorDrop Kitchen
+              <h1 id="brandTitle" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-none truncate">
+                Saffron &amp; Salt
               </h1>
-              <p id="brandTagline" class="text-[11px] font-semibold text-slate-500 mt-1 truncate">Indian, Upvas &amp; World Recipes</p>
+              <p id="brandTagline" class="text-[11px] font-medium text-stone-500 mt-0.5 truncate">Global &amp; Indian Recipe Archive</p>
             </div>
           </button>
 
           <!-- Mobile Actions -->
           <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-            <div class="inline-flex bg-white/90 p-0.5 rounded-full border border-slate-200/80 shadow-sm text-[11px] font-bold">
+            <div class="inline-flex bg-linen p-0.5 rounded-full text-[11px] font-semibold">
               <button onclick="setLanguage('en')" data-lang-btn="en" class="px-2.5 py-1 rounded-full transition">EN</button>
               <button onclick="setLanguage('hi')" data-lang-btn="hi" class="px-2.5 py-1 rounded-full transition">हिंदी</button>
             </div>
-            <button onclick="openSurpriseRecipe()" class="w-9 h-9 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white text-sm shadow-md flex items-center justify-center" aria-label="Surprise Me">🎲</button>
-            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="inline-flex items-center gap-1 px-2.5 h-9 rounded-full border border-slate-200/80 bg-white/90 text-xs font-bold text-slate-700 shadow-sm" aria-label="Favorites">
-              <span>❤️</span><span id="mobileFavCount">0</span>
+            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="inline-flex items-center gap-1 px-2.5 h-8 rounded-full border border-sand bg-white text-xs font-semibold text-ink" aria-label="Saved">
+              <span>♡</span><span id="mobileFavCount">0</span>
             </button>
           </div>
         </div>
 
-        <!-- Search Bar (16px on mobile to prevent iOS zoom) -->
-        <div class="flex-1 lg:max-w-xl relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔎</span>
+        <!-- Clean Search Input -->
+        <div class="flex-1 lg:max-w-md relative">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
           <input id="searchInput" type="search" enterkeyhint="search"
-            placeholder="Search Sabudana Khichdi, Paneer, Biryani, Egg Curry, Pasta..."
-            class="w-full pl-10 pr-10 py-2.5 rounded-full bg-white/90 border border-slate-200/80 text-base sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400/50 focus:border-violet-400 transition shadow-sm" />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1" aria-label="Clear search">✕</button>
+            placeholder="Search Butter Chicken, Paneer, Biryani, Sabudana..."
+            class="w-full pl-10 pr-9 py-2 rounded-full bg-white border border-sand text-base sm:text-sm text-ink placeholder-stone-400 focus:outline-none focus:border-ink/40 transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-ink text-xs p-1" aria-label="Clear search">✕</button>
         </div>
 
         <!-- Desktop Actions -->
-        <div class="hidden lg:flex items-center gap-2 shrink-0">
-          <div class="inline-flex bg-white/90 p-1 rounded-full border border-slate-200/80 shadow-sm text-xs font-bold">
-            <button onclick="setLanguage('en')" data-lang-btn="en" class="px-3 py-1 rounded-full transition">EN</button>
-            <button onclick="setLanguage('hi')" data-lang-btn="hi" class="px-3 py-1 rounded-full transition">हिंदी</button>
+        <div class="hidden lg:flex items-center gap-2.5 shrink-0">
+          <div class="inline-flex bg-linen p-0.5 rounded-full text-xs font-semibold">
+            <button onclick="setLanguage('en')" data-lang-btn="en" class="px-3 py-1.5 rounded-full transition">EN</button>
+            <button onclick="setLanguage('hi')" data-lang-btn="hi" class="px-3 py-1.5 rounded-full transition">हिंदी</button>
           </div>
-          <button onclick="openSurpriseRecipe()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-orange-500 via-pink-500 to-violet-600 hover:opacity-95 text-white text-sm font-bold shadow-md transition">
-            <span>🎲</span><span id="surpriseLabel">Surprise Me</span>
+          <button onclick="openSurpriseRecipe()" class="px-4 py-2 rounded-full bg-ink hover:bg-clay text-alabaster text-xs font-semibold tracking-wide transition">
+            <span id="surpriseLabel">Chef's Pick</span>
           </button>
-          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200/80 bg-white/90 text-sm font-bold text-slate-700 hover:border-violet-400 transition shadow-sm">
-            <span>❤️</span><span id="favLabel">Saved</span>
-            <span id="desktopFavCount" class="px-1.5 py-0.5 text-xs rounded-full bg-pink-100 text-pink-700 font-extrabold">0</span>
+          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-sand bg-white text-xs font-semibold text-ink hover:border-ink/40 transition">
+            <span>♡</span><span id="favLabel">Saved</span>
+            <span id="desktopFavCount" class="text-stone-500">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: 4-Way Diet Filter (All / Veg / Egg / Non-Veg) + Quick -->
-      <div class="mt-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <div class="inline-flex items-center bg-white/90 p-1 rounded-full border border-slate-200/80 shadow-sm shrink-0" role="group" aria-label="Diet Filter">
-          <button id="dietBtnAll" onclick="setDietFilter('all')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap">
+      <!-- Row 2: Diet Filter + Quick (<30m) -->
+      <div class="mt-3 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <div class="inline-flex items-center bg-linen/90 p-1 rounded-full shrink-0" role="group" aria-label="Diet Filter">
+          <button id="dietBtnAll" onclick="setDietFilter('all')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap">
             <span id="labelDietAll">All</span>
-            <span id="countAll" class="px-1.5 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-700">0</span>
+            <span id="countAll" class="text-[11px] opacity-70">0</span>
           </button>
-          <button id="dietBtnVeg" onclick="setDietFilter('veg')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <button id="dietBtnVeg" onclick="setDietFilter('veg')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-veg"></span>
             <span id="labelDietVeg">Veg</span>
-            <span id="countVeg" class="px-1.5 py-0.5 rounded-full text-[11px] bg-green-50 text-green-700">0</span>
+            <span id="countVeg" class="text-[11px] opacity-70">0</span>
           </button>
-          <button id="dietBtnEgg" onclick="setDietFilter('egg')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <button id="dietBtnEgg" onclick="setDietFilter('egg')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-egg"></span>
             <span id="labelDietEgg">Egg</span>
-            <span id="countEgg" class="px-1.5 py-0.5 rounded-full text-[11px] bg-amber-50 text-amber-700">0</span>
+            <span id="countEgg" class="text-[11px] opacity-70">0</span>
           </button>
-          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap">
+          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-nonveg"></span>
             <span id="labelDietNonVeg">Non-Veg</span>
-            <span id="countNonVeg" class="px-1.5 py-0.5 rounded-full text-[11px] bg-red-50 text-red-700">0</span>
+            <span id="countNonVeg" class="text-[11px] opacity-70">0</span>
           </button>
         </div>
 
         <button id="quickFilterBtn" onclick="toggleQuickFilter()"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200/80 bg-white/90 text-xs sm:text-sm font-bold text-slate-700 hover:border-orange-400 transition shadow-sm whitespace-nowrap">
-          <span>⚡</span><span id="quickLabel">Quick (&lt;30m)</span>
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sand bg-white text-xs font-semibold text-stone-700 hover:border-ink/40 transition whitespace-nowrap">
+          <span id="quickLabel">Under 30 min</span>
         </button>
       </div>
 
-      <!-- Row 3: Scrollable Cuisine Pills (Includes 🙏 Fasting / Upvas) -->
-      <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="cuisineTabs"></div>
+      <!-- Row 3: Scrollable Cuisines + Separate Fasting / Upvas Option -->
+      <div class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="cuisineTabs"></div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6">
-    <!-- Aesthetic Funky Hero Card -->
-    <section class="mb-6 rounded-3xl bg-gradient-to-br from-violet-700 via-fuchsia-600 to-orange-500 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-      <div class="hidden sm:block absolute right-8 top-6 text-5xl animate-float select-none pointer-events-none opacity-90">🍛</div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] sm:text-xs font-bold tracking-wide uppercase text-amber-100 mb-3">
-            <span class="diet-mark diet-mark-veg"></span>
-            <span class="diet-mark diet-mark-egg"></span>
-            <span class="diet-mark diet-mark-nonveg"></span>
-            <span id="heroBadgeText">Veg · Egg · Non-Veg · Upvas</span>
-          </div>
-          <h2 id="heroHeading" class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-            Everyday Desi, Upvas &amp; World Flavors
-          </h2>
-          <p id="heroSubtext" class="text-white/90 text-xs sm:text-sm mt-2 leading-relaxed max-w-xl">
-            From Sabudana Khichdi &amp; Kanda Poha to Butter Chicken &amp; Neapolitan Pizza. Scale servings, flip Metric/Imperial, run step timers, or launch Cook Mode.
-          </p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button onclick="selectCuisine('Fasting / Upvas')" class="px-4 py-2 rounded-full bg-white text-violet-800 text-xs sm:text-sm font-extrabold shadow-md hover:bg-amber-50 transition">
-              🙏 Upvas / Fasting
-            </button>
-            <button onclick="selectCuisine('Indian')" class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-bold hover:bg-white/30 transition">
-              🇮🇳 Indian Classics
-            </button>
-          </div>
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Editorial Header Strip -->
+    <section class="mb-7 pb-6 border-b border-sand flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div class="max-w-2xl">
+        <p id="heroEyebrow" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay mb-2">
+          Curated Kitchen · Most Watched First
+        </p>
+        <h2 id="sectionTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight leading-tight">
+          Most Watched Recipes
+        </h2>
+        <p id="sectionSubtitle" class="text-sm text-stone-500 mt-1.5">
+          Top-viewed Indian &amp; world classics — scale servings, convert units, or cook hands-free.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs font-medium text-stone-500 shrink-0">
+        <div>
+          <span id="heroTotalCount" class="font-serif text-xl font-semibold text-ink">--</span>
+          <span id="heroDishesLabel" class="ml-1">recipes</span>
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-          <div class="flex-1 md:flex-none px-5 py-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
-            <div id="heroTotalCount" class="font-display text-2xl sm:text-3xl font-extrabold text-white">--</div>
-            <div id="heroDishesLabel" class="text-[11px] text-white/80 uppercase tracking-wider font-semibold">Dishes</div>
-          </div>
-          <div class="flex-1 md:flex-none px-5 py-3.5 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
-            <div id="heroCuisineCount" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-200">--</div>
-            <div id="heroCuisinesLabel" class="text-[11px] text-white/80 uppercase tracking-wider font-semibold">Cuisines</div>
-          </div>
+        <span class="text-sand">|</span>
+        <div>
+          <span id="heroCuisineCount" class="font-serif text-xl font-semibold text-ink">--</span>
+          <span id="heroCuisinesLabel" class="ml-1">cuisines</span>
         </div>
       </div>
     </section>
 
-    <!-- Section Header & Breakdown -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div>
-        <h3 id="sectionTitle" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">🌍 All World Cuisines</h3>
-        <p id="sectionSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">Loading recipes...</p>
-      </div>
-      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass text-xs font-bold text-slate-700 flex-wrap">
-        <span class="inline-flex items-center gap-1"><span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span></span>
-        <span class="text-slate-300">|</span>
-        <span class="inline-flex items-center gap-1"><span class="diet-mark diet-mark-egg"></span><span id="bannerEggCount">0</span></span>
-        <span class="text-slate-300">|</span>
-        <span class="inline-flex items-center gap-1"><span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span></span>
-      </div>
-    </div>
-
     <!-- Recipe Grid -->
-    <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"></div>
+    <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
 
     <!-- Load More Pagination -->
-    <div id="loadMoreWrap" class="hidden text-center mt-9">
+    <div id="loadMoreWrap" class="hidden text-center mt-10">
       <button id="loadMoreBtn" onclick="loadMoreRecipes()"
-        class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-500 hover:opacity-95 text-white text-sm font-extrabold shadow-lg transition">
+        class="w-full sm:w-auto px-7 py-3 rounded-full border border-ink bg-ink hover:bg-clay hover:border-clay text-alabaster text-sm font-semibold transition">
         Load More Recipes
       </button>
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 glass rounded-3xl mt-4">
-      <div class="text-5xl mb-3">🍽️</div>
-      <h3 id="emptyTitle" class="font-display text-2xl font-extrabold text-slate-900">No matching recipes found</h3>
-      <p id="emptySub" class="text-slate-500 text-sm mt-1 max-w-md mx-auto">Try switching the diet filter to "All", clearing the Quick filter, or exploring All Cuisines.</p>
-      <button id="emptyResetBtn" onclick="resetAllFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white text-sm font-bold shadow-md transition">
-        Reset All Filters
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-sand mt-4">
+      <p class="font-serif text-2xl font-semibold text-ink" id="emptyTitle">No matching recipes found</p>
+      <p id="emptySub" class="text-stone-500 text-sm mt-1.5 max-w-md mx-auto">Try switching the diet filter to "All" or exploring another cuisine.</p>
+      <button id="emptyResetBtn" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-ink text-alabaster text-xs font-semibold hover:bg-clay transition">
+        Reset Filters
       </button>
     </div>
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] truncate px-5 py-2.5 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] truncate px-5 py-2.5 rounded-full bg-ink text-alabaster text-xs font-semibold shadow-lg"></div>
 
   <!-- Recipe Detail Modal (Full-screen on mobile) -->
-  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-md overflow-y-auto p-0 sm:p-4 md:p-6">
+  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-ink/55 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
     <div class="min-h-full flex items-start justify-center">
       <div id="recipeModalContent" class="bg-white w-full min-h-screen sm:min-h-0 max-w-4xl rounded-none sm:rounded-3xl shadow-2xl overflow-hidden animate-fade-in my-0 sm:my-4 relative"></div>
     </div>
   </div>
 
   <!-- Full-Screen Cook Mode -->
-  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-slate-950 text-white flex flex-col"></div>
+  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-ink text-alabaster flex flex-col"></div>
 
-  <!-- Footer -->
-  <footer class="glass border-t border-white/70 mt-14 py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-semibold text-center sm:text-left">
-      <p><span class="font-display font-extrabold text-slate-900 text-sm">FlavorDrop Kitchen</span> · Indian, Upvas &amp; World Flavors</p>
-      <p id="footerRight">Veg · Egg · Non-Veg · Upvas</p>
+  <!-- Minimal Footer -->
+  <footer class="border-t border-sand bg-alabaster mt-16 py-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p class="font-serif text-sm font-semibold text-ink">Saffron &amp; Salt</p>
+      <p id="footerRight">Global &amp; Indian Recipe Archive · Veg, Egg &amp; Non-Veg</p>
     </div>
   </footer>
 
@@ -319,44 +250,40 @@
 
     const I18N = {
       en: {
-        brandTitle: 'FlavorDrop Kitchen',
-        brandTagline: 'Indian, Upvas & World Recipes',
-        searchPlaceholder: 'Search Sabudana Khichdi, Paneer, Biryani, Egg Curry, Pasta...',
-        surprise: 'Surprise Me', favorites: 'Saved', all: 'All', veg: 'Veg', egg: 'Egg', nonveg: 'Non-Veg',
-        quick: 'Quick (<30m)', heroBadge: 'Veg · Egg · Non-Veg · Upvas',
-        heroHeading: 'Everyday Desi, Upvas & World Flavors',
-        heroSub: 'From Sabudana Khichdi & Kanda Poha to Butter Chicken & Neapolitan Pizza. Scale servings, flip Metric/Imperial, run step timers, or launch Cook Mode.',
-        dishes: 'Dishes', cuisines: 'Cuisines', allCuisines: 'All Cuisines', fastingTab: 'Fasting / Upvas',
-        allWorldTitle: '🌍 All World Cuisines', allWorldSub: 'Explore dishes across Indian, Upvas & global kitchens',
-        fastingTitle: '🙏 Fasting / Upvas Recipes', fastingSub: 'Authentic Vrat & Upvas dishes (Sabudana, Bhagar, Kuttu, Rajgira, Makhana)',
-        cuisineSub: 'Veg, Egg & Non-Veg specialties', savedTitle: '❤️ Your Saved Favorites', savedSub: 'Your bookmarked recipes',
-        searchSub: 'Matching dishes by name, cuisine, or ingredient', cookCta: 'Cook →', exactRecipe: 'Full Recipe & Timers',
-        servings: 'Servings', metric: 'Metric', imperial: 'Imperial', video: 'Video', cookMode: 'Cook Mode',
-        ingredients: 'Ingredients', steps: 'Step-by-Step Instructions', prep: 'Prep', cook: 'Cook',
-        previous: '← Previous', next: 'Next →', finish: 'Finish 🎉', exitCook: 'Exit ✕',
-        emptyTitle: 'No matching recipes found', emptySub: 'Try switching the diet filter to "All" or exploring All Cuisines.',
-        resetFilters: 'Reset All Filters', loadMore: 'Load More', remaining: 'more', translating: 'Translating recipe...',
-        footerRight: 'Veg · Egg · Non-Veg · Upvas'
+        brandTitle: 'Saffron & Salt',
+        brandTagline: 'Global & Indian Recipe Archive',
+        searchPlaceholder: 'Search Butter Chicken, Paneer, Biryani, Sabudana...',
+        surprise: "Chef's Pick", favorites: 'Saved', all: 'All', veg: 'Veg', egg: 'Egg', nonveg: 'Non-Veg',
+        quick: 'Under 30 min', eyebrow: 'Curated Kitchen · Most Watched First',
+        dishes: 'recipes', cuisines: 'cuisines', allCuisines: 'Most Watched', fastingTab: 'Fasting / Upvas',
+        allWorldTitle: 'Most Watched Recipes', allWorldSub: 'Top-viewed Indian & world classics — scale servings, convert units, or cook hands-free.',
+        fastingTitle: 'Fasting & Upvas Recipes', fastingSub: 'Dedicated Vrat & Upvas collection — Sabudana, Bhagar, Kuttu, Rajgira & Makhana.',
+        cuisineSub: 'Sorted by popularity · Veg, Egg & Non-Veg', savedTitle: 'Saved Recipes', savedSub: 'Your personal recipe collection',
+        searchSub: 'Matching dishes by name, cuisine, or ingredient', cookCta: 'View Recipe →',
+        servings: 'Servings', metric: 'Metric', imperial: 'Imperial', video: 'Watch Video', cookMode: 'Cook Mode',
+        ingredients: 'Ingredients', steps: 'Method', prep: 'Prep', cook: 'Cook',
+        previous: '← Previous', next: 'Next →', finish: 'Done', exitCook: 'Exit ✕',
+        emptyTitle: 'No matching recipes found', emptySub: 'Try switching the diet filter to "All" or exploring another cuisine.',
+        resetFilters: 'Reset Filters', loadMore: 'Load More', remaining: 'remaining', translating: 'Translating recipe...',
+        footerRight: 'Global & Indian Recipe Archive · Veg, Egg & Non-Veg'
       },
       hi: {
-        brandTitle: 'फ्लेवरड्रॉप किचन',
-        brandTagline: 'भारतीय, उपवास और विश्व व्यंजन',
-        searchPlaceholder: 'साबूदाना खिचड़ी, पनीर, बिरयानी, अंडा करी, पोहा खोजें...',
-        surprise: 'सरप्राइज़ डिश', favorites: 'पसंदीदा', all: 'सभी', veg: 'वेज', egg: 'एग', nonveg: 'नॉन-वेज',
-        quick: 'झटपट (<30 मि.)', heroBadge: 'वेज · एग · नॉन-वेज · उपवास',
-        heroHeading: 'रोज़ाना भारतीय, उपवास और विश्व व्यंजन',
-        heroSub: 'साबूदाना खिचड़ी और कांदा पोहा से लेकर बटर चिकन और पिज़्ज़ा तक। सर्विंग्स बदलें, यूनिट कन्वर्ट करें, टाइमर चलाएं या कुक मोड शुरू करें।',
-        dishes: 'रेसिपी', cuisines: 'व्यंजन', allCuisines: 'सभी व्यंजन', fastingTab: 'उपवास / व्रत',
-        allWorldTitle: '🌍 सभी विश्व व्यंजन', allWorldSub: 'भारतीय, उपवास और अंतरराष्ट्रीय व्यंजनों का संग्रह',
-        fastingTitle: '🙏 उपवास / व्रत रेसिपी', fastingSub: 'साबूदाना, भगर, कुट्टू, राजगिरा और मखाना की खास रेसिपी',
-        cuisineSub: 'वेज, एग और नॉन-वेज खास रेसिपी', savedTitle: '❤️ आपकी पसंदीदा रेसिपी', savedSub: 'आपकी सेव की गई रेसिपी',
-        searchSub: 'नाम, व्यंजन या सामग्री के अनुसार परिणाम', cookCta: 'बनाएं →', exactRecipe: 'पूरी विधि और टाइमर',
-        servings: 'सर्विंग्स', metric: 'मेट्रिक', imperial: 'इंपीरियल', video: 'वीडियो', cookMode: 'कुक मोड',
+        brandTitle: 'केसर और नमक',
+        brandTagline: 'भारतीय और विश्व व्यंजन संग्रह',
+        searchPlaceholder: 'बटर चिकन, पनीर, बिरयानी, साबूदाना खोजें...',
+        surprise: 'शेफ की पसंद', favorites: 'सेव', all: 'सभी', veg: 'वेज', egg: 'एग', nonveg: 'नॉन-वेज',
+        quick: '30 मिनट से कम', eyebrow: 'सबसे लोकप्रिय रेसिपी पहले',
+        dishes: 'रेसिपी', cuisines: 'व्यंजन', allCuisines: 'सबसे लोकप्रिय', fastingTab: 'उपवास / व्रत',
+        allWorldTitle: 'सबसे ज़्यादा देखी गई रेसिपी', allWorldSub: 'लोकप्रिय भारतीय और विश्व व्यंजन — सर्विंग्स बदलें, यूनिट कन्वर्ट करें या कुक मोड चलाएं।',
+        fastingTitle: 'उपवास और व्रत की रेसिपी', fastingSub: 'साबूदाना, भगर, कुट्टू, राजगिरा और मखाना की खास रेसिपी।',
+        cuisineSub: 'लोकप्रियता के अनुसार · वेज, एग और नॉन-वेज', savedTitle: 'आपकी सेव की गई रेसिपी', savedSub: 'आपका व्यक्तिगत संग्रह',
+        searchSub: 'नाम, व्यंजन या सामग्री के अनुसार परिणाम', cookCta: 'विधि देखें →',
+        servings: 'सर्विंग्स', metric: 'मेट्रिक', imperial: 'इंपीरियल', video: 'वीडियो देखें', cookMode: 'कुक मोड',
         ingredients: 'सामग्री', steps: 'बनाने की विधि', prep: 'तैयारी', cook: 'पकाना',
-        previous: '← पिछला', next: 'अगला →', finish: 'पूर्ण 🎉', exitCook: 'बंद करें ✕',
+        previous: '← पिछला', next: 'अगला →', finish: 'पूर्ण', exitCook: 'बंद करें ✕',
         emptyTitle: 'कोई रेसिपी नहीं मिली', emptySub: 'फ़िल्टर को "सभी" पर सेट करें या अन्य व्यंजन देखें।',
-        resetFilters: 'फ़िल्टर रीसेट करें', loadMore: 'और रेसिपी देखें', remaining: 'बाकी', translating: 'रेसिपी अनुवाद हो रही है...',
-        footerRight: 'वेज · एग · नॉन-वेज · उपवास'
+        resetFilters: 'फ़िल्टर रीसेट करें', loadMore: 'और देखें', remaining: 'बाकी', translating: 'अनुवाद हो रहा है...',
+        footerRight: 'भारतीय और विश्व व्यंजन संग्रह · वेज, एग और नॉन-वेज'
       }
     };
 
@@ -373,16 +300,6 @@
       'https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80'
     ]);
-
-    const AREA_FLAGS = {
-      'Fasting / Upvas': '🙏', Indian: '🇮🇳', Italian: '🇮🇹', Japanese: '🇯🇵', Mexican: '🇲🇽',
-      Thai: '🇹🇭', Chinese: '🇨🇳', French: '🇫🇷', Greek: '🇬🇷', Mediterranean: '🫒',
-      American: '🇺🇸', Turkish: '🇹🇷', British: '🇬🇧', Canadian: '🇨🇦', Croatian: '🇭🇷',
-      Dutch: '🇳🇱', Egyptian: '🇪🇬', Filipino: '🇵🇭', Irish: '🇮🇪', Jamaican: '🇯🇲',
-      Kenyan: '🇰🇪', Malaysian: '🇲🇾', Moroccan: '🇲🇦', Polish: '🇵🇱', Portuguese: '🇵🇹',
-      Russian: '🇷🇺', Spanish: '🇪🇸', Tunisian: '🇹🇳', Ukrainian: '🇺🇦', Vietnamese: '🇻🇳',
-      Korean: '🇰🇷', Continental: '🍽️', Asian: '🥢', 'Middle Eastern': '🧆', African: '🌍', Global: '🌍'
-    };
 
     const NON_VEG_CATEGORIES = new Set(['beef', 'chicken', 'lamb', 'pork', 'seafood', 'goat']);
     const NON_VEG_KEYWORDS = [
@@ -402,8 +319,21 @@
     function escapeHTML(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
     function hasDevanagari(str) { return /[\u0900-\u097F]/.test(str || ''); }
 
+    function formatViews(v) {
+      if (!v || v < 100) return '';
+      if (v >= 1000000) return `${(v / 1000000).toFixed(1)}M`;
+      if (v >= 1000) return `${(v / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+      return String(v);
+    }
+
+    function getRecipeViews(r) {
+      const localBoost = state.viewCounts[r.id] || 0;
+      const base = r.views || (r.image ? 1200 : 300);
+      return base + localBoost * 250;
+    }
+
     /* =========================================================================
-       3-WAY DIET CLASSIFIER + FASTING/UPVAS DETECTOR
+       3-WAY DIET CLASSIFIER + FASTING DETECTOR
        ========================================================================= */
     function classifyDiet(mealName = '', category = '', ingredients = [], idMeal = '', explicitDiet = undefined) {
       if (explicitDiet === 'veg' || explicitDiet === 'egg' || explicitDiet === 'nonveg') return explicitDiet;
@@ -431,12 +361,12 @@
 
     function renderDietBadge(diet) {
       if (diet === 'egg') {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] rounded-full bg-white/95 backdrop-blur-sm border border-amber-500/35 text-amber-700 font-bold shadow-sm"><span class="diet-mark diet-mark-egg"></span><span>${t('egg').toUpperCase()}</span></span>`;
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] rounded-full bg-white/95 text-amber-800 font-semibold shadow-sm"><span class="diet-mark diet-mark-egg"></span>${t('egg')}</span>`;
       }
       if (diet === 'nonveg') {
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] rounded-full bg-white/95 backdrop-blur-sm border border-red-500/30 text-red-700 font-bold shadow-sm"><span class="diet-mark diet-mark-nonveg"></span><span>${t('nonveg').toUpperCase()}</span></span>`;
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] rounded-full bg-white/95 text-red-800 font-semibold shadow-sm"><span class="diet-mark diet-mark-nonveg"></span>${t('nonveg')}</span>`;
       }
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] rounded-full bg-white/95 backdrop-blur-sm border border-green-500/30 text-green-700 font-bold shadow-sm"><span class="diet-mark diet-mark-veg"></span><span>${t('veg').toUpperCase()}</span></span>`;
+      return `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] rounded-full bg-white/95 text-green-800 font-semibold shadow-sm"><span class="diet-mark diet-mark-veg"></span>${t('veg')}</span>`;
     }
 
     /* =========================================================================
@@ -483,7 +413,7 @@
     }
 
     /* =========================================================================
-       SMART DISH ICON PLACEHOLDER (Aesthetic Pastel Gradients)
+       REFINED EDITORIAL DISH ICON PLACEHOLDER (Warm Muted Tones)
        ========================================================================= */
     function getDishIcon(title = '', category = '', diet = 'veg') {
       const s = `${title} ${category}`.toLowerCase();
@@ -508,15 +438,11 @@
 
     function renderIconPlaceholderHTML(title, cuisine, category, diet, large = false) {
       const icon = getDishIcon(title, category, diet);
-      const bg = diet === 'egg'
-        ? 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 55%, #FDBA74 100%)'
-        : diet === 'nonveg'
-          ? 'linear-gradient(135deg, #FFE4E6 0%, #FECDD3 55%, #FDBA74 100%)'
-          : 'linear-gradient(135deg, #DCFCE7 0%, #E0E7FF 55%, #FCE7F3 100%)';
+      const bg = diet === 'egg' ? '#F7EFE0' : diet === 'nonveg' ? '#F6EAE6' : '#EEF2EA';
       return `
         <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center select-none" style="background: ${bg};">
-          <div class="${large ? 'w-24 h-24 text-5xl' : 'w-20 h-20 text-4xl'} rounded-3xl bg-white/90 backdrop-blur-sm shadow-md border border-white flex items-center justify-center">${icon}</div>
-          <span class="mt-2.5 px-3 py-0.5 rounded-full bg-white/85 text-slate-700 text-[10px] font-bold tracking-wide shadow-sm">${escapeHTML(category || cuisine || 'Recipe')}</span>
+          <div class="${large ? 'w-20 h-20 text-4xl' : 'w-16 h-16 text-3xl'} rounded-full bg-white/90 border border-sand flex items-center justify-center shadow-sm">${icon}</div>
+          <span class="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500">${escapeHTML(category || cuisine || 'Recipe')}</span>
         </div>`;
     }
 
@@ -528,190 +454,30 @@
     }
 
     /* =========================================================================
-       CURATED RECIPES: FASTING / UPVAS + EVERYDAY INDIAN + WORLD
+       CURATED RECIPES: MOST WATCHED ON TOP + SEPARATE FASTING / UPVAS
        ========================================================================= */
     const CURATED_RECIPES = [
-      // ==================== FASTING / UPVAS (7) ====================
+      // ==================== MOST WATCHED (TOP RANKED) ====================
       {
-        id: 'cur-sabudana-khichdi', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Sabudana Khichdi (Upvas Special)', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
-        prepMin: 10, cookMin: 15, servings: 3, calories: 340, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=non+sticky+sabudana+khichdi+recipe',
+        id: 'cur-butter-chicken', source: 'curated', diet: 'nonveg', views: 184000,
+        title: 'Old Delhi Butter Chicken (Murgh Makhani)', cuisine: 'Indian', region: 'North India', category: 'Chicken',
+        prepMin: 20, cookMin: 30, servings: 4, calories: 560,
+        image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
+        youtube: 'https://www.youtube.com/results?search_query=butter+chicken+recipe',
         ingredients: [
-          { amount: 200, unit: 'g', item: 'Sabudana (tapioca pearls), soaked 4-5 hrs & drained' },
-          { amount: 80, unit: 'g', item: 'Roasted peanuts, coarsely crushed' },
-          { amount: 2, unit: 'pcs', item: 'Medium potatoes, boiled & cubed' },
-          { amount: 2, unit: 'tbsp', item: 'Pure desi ghee' },
-          { amount: 1, unit: 'tsp', item: 'Cumin seeds (jeera) & 3 chopped green chilies' },
-          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt), 1 tsp sugar & lemon juice' }
+          { amount: 700, unit: 'g', item: 'Boneless chicken thighs, cubed' },
+          { amount: 500, unit: 'g', item: 'Ripe tomatoes & 35g cashews' },
+          { amount: 120, unit: 'g', item: 'Yogurt & 60g butter' },
+          { amount: 80, unit: 'ml', item: 'Heavy cream & kasuri methi' }
         ],
         steps: [
-          { text: 'Mix drained fluffy sabudana pearls with coarsely crushed roasted peanuts, rock salt, and sugar so every pearl stays separate.', timerMin: 2 },
-          { text: 'Heat ghee in a pan, splutter cumin seeds and green chilies, then sauté boiled potato cubes for 2 minutes.', timerMin: 3 },
-          { text: 'Add the sabudana-peanut mixture, toss gently, cover, and cook on low heat for 6 minutes until pearls turn translucent.', timerMin: 6 },
-          { text: 'Finish with fresh lemon juice and chopped coriander. Serve hot with sweetened curd (dahi).' }
+          { text: 'Marinate chicken in yogurt, Kashmiri chili, and ginger-garlic paste for 20 minutes; sear charred on high heat.', timerMin: 20 },
+          { text: 'Simmer tomatoes, cashews, and butter 15 minutes; blend silky smooth.', timerMin: 15 },
+          { text: 'Combine chicken, sauce, cream, and crushed kasuri methi; simmer 5 minutes.', timerMin: 5 }
         ]
       },
       {
-        id: 'cur-sabudana-vada', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Crispy Sabudana Vada', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
-        prepMin: 15, cookMin: 15, servings: 4, calories: 390, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=crispy+sabudana+vada+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Soaked sabudana (tapioca pearls)' },
-          { amount: 250, unit: 'g', item: 'Boiled & mashed potatoes' },
-          { amount: 80, unit: 'g', item: 'Coarsely crushed roasted peanuts' },
-          { amount: 3, unit: 'pcs', item: 'Green chilies, finely chopped + 1 tsp cumin seeds' },
-          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & fresh coriander' }
-        ],
-        steps: [
-          { text: 'Combine soaked sabudana, mashed potatoes, crushed peanuts, cumin, green chilies, coriander, and rock salt into a soft dough.', timerMin: 4 },
-          { text: 'Shape into 10–12 flat round patties with greased palms.', timerMin: 4 },
-          { text: 'Deep-fry in medium-hot oil (180°C) for 5 minutes until puffed, golden brown, and crisp. Serve with peanut-curd chutney.', timerMin: 5 }
-        ]
-      },
-      {
-        id: 'cur-bhagar-amti', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Upvas Bhagar (Sama Rice) & Shengdana Amti', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
-        prepMin: 10, cookMin: 20, servings: 3, calories: 320, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=upvas+bhagar+shengdana+amti+recipe',
-        ingredients: [
-          { amount: 180, unit: 'g', item: 'Bhagar / Varai (barnyard millet), washed' },
-          { amount: 100, unit: 'g', item: 'Roasted peanuts, ground smooth with water (for amti)' },
-          { amount: 2, unit: 'tbsp', item: 'Pure ghee' },
-          { amount: 1, unit: 'tsp', item: 'Cumin seeds, 3 green chilies & rock salt' },
-          { amount: 1, unit: 'tbsp', item: 'Kokum or tamarind pulp + 1 tsp jaggery' }
-        ],
-        steps: [
-          { text: 'Heat 1 tbsp ghee, splutter 1/2 tsp cumin and green chili, sauté washed bhagar 2 minutes, add 450ml hot water and rock salt. Cover and cook 10 minutes.', timerMin: 10 },
-          { text: 'For Shengdana Amti: heat 1 tbsp ghee, temper cumin and green chili, pour in peanut paste with 350ml water, kokum, jaggery, and rock salt.', timerMin: 3 },
-          { text: 'Simmer the peanut amti for 8 minutes until velvety. Serve hot over fluffy bhagar.', timerMin: 8 }
-        ]
-      },
-      {
-        id: 'cur-vrat-jeera-aloo', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Vrat Wale Jeera Aloo', cuisine: 'Indian', region: 'North India · Vrat', category: 'Fasting / Upvas',
-        prepMin: 10, cookMin: 12, servings: 3, calories: 280, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=vrat+wale+jeera+aloo+recipe',
-        ingredients: [
-          { amount: 400, unit: 'g', item: 'Boiled potatoes, peeled & cubed' },
-          { amount: 2, unit: 'tbsp', item: 'Desi ghee' },
-          { amount: 1.5, unit: 'tsp', item: 'Cumin seeds (jeera) & 1 tsp grated ginger' },
-          { amount: 2, unit: 'pcs', item: 'Slit green chilies & 1/2 tsp black pepper' },
-          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & lemon juice' }
-        ],
-        steps: [
-          { text: 'Heat ghee in a pan and let cumin seeds crackle until aromatic.', timerMin: 2 },
-          { text: 'Add ginger, green chilies, and cubed potatoes; roast on medium heat for 8 minutes until edges turn golden and crisp.', timerMin: 8 },
-          { text: 'Season with rock salt, freshly cracked black pepper, lemon juice, and coriander.' }
-        ]
-      },
-      {
-        id: 'cur-kuttu-poori', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Kuttu (Buckwheat) Aloo Poori', cuisine: 'Indian', region: 'North India · Vrat', category: 'Fasting / Upvas',
-        prepMin: 10, cookMin: 15, servings: 3, calories: 360, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=kuttu+ke+atte+ki+poori+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Kuttu ka atta (buckwheat flour)' },
-          { amount: 150, unit: 'g', item: 'Boiled & mashed potatoes (for binding)' },
-          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & 1/2 tsp cumin' },
-          { amount: 200, unit: 'ml', item: 'Ghee or peanut oil for frying' }
-        ],
-        steps: [
-          { text: 'Knead kuttu flour, mashed potatoes, rock salt, and a splash of warm water into a firm, pliable dough.', timerMin: 5 },
-          { text: 'Pat or gently roll small discs between parchment sheets dusted with kuttu flour.', timerMin: 4 },
-          { text: 'Fry in medium-hot ghee/oil until puffed and crisp. Serve hot with Vrat Jeera Aloo or curd.', timerMin: 6 }
-        ]
-      },
-      {
-        id: 'cur-makhana-kheer', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Creamy Makhana Kheer (Upvas Sweet)', cuisine: 'Indian', region: 'India · Vrat', category: 'Fasting / Upvas',
-        prepMin: 5, cookMin: 20, servings: 4, calories: 290, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=makhana+kheer+vrat+recipe',
-        ingredients: [
-          { amount: 60, unit: 'g', item: 'Phool makhana (fox nuts)' },
-          { amount: 750, unit: 'ml', item: 'Full-cream milk' },
-          { amount: 60, unit: 'g', item: 'Sugar or jaggery' },
-          { amount: 1, unit: 'tbsp', item: 'Ghee + 2 tbsp chopped almonds & pistachios' },
-          { amount: 0.5, unit: 'tsp', item: 'Cardamom powder & a pinch of saffron' }
-        ],
-        steps: [
-          { text: 'Roast makhana in 1 tbsp ghee on low heat for 5 minutes until crunchy; coarsely crush two-thirds of it.', timerMin: 5 },
-          { text: 'Bring milk to a boil, add whole and crushed makhana, and simmer 12 minutes until thick and creamy.', timerMin: 12 },
-          { text: 'Stir in sugar, saffron, cardamom, and nuts; cook 3 minutes and serve warm or chilled.', timerMin: 3 }
-        ]
-      },
-      {
-        id: 'cur-rajgira-paratha', source: 'curated', diet: 'veg', isFasting: true,
-        title: 'Soft Rajgira (Amaranth) Paratha', cuisine: 'Indian', region: 'Gujarat & Maharashtra · Upvas', category: 'Fasting / Upvas',
-        prepMin: 10, cookMin: 15, servings: 3, calories: 310, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=rajgira+paratha+upvas+recipe',
-        ingredients: [
-          { amount: 180, unit: 'g', item: 'Rajgira flour (amaranth flour)' },
-          { amount: 150, unit: 'g', item: 'Boiled & grated potatoes' },
-          { amount: 1, unit: 'tsp', item: 'Green chili-ginger paste & rock salt' },
-          { amount: 30, unit: 'ml', item: 'Pure ghee for roasting' }
-        ],
-        steps: [
-          { text: 'Mix rajgira flour, grated potatoes, chili-ginger paste, coriander, and rock salt into a soft dough using minimal water.', timerMin: 5 },
-          { text: 'Roll gently between parchment sheets and roast on a hot tawa with ghee until golden spots appear on both sides.', timerMin: 10 }
-        ]
-      },
-
-      // ==================== EVERYDAY INDIAN + WORLD ====================
-      {
-        id: 'cur-kanda-poha', source: 'curated', diet: 'veg',
-        title: 'Maharashtrian Kanda Poha', cuisine: 'Indian', region: 'Maharashtra', category: 'Breakfast',
-        prepMin: 8, cookMin: 10, servings: 3, calories: 270, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=maharashtrian+kanda+poha+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Thick poha (flattened rice), rinsed & drained' },
-          { amount: 2, unit: 'pcs', item: 'Onions, finely chopped + 40g peanuts' },
-          { amount: 1, unit: 'tsp', item: 'Mustard seeds, cumin, turmeric & 10 curry leaves' },
-          { amount: 2, unit: 'pcs', item: 'Green chilies, lemon juice & fresh coriander' }
-        ],
-        steps: [
-          { text: 'Rinse poha in a colander for 20 seconds and let rest 5 minutes so grains soften without turning mushy.', timerMin: 5 },
-          { text: 'Fry peanuts in oil, splutter mustard seeds, cumin, curry leaves, and chilies; sauté onions until translucent.', timerMin: 4 },
-          { text: 'Add turmeric, poha, salt, and 1/2 tsp sugar; steam covered for 3 minutes. Top with lemon juice, coriander, and sev.', timerMin: 3 }
-        ]
-      },
-      {
-        id: 'cur-dal-tadka', source: 'curated', diet: 'veg',
-        title: 'Dhaba Style Dal Tadka', cuisine: 'Indian', region: 'North India', category: 'Dal & Curry',
-        prepMin: 10, cookMin: 20, servings: 4, calories: 310, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=dhaba+style+dal+tadka+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Toor dal & yellow moong dal mix, soaked' },
-          { amount: 1, unit: 'pcs', item: 'Onion & 2 tomatoes, finely chopped' },
-          { amount: 2, unit: 'tbsp', item: 'Desi ghee + 6 crushed garlic cloves' },
-          { amount: 1, unit: 'tsp', item: 'Cumin seeds, Kashmiri chili & 2 dried red chilies' }
-        ],
-        steps: [
-          { text: 'Pressure cook washed dal with 650ml water, turmeric, and salt for 3 whistles until soft.', timerMin: 12 },
-          { text: 'Sauté onion, ginger, and tomatoes in 1 tbsp ghee; stir into cooked dal and simmer 5 minutes.', timerMin: 6 },
-          { text: 'Prepare smoking tadka with remaining ghee, cumin, garlic, hing, dried chilies, and Kashmiri chili; pour over dal.' }
-        ]
-      },
-      {
-        id: 'cur-aloo-paratha', source: 'curated', diet: 'veg',
-        title: 'Punjabi Stuffed Aloo Paratha', cuisine: 'Indian', region: 'Punjab', category: 'Breakfast',
-        prepMin: 15, cookMin: 15, servings: 4, calories: 360, image: '',
-        youtube: 'https://www.youtube.com/results?search_query=punjabi+aloo+paratha+recipe',
-        ingredients: [
-          { amount: 250, unit: 'g', item: 'Whole wheat flour (atta)' },
-          { amount: 350, unit: 'g', item: 'Boiled & mashed potatoes' },
-          { amount: 1, unit: 'tsp', item: 'Amchur, roasted cumin, garam masala & ajwain' },
-          { amount: 40, unit: 'g', item: 'Butter or ghee for roasting' }
-        ],
-        steps: [
-          { text: 'Knead wheat flour with water and salt into a soft dough; rest 10 minutes.', timerMin: 10 },
-          { text: 'Mix mashed potatoes with green chilies, ginger, coriander, amchur, cumin, and salt.', timerMin: 3 },
-          { text: 'Stuff dough balls generously, roll out evenly, and roast on a hot tawa with ghee until crisp and golden. Serve with curd & pickle.', timerMin: 10 }
-        ]
-      },
-      {
-        id: 'cur-paneer-tikka', source: 'curated', diet: 'veg',
+        id: 'cur-paneer-tikka', source: 'curated', diet: 'veg', views: 162000,
         title: 'Smoky Paneer Tikka Masala', cuisine: 'Indian', region: 'North India', category: 'Curry',
         prepMin: 20, cookMin: 25, servings: 4, calories: 480,
         image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
@@ -730,7 +496,58 @@
         ]
       },
       {
-        id: 'cur-anda-curry', source: 'curated', diet: 'egg',
+        id: 'cur-hyd-biryani', source: 'curated', diet: 'nonveg', views: 151000,
+        title: 'Hyderabadi Chicken Dum Biryani', cuisine: 'Indian', region: 'Hyderabad', category: 'Biryani',
+        prepMin: 30, cookMin: 40, servings: 5, calories: 640,
+        image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
+        youtube: 'https://www.youtube.com/results?search_query=hyderabadi+chicken+dum+biryani+recipe',
+        ingredients: [
+          { amount: 750, unit: 'g', item: 'Bone-in chicken' },
+          { amount: 400, unit: 'g', item: 'Aged basmati rice, soaked' },
+          { amount: 150, unit: 'g', item: 'Yogurt & 120g crispy fried onions' },
+          { amount: 45, unit: 'ml', item: 'Ghee & saffron milk' }
+        ],
+        steps: [
+          { text: 'Marinate chicken with yogurt, biryani masala, fried onions, mint, and cilantro for 30 minutes.', timerMin: 30 },
+          { text: 'Parboil basmati rice 5 minutes until 70% cooked.', timerMin: 5 },
+          { text: 'Layer chicken and rice with ghee and saffron milk; seal and dum-cook 25 minutes on low heat.', timerMin: 25 }
+        ]
+      },
+      {
+        id: 'cur-masala-dosa', source: 'curated', diet: 'veg', views: 138000,
+        title: 'Crispy South Indian Masala Dosa', cuisine: 'Indian', region: 'South India', category: 'Breakfast',
+        prepMin: 15, cookMin: 20, servings: 4, calories: 360,
+        image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
+        youtube: 'https://www.youtube.com/results?search_query=crispy+masala+dosa+recipe',
+        ingredients: [
+          { amount: 600, unit: 'ml', item: 'Fermented rice & urad dal dosa batter' },
+          { amount: 500, unit: 'g', item: 'Boiled & mashed potatoes' },
+          { amount: 2, unit: 'pcs', item: 'Sliced onions, mustard seeds & curry leaves' },
+          { amount: 45, unit: 'ml', item: 'Ghee for roasting' }
+        ],
+        steps: [
+          { text: 'Temper mustard seeds, chana dal, curry leaves, and onions; mix with turmeric and mashed potatoes for 4 minutes.', timerMin: 4 },
+          { text: 'Swirl dosa batter thin on a hot tawa, drizzle ghee, roast golden, stuff with potato masala, and fold.', timerMin: 3 }
+        ]
+      },
+      {
+        id: 'cur-margherita', source: 'curated', diet: 'veg', views: 124000,
+        title: 'Neapolitan Margherita Pizza', cuisine: 'Italian', region: 'Naples', category: 'Vegetarian',
+        prepMin: 15, cookMin: 12, servings: 2, calories: 580,
+        image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
+        youtube: 'https://www.youtube.com/results?search_query=neapolitan+margherita+pizza+recipe',
+        ingredients: [
+          { amount: 300, unit: 'g', item: 'Proofed 00 pizza dough' },
+          { amount: 150, unit: 'g', item: 'Crushed San Marzano tomatoes' },
+          { amount: 150, unit: 'g', item: 'Fresh mozzarella & sweet basil' }
+        ],
+        steps: [
+          { text: 'Preheat oven to 250°C with a baking stone for 20 minutes.', timerMin: 20 },
+          { text: 'Stretch dough, top with tomatoes and mozzarella, bake 10 minutes until blistered, finish with basil.', timerMin: 10 }
+        ]
+      },
+      {
+        id: 'cur-anda-curry', source: 'curated', diet: 'egg', views: 112000,
         title: 'Dhaba Style Egg Curry (Anda Masala)', cuisine: 'Indian', region: 'North India', category: 'Egg Curry',
         prepMin: 10, cookMin: 20, servings: 4, calories: 380, image: '',
         youtube: 'https://www.youtube.com/results?search_query=dhaba+style+egg+curry+recipe',
@@ -747,37 +564,163 @@
         ]
       },
       {
-        id: 'cur-butter-chicken', source: 'curated', diet: 'nonveg',
-        title: 'Old Delhi Butter Chicken (Murgh Makhani)', cuisine: 'Indian', region: 'North India', category: 'Chicken',
-        prepMin: 20, cookMin: 30, servings: 4, calories: 560,
-        image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
-        youtube: 'https://www.youtube.com/results?search_query=butter+chicken+recipe',
+        id: 'cur-dal-tadka', source: 'curated', diet: 'veg', views: 98000,
+        title: 'Dhaba Style Dal Tadka', cuisine: 'Indian', region: 'North India', category: 'Dal & Curry',
+        prepMin: 10, cookMin: 20, servings: 4, calories: 310, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=dhaba+style+dal+tadka+recipe',
         ingredients: [
-          { amount: 700, unit: 'g', item: 'Boneless chicken thighs, cubed' },
-          { amount: 500, unit: 'g', item: 'Ripe tomatoes & 35g cashews' },
-          { amount: 120, unit: 'g', item: 'Yogurt & 60g butter' },
-          { amount: 80, unit: 'ml', item: 'Heavy cream & kasuri methi' }
+          { amount: 200, unit: 'g', item: 'Toor dal & yellow moong dal mix, soaked' },
+          { amount: 1, unit: 'pcs', item: 'Onion & 2 tomatoes, finely chopped' },
+          { amount: 2, unit: 'tbsp', item: 'Desi ghee + 6 crushed garlic cloves' },
+          { amount: 1, unit: 'tsp', item: 'Cumin seeds, Kashmiri chili & 2 dried red chilies' }
         ],
         steps: [
-          { text: 'Marinate chicken in yogurt, Kashmiri chili, and ginger-garlic paste for 20 minutes; sear charred on high heat.', timerMin: 20 },
-          { text: 'Simmer tomatoes, cashews, and butter 15 minutes; blend silky smooth.', timerMin: 15 },
-          { text: 'Combine chicken, sauce, cream, and crushed kasuri methi; simmer 5 minutes.', timerMin: 5 }
+          { text: 'Pressure cook washed dal with 650ml water, turmeric, and salt for 3 whistles until soft.', timerMin: 12 },
+          { text: 'Sauté onion, ginger, and tomatoes in 1 tbsp ghee; stir into cooked dal and simmer 5 minutes.', timerMin: 6 },
+          { text: 'Prepare smoking tadka with remaining ghee, cumin, garlic, hing, dried chilies, and Kashmiri chili; pour over dal.' }
         ]
       },
       {
-        id: 'cur-margherita', source: 'curated', diet: 'veg',
-        title: 'Neapolitan Margherita Pizza', cuisine: 'Italian', region: 'Naples', category: 'Vegetarian',
-        prepMin: 15, cookMin: 12, servings: 2, calories: 580,
-        image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
-        youtube: 'https://www.youtube.com/results?search_query=neapolitan+margherita+pizza+recipe',
+        id: 'cur-kanda-poha', source: 'curated', diet: 'veg', views: 94000,
+        title: 'Maharashtrian Kanda Poha', cuisine: 'Indian', region: 'Maharashtra', category: 'Breakfast',
+        prepMin: 8, cookMin: 10, servings: 3, calories: 270, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=maharashtrian+kanda+poha+recipe',
         ingredients: [
-          { amount: 300, unit: 'g', item: 'Proofed 00 pizza dough' },
-          { amount: 150, unit: 'g', item: 'Crushed San Marzano tomatoes' },
-          { amount: 150, unit: 'g', item: 'Fresh mozzarella & sweet basil' }
+          { amount: 200, unit: 'g', item: 'Thick poha (flattened rice), rinsed & drained' },
+          { amount: 2, unit: 'pcs', item: 'Onions, finely chopped + 40g peanuts' },
+          { amount: 1, unit: 'tsp', item: 'Mustard seeds, cumin, turmeric & 10 curry leaves' },
+          { amount: 2, unit: 'pcs', item: 'Green chilies, lemon juice & fresh coriander' }
         ],
         steps: [
-          { text: 'Preheat oven to 250°C with a baking stone for 20 minutes.', timerMin: 20 },
-          { text: 'Stretch dough, top with tomatoes and mozzarella, bake 10 minutes until blistered, finish with basil.', timerMin: 10 }
+          { text: 'Rinse poha in a colander for 20 seconds and let rest 5 minutes so grains soften without turning mushy.', timerMin: 5 },
+          { text: 'Fry peanuts in oil, splutter mustard seeds, cumin, curry leaves, and chilies; sauté onions until translucent.', timerMin: 4 },
+          { text: 'Add turmeric, poha, salt, and 1/2 tsp sugar; steam covered for 3 minutes. Top with lemon juice, coriander, and sev.', timerMin: 3 }
+        ]
+      },
+      {
+        id: 'cur-aloo-paratha', source: 'curated', diet: 'veg', views: 89000,
+        title: 'Punjabi Stuffed Aloo Paratha', cuisine: 'Indian', region: 'Punjab', category: 'Breakfast',
+        prepMin: 15, cookMin: 15, servings: 4, calories: 360, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=punjabi+aloo+paratha+recipe',
+        ingredients: [
+          { amount: 250, unit: 'g', item: 'Whole wheat flour (atta)' },
+          { amount: 350, unit: 'g', item: 'Boiled & mashed potatoes' },
+          { amount: 1, unit: 'tsp', item: 'Amchur, roasted cumin, garam masala & ajwain' },
+          { amount: 40, unit: 'g', item: 'Butter or ghee for roasting' }
+        ],
+        steps: [
+          { text: 'Knead wheat flour with water and salt into a soft dough; rest 10 minutes.', timerMin: 10 },
+          { text: 'Mix mashed potatoes with green chilies, ginger, coriander, amchur, cumin, and salt.', timerMin: 3 },
+          { text: 'Stuff dough balls generously, roll out evenly, and roast on a hot tawa with ghee until crisp and golden.', timerMin: 10 }
+        ]
+      },
+
+      // ==================== SEPARATE FASTING / UPVAS COLLECTION ====================
+      {
+        id: 'cur-sabudana-khichdi', source: 'curated', diet: 'veg', isFasting: true, views: 42000,
+        title: 'Sabudana Khichdi (Upvas Special)', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
+        prepMin: 10, cookMin: 15, servings: 3, calories: 340, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=non+sticky+sabudana+khichdi+recipe',
+        ingredients: [
+          { amount: 200, unit: 'g', item: 'Sabudana (tapioca pearls), soaked 4-5 hrs & drained' },
+          { amount: 80, unit: 'g', item: 'Roasted peanuts, coarsely crushed' },
+          { amount: 2, unit: 'pcs', item: 'Medium potatoes, boiled & cubed' },
+          { amount: 2, unit: 'tbsp', item: 'Pure desi ghee' },
+          { amount: 1, unit: 'tsp', item: 'Cumin seeds (jeera) & 3 chopped green chilies' },
+          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt), 1 tsp sugar & lemon juice' }
+        ],
+        steps: [
+          { text: 'Mix drained fluffy sabudana pearls with coarsely crushed roasted peanuts, rock salt, and sugar so every pearl stays separate.', timerMin: 2 },
+          { text: 'Heat ghee in a pan, splutter cumin seeds and green chilies, then sauté boiled potato cubes for 2 minutes.', timerMin: 3 },
+          { text: 'Add the sabudana-peanut mixture, toss gently, cover, and cook on low heat for 6 minutes until pearls turn translucent.', timerMin: 6 },
+          { text: 'Finish with fresh lemon juice and chopped coriander. Serve hot with sweetened curd.' }
+        ]
+      },
+      {
+        id: 'cur-sabudana-vada', source: 'curated', diet: 'veg', isFasting: true, views: 36000,
+        title: 'Crispy Sabudana Vada', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
+        prepMin: 15, cookMin: 15, servings: 4, calories: 390, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=crispy+sabudana+vada+recipe',
+        ingredients: [
+          { amount: 200, unit: 'g', item: 'Soaked sabudana (tapioca pearls)' },
+          { amount: 250, unit: 'g', item: 'Boiled & mashed potatoes' },
+          { amount: 80, unit: 'g', item: 'Coarsely crushed roasted peanuts' },
+          { amount: 3, unit: 'pcs', item: 'Green chilies, finely chopped + 1 tsp cumin seeds' },
+          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & fresh coriander' }
+        ],
+        steps: [
+          { text: 'Combine soaked sabudana, mashed potatoes, crushed peanuts, cumin, green chilies, coriander, and rock salt into a soft dough.', timerMin: 4 },
+          { text: 'Shape into 10–12 flat round patties with greased palms.', timerMin: 4 },
+          { text: 'Deep-fry in medium-hot oil (180°C) for 5 minutes until puffed, golden brown, and crisp.', timerMin: 5 }
+        ]
+      },
+      {
+        id: 'cur-bhagar-amti', source: 'curated', diet: 'veg', isFasting: true, views: 28000,
+        title: 'Upvas Bhagar (Sama Rice) & Shengdana Amti', cuisine: 'Indian', region: 'Maharashtra · Upvas', category: 'Fasting / Upvas',
+        prepMin: 10, cookMin: 20, servings: 3, calories: 320, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=upvas+bhagar+shengdana+amti+recipe',
+        ingredients: [
+          { amount: 180, unit: 'g', item: 'Bhagar / Varai (barnyard millet), washed' },
+          { amount: 100, unit: 'g', item: 'Roasted peanuts, ground smooth with water (for amti)' },
+          { amount: 2, unit: 'tbsp', item: 'Pure ghee' },
+          { amount: 1, unit: 'tsp', item: 'Cumin seeds, 3 green chilies & rock salt' },
+          { amount: 1, unit: 'tbsp', item: 'Kokum or tamarind pulp + 1 tsp jaggery' }
+        ],
+        steps: [
+          { text: 'Heat 1 tbsp ghee, splutter 1/2 tsp cumin and green chili, sauté washed bhagar 2 minutes, add 450ml hot water and rock salt. Cover and cook 10 minutes.', timerMin: 10 },
+          { text: 'For Shengdana Amti: heat 1 tbsp ghee, temper cumin and green chili, pour in peanut paste with 350ml water, kokum, jaggery, and rock salt.', timerMin: 3 },
+          { text: 'Simmer the peanut amti for 8 minutes until velvety. Serve hot over fluffy bhagar.', timerMin: 8 }
+        ]
+      },
+      {
+        id: 'cur-vrat-jeera-aloo', source: 'curated', diet: 'veg', isFasting: true, views: 26000,
+        title: 'Vrat Wale Jeera Aloo', cuisine: 'Indian', region: 'North India · Vrat', category: 'Fasting / Upvas',
+        prepMin: 10, cookMin: 12, servings: 3, calories: 280, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=vrat+wale+jeera+aloo+recipe',
+        ingredients: [
+          { amount: 400, unit: 'g', item: 'Boiled potatoes, peeled & cubed' },
+          { amount: 2, unit: 'tbsp', item: 'Desi ghee' },
+          { amount: 1.5, unit: 'tsp', item: 'Cumin seeds (jeera) & 1 tsp grated ginger' },
+          { amount: 2, unit: 'pcs', item: 'Slit green chilies & 1/2 tsp black pepper' },
+          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & lemon juice' }
+        ],
+        steps: [
+          { text: 'Heat ghee in a pan and let cumin seeds crackle until aromatic.', timerMin: 2 },
+          { text: 'Add ginger, green chilies, and cubed potatoes; roast on medium heat for 8 minutes until edges turn golden.', timerMin: 8 },
+          { text: 'Season with rock salt, freshly cracked black pepper, lemon juice, and coriander.' }
+        ]
+      },
+      {
+        id: 'cur-kuttu-poori', source: 'curated', diet: 'veg', isFasting: true, views: 22000,
+        title: 'Kuttu (Buckwheat) Aloo Poori', cuisine: 'Indian', region: 'North India · Vrat', category: 'Fasting / Upvas',
+        prepMin: 10, cookMin: 15, servings: 3, calories: 360, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=kuttu+ke+atte+ki+poori+recipe',
+        ingredients: [
+          { amount: 200, unit: 'g', item: 'Kuttu ka atta (buckwheat flour)' },
+          { amount: 150, unit: 'g', item: 'Boiled & mashed potatoes (for binding)' },
+          { amount: 1, unit: 'tsp', item: 'Sendha namak (rock salt) & 1/2 tsp cumin' },
+          { amount: 200, unit: 'ml', item: 'Ghee or peanut oil for frying' }
+        ],
+        steps: [
+          { text: 'Knead kuttu flour, mashed potatoes, rock salt, and warm water into a firm dough.', timerMin: 5 },
+          { text: 'Gently pat into small discs and fry in medium-hot ghee/oil until puffed and crisp.', timerMin: 6 }
+        ]
+      },
+      {
+        id: 'cur-makhana-kheer', source: 'curated', diet: 'veg', isFasting: true, views: 21000,
+        title: 'Creamy Makhana Kheer (Upvas Sweet)', cuisine: 'Indian', region: 'India · Vrat', category: 'Fasting / Upvas',
+        prepMin: 5, cookMin: 20, servings: 4, calories: 290, image: '',
+        youtube: 'https://www.youtube.com/results?search_query=makhana+kheer+vrat+recipe',
+        ingredients: [
+          { amount: 60, unit: 'g', item: 'Phool makhana (fox nuts)' },
+          { amount: 750, unit: 'ml', item: 'Full-cream milk' },
+          { amount: 60, unit: 'g', item: 'Sugar or jaggery' },
+          { amount: 1, unit: 'tbsp', item: 'Ghee + 2 tbsp chopped almonds & pistachios' },
+          { amount: 0.5, unit: 'tsp', item: 'Cardamom powder & saffron' }
+        ],
+        steps: [
+          { text: 'Roast makhana in ghee for 5 minutes until crunchy; coarsely crush two-thirds of it.', timerMin: 5 },
+          { text: 'Simmer milk with makhana for 12 minutes until thick, then stir in sugar, saffron, cardamom, and nuts.', timerMin: 12 }
         ]
       }
     ];
@@ -799,6 +742,7 @@
       visibleCount: PAGE_SIZE,
       mealCache: {},
       favorites: JSON.parse(localStorage.getItem('global_indian_hub_favs_v3') || '[]'),
+      viewCounts: JSON.parse(localStorage.getItem('saffron_salt_views_v1') || '{}'),
       activeRecipe: null,
       servings: 4,
       unitSystem: 'metric',
@@ -819,9 +763,7 @@
       document.getElementById('labelDietEgg').textContent = t('egg');
       document.getElementById('labelDietNonVeg').textContent = t('nonveg');
       document.getElementById('quickLabel').textContent = t('quick');
-      document.getElementById('heroBadgeText').textContent = t('heroBadge');
-      document.getElementById('heroHeading').textContent = t('heroHeading');
-      document.getElementById('heroSubtext').textContent = t('heroSub');
+      document.getElementById('heroEyebrow').textContent = t('eyebrow');
       document.getElementById('heroDishesLabel').textContent = t('dishes');
       document.getElementById('heroCuisinesLabel').textContent = t('cuisines');
       document.getElementById('emptyTitle').textContent = t('emptyTitle');
@@ -832,8 +774,8 @@
       document.querySelectorAll('[data-lang-btn]').forEach(btn => {
         const active = btn.dataset.langBtn === state.lang;
         btn.className = active
-          ? 'px-2.5 sm:px-3 py-1 rounded-full transition bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-sm'
-          : 'px-2.5 sm:px-3 py-1 rounded-full transition text-slate-600 hover:bg-slate-100';
+          ? 'px-2.5 sm:px-3 py-1 rounded-full transition bg-ink text-alabaster'
+          : 'px-2.5 sm:px-3 py-1 rounded-full transition text-stone-600 hover:text-ink';
       });
     }
 
@@ -890,6 +832,7 @@
               source: 'custom',
               diet,
               isFasting: isFastingRecipe(r),
+              views: r.views || (cleanImg ? 4500 : 1100),
               title: r.title || 'Recipe',
               cuisine: r.cuisine || 'Indian',
               region: r.region || r.cuisine || 'World',
@@ -937,7 +880,7 @@
       });
       const diet = classifyDiet(meal.strMeal, meal.strCategory, ingredients, meal.idMeal);
       return {
-        id: String(meal.idMeal), source: 'api', diet,
+        id: String(meal.idMeal), source: 'api', diet, views: 6200,
         title: meal.strMeal, cuisine: meal.strArea || 'Global', region: meal.strArea || 'World',
         category: meal.strCategory || 'Main', prepMin: 15, cookMin: 25, servings: 4,
         calories: diet === 'veg' ? 390 : 510, image: meal.strMealThumb || '', youtube: meal.strYoutube || '',
@@ -946,7 +889,7 @@
     }
 
     /* =========================================================================
-       INIT, CUISINES & FILTERING
+       INIT, CUISINES & MOST-WATCHED SORTING
        ========================================================================= */
     async function initApp() {
       applyStaticI18n();
@@ -983,32 +926,41 @@
     }
 
     function renderCuisineTabs() {
+      // Fasting / Upvas is kept as a separate dedicated option (not on top of All Cuisines)
       const tabs = [
-        { id: 'All Cuisines', label: t('allCuisines'), icon: '🌍' },
-        { id: 'Fasting / Upvas', label: t('fastingTab'), icon: '🙏' },
-        ...state.areas.map(a => ({ id: a, label: a, icon: AREA_FLAGS[a] || '🍽️' }))
+        { id: 'All Cuisines', label: t('allCuisines') },
+        ...state.areas.map(a => ({ id: a, label: a })),
+        { id: 'Fasting / Upvas', label: t('fastingTab') }
       ];
       document.getElementById('cuisineTabs').innerHTML = tabs.map(tab => {
         const active = !state.showingFavorites && !state.searchQuery && state.activeCuisine === tab.id;
         return `
           <button onclick="selectCuisine('${escapeHTML(tab.id)}')"
-            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
               active
-                ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md'
-                : 'bg-white/85 text-slate-700 border border-slate-200/80 hover:border-violet-400 hover:text-violet-700 shadow-sm'
+                ? 'bg-ink text-alabaster border-ink'
+                : 'bg-white text-stone-600 border-sand hover:border-ink/40 hover:text-ink'
             }">
-            <span>${tab.icon}</span><span>${escapeHTML(tab.label)}</span>
+            ${escapeHTML(tab.label)}
           </button>`;
       }).join('');
     }
 
-    function deduplicateRecipes(list) {
+    function deduplicateAndSortMostWatched(list, excludeFastingFromTop = false) {
       const seen = new Set();
-      return list.filter(r => {
+      const unique = list.filter(r => {
         const key = (r.title || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097F]/g, '');
         if (!key || seen.has(key)) return false;
         seen.add(key);
         return true;
+      });
+      return unique.sort((a, b) => {
+        if (excludeFastingFromTop) {
+          const af = a.isFasting ? 1 : 0;
+          const bf = b.isFasting ? 1 : 0;
+          if (af !== bf) return af - bf; // Keep fasting recipes out of top slots
+        }
+        return getRecipeViews(b) - getRecipeViews(a);
       });
     }
 
@@ -1029,7 +981,7 @@
         titleEl.textContent = t('fastingTitle');
         subEl.textContent = t('fastingSub');
         const allLocal = [...CURATED_RECIPES, ...state.customRecipes];
-        state.rawPool = deduplicateRecipes(allLocal.filter(isFastingRecipe));
+        state.rawPool = deduplicateAndSortMostWatched(allLocal.filter(isFastingRecipe), false);
         applyFiltersAndRender();
         return;
       }
@@ -1047,19 +999,18 @@
               meals.slice(0, 6).forEach(m => {
                 apiList.push({
                   id: String(m.idMeal), source: 'api', diet: classifyDiet(m.strMeal, '', [], m.idMeal),
-                  title: m.strMeal, cuisine: area, category: `${area} Dish`, prepMin: 15, cookMin: 25, image: m.strMealThumb || ''
+                  views: 8500, title: m.strMeal, cuisine: area, category: `${area} Dish`, prepMin: 15, cookMin: 25, image: m.strMealThumb || ''
                 });
               });
             });
           } catch (_) {}
         }
-        state.rawPool = deduplicateRecipes([...CURATED_RECIPES, ...state.customRecipes, ...apiList]);
+        state.rawPool = deduplicateAndSortMostWatched([...CURATED_RECIPES, ...state.customRecipes, ...apiList], true);
         applyFiltersAndRender();
         return;
       }
 
-      const flag = AREA_FLAGS[cuisine] || '🍽️';
-      titleEl.textContent = `${flag} ${cuisine}`;
+      titleEl.textContent = cuisine;
       subEl.textContent = t('cuisineSub');
 
       const localMatches = [...CURATED_RECIPES, ...state.customRecipes].filter(r => (r.cuisine || '').toLowerCase() === cuisine.toLowerCase());
@@ -1068,11 +1019,11 @@
         const data = await fetchJSON(`${API_BASE}/filter.php?a=${encodeURIComponent(cuisine)}`);
         apiMeals = (data.meals || []).map(m => ({
           id: String(m.idMeal), source: 'api', diet: classifyDiet(m.strMeal, '', [], m.idMeal),
-          title: m.strMeal, cuisine, category: `${cuisine} Dish`, prepMin: 15, cookMin: 25, image: m.strMealThumb || ''
+          views: 8500, title: m.strMeal, cuisine, category: `${cuisine} Dish`, prepMin: 15, cookMin: 25, image: m.strMealThumb || ''
         }));
       } catch (_) {}
 
-      state.rawPool = deduplicateRecipes([...localMatches, ...apiMeals]);
+      state.rawPool = deduplicateAndSortMostWatched([...localMatches, ...apiMeals], true);
       applyFiltersAndRender();
     }
 
@@ -1087,7 +1038,7 @@
       renderCuisineTabs();
       renderSkeletons(6);
 
-      document.getElementById('sectionTitle').textContent = `🔎 "${q}"`;
+      document.getElementById('sectionTitle').textContent = `“${q}”`;
       document.getElementById('sectionSubtitle').textContent = t('searchSub');
 
       const ql = q.toLowerCase();
@@ -1103,7 +1054,7 @@
         apiMatches = (data.meals || []).map(m => { const n = normalizeMealDB(m); state.mealCache[n.id] = n; return n; });
       } catch (_) {}
 
-      state.rawPool = deduplicateRecipes([...localMatches, ...apiMatches]);
+      state.rawPool = deduplicateAndSortMostWatched([...localMatches, ...apiMatches], false);
       applyFiltersAndRender();
     }
 
@@ -1120,9 +1071,6 @@
       document.getElementById('countVeg').textContent = vegList.length;
       document.getElementById('countEgg').textContent = eggList.length;
       document.getElementById('countNonVeg').textContent = nonVegList.length;
-      document.getElementById('bannerVegCount').textContent = vegList.length;
-      document.getElementById('bannerEggCount').textContent = eggList.length;
-      document.getElementById('bannerNonVegCount').textContent = nonVegList.length;
 
       let filtered = afterQuick;
       if (state.dietFilter === 'veg') filtered = vegList;
@@ -1138,34 +1086,32 @@
 
     function updateDietFilterButtons() {
       const styles = {
-        all: 'bg-slate-900 text-white shadow-sm',
-        veg: 'bg-green-600 text-white shadow-sm',
-        egg: 'bg-amber-500 text-white shadow-sm',
-        nonveg: 'bg-red-600 text-white shadow-sm'
+        all: 'bg-white text-ink shadow-sm',
+        veg: 'bg-white text-green-800 shadow-sm',
+        egg: 'bg-white text-amber-800 shadow-sm',
+        nonveg: 'bg-white text-red-800 shadow-sm'
       };
       ['all', 'veg', 'egg', 'nonveg'].forEach(key => {
         const btn = document.getElementById(`dietBtn${key === 'nonveg' ? 'NonVeg' : key.charAt(0).toUpperCase() + key.slice(1)}`);
         if (!btn) return;
-        const base = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold transition whitespace-nowrap ';
-        btn.className = base + (state.dietFilter === key ? styles[key] : 'text-slate-700 hover:bg-slate-100');
+        const base = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition whitespace-nowrap ';
+        btn.className = base + (state.dietFilter === key ? styles[key] : 'text-stone-600 hover:text-ink');
       });
     }
 
     function toggleQuickFilter() {
       state.quickOnly = !state.quickOnly;
       const btn = document.getElementById('quickFilterBtn');
-      if (state.quickOnly) {
-        btn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white text-xs sm:text-sm font-bold shadow-md transition whitespace-nowrap';
-      } else {
-        btn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200/80 bg-white/90 text-xs sm:text-sm font-bold text-slate-700 hover:border-orange-400 transition shadow-sm whitespace-nowrap';
-      }
+      btn.className = state.quickOnly
+        ? 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-clay bg-clay text-alabaster text-xs font-semibold transition whitespace-nowrap'
+        : 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sand bg-white text-xs font-semibold text-stone-700 hover:border-ink/40 transition whitespace-nowrap';
       applyFiltersAndRender();
     }
 
     function resetAllFilters() {
       state.dietFilter = 'all'; state.quickOnly = false; state.showingFavorites = false;
       updateDietFilterButtons();
-      document.getElementById('quickFilterBtn').className = 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-slate-200/80 bg-white/90 text-xs sm:text-sm font-bold text-slate-700 hover:border-orange-400 transition shadow-sm whitespace-nowrap';
+      document.getElementById('quickFilterBtn').className = 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-sand bg-white text-xs font-semibold text-stone-700 hover:border-ink/40 transition whitespace-nowrap';
       selectCuisine('All Cuisines');
     }
 
@@ -1180,22 +1126,21 @@
 
     function openSurpriseRecipe() {
       const pool = state.displayedRecipes.length ? state.displayedRecipes : CURATED_RECIPES;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const pick = pool[Math.floor(Math.random() * Math.min(pool.length, 20))];
       if (!pick) return showToast(t('emptyTitle'));
-      showToast(`🎲 ${pick.title}`);
       handleCardClick(pick.id);
     }
 
     /* =========================================================================
-       GRID RENDERING + ASYNC CARD TITLE TRANSLATION
+       EDITORIAL GRID RENDERING
        ========================================================================= */
     function renderSkeletons(count = 8) {
       document.getElementById('emptyState').classList.add('hidden');
       document.getElementById('loadMoreWrap').classList.add('hidden');
       document.getElementById('recipeGrid').innerHTML = Array.from({ length: count }).map(() => `
-        <div class="glass-card rounded-3xl overflow-hidden">
+        <div class="editorial-card rounded-2xl overflow-hidden">
           <div class="aspect-[4/3] skeleton"></div>
-          <div class="p-4 space-y-2.5"><div class="h-3 w-24 rounded-full skeleton"></div><div class="h-5 w-3/4 rounded-full skeleton"></div></div>
+          <div class="p-4 space-y-2.5"><div class="h-2.5 w-20 rounded-full skeleton"></div><div class="h-5 w-3/4 rounded-full skeleton"></div></div>
         </div>`).join('');
     }
 
@@ -1212,11 +1157,11 @@
       const slice = recipes.slice(0, state.visibleCount);
       grid.innerHTML = slice.map(r => {
         const isFav = state.favorites.some(f => f.id === r.id);
-        const flag = r.isFasting ? '🙏' : (AREA_FLAGS[r.cuisine] || '🍽️');
         const totalMin = (r.prepMin || 15) + (r.cookMin || 25);
+        const viewsStr = formatViews(getRecipeViews(r));
         const safeId = escapeHTML(r.id);
         const safeTitle = escapeHTML(r.title);
-        const safeCuisine = escapeHTML(r.isFasting ? 'Upvas' : r.cuisine);
+        const safeCuisine = escapeHTML(r.cuisine);
         const safeCategory = escapeHTML(r.category || 'Classic');
 
         const mediaHTML = r.image
@@ -1226,29 +1171,24 @@
           : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.diet, false);
 
         return `
-          <article onclick="handleCardClick('${safeId}')" class="group glass-card rounded-3xl overflow-hidden cursor-pointer flex flex-col">
-            <div class="relative aspect-[4/3] overflow-hidden">
+          <article onclick="handleCardClick('${safeId}')" class="group editorial-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-linen">
               ${mediaHTML}
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-slate-950/10 pointer-events-none"></div>
               <div class="absolute top-3 left-3 z-10">${renderDietBadge(r.diet)}</div>
-              <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}')" aria-label="Save favorite"
-                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-sm hover:scale-110 transition">
-                <span>${isFav ? '❤️' : '🤍'}</span>
+              <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}')" aria-label="Save recipe"
+                class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-sm shadow-sm hover:scale-105 transition">
+                <span>${isFav ? '♥' : '♡'}</span>
               </button>
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-bold text-white">
-                <span class="px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md truncate max-w-[65%]">${flag} ${safeCuisine}</span>
-                <span class="px-2.5 py-1 rounded-full bg-slate-950/60 backdrop-blur-md shrink-0">⏱️ ${totalMin}m</span>
-              </div>
             </div>
             <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold text-violet-600/80 truncate">${escapeHTML(r.region && r.region !== r.cuisine ? r.region : safeCategory)}</span>
-                ${r.calories ? `<span class="text-[11px] text-slate-400 font-semibold shrink-0">${r.calories} kcal</span>` : ''}
+              <div class="flex items-center justify-between gap-2 text-[11px] font-medium text-stone-400 mb-1.5">
+                <span class="uppercase tracking-wider truncate">${safeCuisine}</span>
+                <span class="shrink-0">${totalMin}m${viewsStr ? ` · ${viewsStr} views` : ''}</span>
               </div>
-              <h3 data-card-title="${safeId}" class="font-display text-lg font-extrabold text-slate-900 group-hover:text-violet-700 transition leading-snug flex-1">${safeTitle}</h3>
-              <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="text-slate-400 font-medium">${t('exactRecipe')}</span>
-                <span class="font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-orange-500">${t('cookCta')}</span>
+              <h3 data-card-title="${safeId}" class="font-serif text-lg font-semibold text-ink group-hover:text-clay transition leading-snug flex-1">${safeTitle}</h3>
+              <div class="mt-3 pt-2.5 border-t border-linen flex items-center justify-between text-xs">
+                <span class="text-stone-400 truncate max-w-[60%]">${safeCategory}</span>
+                <span class="font-semibold text-clay">${t('cookCta')}</span>
               </div>
             </div>
           </article>`;
@@ -1384,7 +1324,7 @@
       const timer = state.activeTimers[stepIdx];
       timer.intervalId = setInterval(() => {
         timer.remainingSec--;
-        if (timer.remainingSec <= 0) { clearInterval(timer.intervalId); timer.running = false; timer.remainingSec = 0; playTimerChime(); showToast(`⏰ Step ${stepIdx + 1} done!`); }
+        if (timer.remainingSec <= 0) { clearInterval(timer.intervalId); timer.running = false; timer.remainingSec = 0; playTimerChime(); showToast(`Step ${stepIdx + 1} timer complete`); }
         updateTimerDisplays();
       }, 1000);
       updateTimerDisplays();
@@ -1395,7 +1335,7 @@
     function updateTimerDisplays() {
       Object.entries(state.activeTimers).forEach(([idx, tm]) => {
         document.querySelectorAll(`[data-timer-btn="${idx}"]`).forEach(el => {
-          el.textContent = tm.running ? `⏸ ${formatSec(tm.remainingSec)}` : (tm.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(tm.remainingSec)}`);
+          el.textContent = tm.running ? `⏸ ${formatSec(tm.remainingSec)}` : (tm.remainingSec === 0 ? '✓ Done' : `▶ ${formatSec(tm.remainingSec)}`);
         });
       });
     }
@@ -1404,13 +1344,17 @@
        RECIPE MODAL & COOK MODE
        ========================================================================= */
     async function handleCardClick(id) {
+      // Track views so frequently opened recipes rise in popularity
+      state.viewCounts[id] = (state.viewCounts[id] || 0) + 1;
+      localStorage.setItem('saffron_salt_views_v1', JSON.stringify(state.viewCounts));
+
       const local = [...CURATED_RECIPES, ...state.customRecipes, ...state.favorites].find(r => r.id === id);
       if (local && local.ingredients && local.ingredients.length) { openRecipeModalWithData(local); return; }
       if (state.mealCache[id]) { openRecipeModalWithData(state.mealCache[id]); return; }
 
       document.getElementById('recipeModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      document.getElementById('recipeModalContent').innerHTML = `<div class="p-12 text-center space-y-3"><div class="w-10 h-10 mx-auto rounded-full border-4 border-violet-200 border-t-violet-600 animate-spin"></div><p class="font-display text-lg font-bold text-slate-900">Loading recipe...</p></div>`;
+      document.getElementById('recipeModalContent').innerHTML = `<div class="p-14 text-center space-y-3"><div class="w-8 h-8 mx-auto rounded-full border-2 border-sand border-t-ink animate-spin"></div><p class="font-serif text-lg text-ink">Loading recipe...</p></div>`;
 
       try {
         const data = await fetchJSON(`${API_BASE}/lookup.php?i=${encodeURIComponent(id)}`);
@@ -1434,7 +1378,7 @@
       const sample = `${recipe.title} ${(recipe.steps[0]?.text || '')}`;
       const needsTrans = (state.lang === 'en' && hasDevanagari(sample)) || (state.lang === 'hi' && !hasDevanagari(sample));
       if (needsTrans) {
-        document.getElementById('recipeModalContent').innerHTML = `<div class="p-12 text-center space-y-3"><div class="w-10 h-10 mx-auto rounded-full border-4 border-violet-200 border-t-violet-600 animate-spin"></div><p class="font-display text-lg font-bold text-slate-900">${t('translating')}</p></div>`;
+        document.getElementById('recipeModalContent').innerHTML = `<div class="p-14 text-center space-y-3"><div class="w-8 h-8 mx-auto rounded-full border-2 border-sand border-t-ink animate-spin"></div><p class="font-serif text-lg text-ink">${t('translating')}</p></div>`;
         const localized = await getLocalizedRecipe(recipe, state.lang);
         if (state.activeRecipe && state.activeRecipe.id === recipe.id) { state.activeRecipe = localized; renderRecipeModal(); }
       } else {
@@ -1450,76 +1394,76 @@
       const r = state.activeRecipe; if (!r) return;
       const isFav = state.favorites.some(f => f.id === r.id);
       const checked = state.checkedIngredients[r.id] || new Set();
-      const flag = r.isFasting ? '🙏' : (AREA_FLAGS[r.cuisine] || '🍽️');
       const safeTitle = escapeHTML(r.title);
-      const safeCuisine = escapeHTML(r.isFasting ? 'Upvas' : r.cuisine);
+      const safeCuisine = escapeHTML(r.cuisine);
       const safeCategory = escapeHTML(r.category || 'Classic');
 
       const heroMedia = r.image
-        ? `<img src="${escapeHTML(r.image)}" alt="${safeTitle}" data-title="${safeTitle}" data-cuisine="${safeCuisine}" data-category="${safeCategory}" data-diet="${r.diet}" data-large="1" onerror="handleBrokenImage(this)" class="w-full h-full object-cover opacity-90" />`
+        ? `<img src="${escapeHTML(r.image)}" alt="${safeTitle}" data-title="${safeTitle}" data-cuisine="${safeCuisine}" data-category="${safeCategory}" data-diet="${r.diet}" data-large="1" onerror="handleBrokenImage(this)" class="w-full h-full object-cover" />`
         : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.diet, true);
 
       document.getElementById('recipeModalContent').innerHTML = `
-        <div class="relative h-60 sm:h-80 bg-slate-900">
+        <div class="relative h-60 sm:h-80 bg-linen">
           ${heroMedia}
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent pointer-events-none"></div>
-          <div class="no-print absolute top-3.5 left-3.5 right-3.5 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent pointer-events-none"></div>
+          <div class="no-print absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
               ${renderDietBadge(r.diet)}
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 text-xs font-bold text-slate-900 shadow">${flag} ${safeCuisine}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/95 text-[11px] font-semibold text-ink shadow-sm">${safeCuisine}</span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="setLanguage(state.lang === 'en' ? 'hi' : 'en')" class="px-3 h-9 rounded-full bg-white/95 text-slate-900 text-xs font-bold shadow">${state.lang === 'en' ? 'हिंदी' : 'EN'}</button>
-              <button onclick="toggleFavoriteActive()" class="w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow">${isFav ? '❤️' : '🤍'}</button>
-              <button onclick="window.print()" class="hidden sm:flex w-9 h-9 rounded-full bg-white/95 items-center justify-center shadow text-slate-900">🖨️</button>
-              <button onclick="closeRecipeModal()" class="w-9 h-9 rounded-full bg-slate-900/90 text-white flex items-center justify-center shadow font-bold" aria-label="Close">✕</button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setLanguage(state.lang === 'en' ? 'hi' : 'en')" class="px-3 h-9 rounded-full bg-white/95 text-ink text-xs font-semibold shadow-sm">${state.lang === 'en' ? 'हिंदी' : 'EN'}</button>
+              <button onclick="toggleFavoriteActive()" class="w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow-sm">${isFav ? '♥' : '♡'}</button>
+              <button onclick="window.print()" class="hidden sm:flex w-9 h-9 rounded-full bg-white/95 items-center justify-center shadow-sm text-ink text-xs">Print</button>
+              <button onclick="closeRecipeModal()" class="w-9 h-9 rounded-full bg-ink/90 text-alabaster flex items-center justify-center shadow-sm font-semibold" aria-label="Close">✕</button>
             </div>
           </div>
-          <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">${safeTitle}</h2>
-            <div class="flex flex-wrap items-center gap-2 mt-2.5 text-xs font-semibold">
-              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md">${t('prep')}: ${r.prepMin || 15}m</span>
-              <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md">${t('cook')}: ${r.cookMin || 25}m</span>
-              ${r.calories ? `<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md">${r.calories} kcal</span>` : ''}
+          <div class="absolute bottom-5 left-5 right-5 text-white">
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">${safeTitle}</h2>
+            <div class="flex flex-wrap items-center gap-3 mt-2 text-xs text-white/85 font-medium">
+              <span>${t('prep')}: ${r.prepMin || 15}m</span>
+              <span>·</span>
+              <span>${t('cook')}: ${r.cookMin || 25}m</span>
+              ${r.calories ? `<span>·</span><span>${r.calories} kcal</span>` : ''}
             </div>
           </div>
         </div>
 
-        <div class="no-print bg-slate-50/90 border-b border-slate-200/80 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-sm text-xs font-bold">
-              <span class="text-slate-500">${t('servings')}</span>
-              <button onclick="changeServings(-1)" class="w-6 h-6 rounded-full bg-slate-100 font-bold">−</button>
-              <span class="w-5 text-center font-extrabold text-slate-900">${state.servings}</span>
-              <button onclick="changeServings(1)" class="w-6 h-6 rounded-full bg-slate-100 font-bold">+</button>
+        <div class="no-print bg-alabaster border-b border-sand px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-sand text-xs font-semibold">
+              <span class="text-stone-500">${t('servings')}</span>
+              <button onclick="changeServings(-1)" class="w-6 h-6 rounded-full bg-linen font-bold">−</button>
+              <span class="w-5 text-center font-bold text-ink">${state.servings}</span>
+              <button onclick="changeServings(1)" class="w-6 h-6 rounded-full bg-linen font-bold">+</button>
             </div>
-            <div class="inline-flex bg-white p-0.5 rounded-full border border-slate-200 shadow-sm text-xs font-bold">
-              <button onclick="setUnitSystem('metric')" class="px-3 py-1.5 rounded-full ${state.unitSystem === 'metric' ? 'bg-slate-900 text-white' : 'text-slate-600'}">${t('metric')}</button>
-              <button onclick="setUnitSystem('imperial')" class="px-3 py-1.5 rounded-full ${state.unitSystem === 'imperial' ? 'bg-slate-900 text-white' : 'text-slate-600'}">${t('imperial')}</button>
+            <div class="inline-flex bg-linen p-0.5 rounded-full text-xs font-semibold">
+              <button onclick="setUnitSystem('metric')" class="px-3 py-1.5 rounded-full ${state.unitSystem === 'metric' ? 'bg-ink text-alabaster' : 'text-stone-600'}">${t('metric')}</button>
+              <button onclick="setUnitSystem('imperial')" class="px-3 py-1.5 rounded-full ${state.unitSystem === 'imperial' ? 'bg-ink text-alabaster' : 'text-stone-600'}">${t('imperial')}</button>
             </div>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
-            ${r.youtube ? `<a href="${escapeHTML(r.youtube)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow-sm">▶ ${t('video')}</a>` : ''}
-            <button onclick="openCookMode()" class="flex-1 sm:flex-none px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs sm:text-sm font-bold shadow-md">👨‍🍳 ${t('cookMode')}</button>
+            ${r.youtube ? `<a href="${escapeHTML(r.youtube)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-4 py-2 rounded-full border border-sand bg-white hover:border-ink text-ink text-xs font-semibold transition">▶ ${t('video')}</a>` : ''}
+            <button onclick="openCookMode()" class="flex-1 sm:flex-none px-4 py-2 rounded-full bg-clay hover:bg-clayDark text-white text-xs font-semibold transition">${t('cookMode')}</button>
           </div>
         </div>
 
-        <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10">
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
           <div class="lg:col-span-5">
-            <div class="bg-gradient-to-br from-orange-50/70 via-white to-violet-50/70 rounded-3xl p-4 sm:p-5 border border-slate-200/70">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900">${t('ingredients')}</h3>
-                <span class="text-xs font-bold text-slate-500">${checked.size}/${r.ingredients.length}</span>
+            <div class="bg-alabaster rounded-2xl p-5 border border-sand">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="font-serif text-xl font-semibold text-ink">${t('ingredients')}</h3>
+                <span class="text-xs font-medium text-stone-400">${checked.size}/${r.ingredients.length}</span>
               </div>
               <ul class="space-y-1.5">
                 ${r.ingredients.map((ing, idx) => {
                   const done = checked.has(idx);
                   const { measure, itemText } = formatIngredientDisplay(ing, r.servings || 4, state.servings, state.unitSystem);
                   return `
-                    <li onclick="toggleIngredientCheck(${idx})" class="flex items-start gap-3 p-2 rounded-2xl hover:bg-white cursor-pointer select-none">
-                      <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 text-xs ${done ? 'bg-green-600 border-green-600 text-white' : 'border-slate-300 bg-white'}">${done ? '✓' : ''}</span>
-                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through text-slate-400' : 'text-slate-800'}">
-                        ${measure ? `<span class="font-bold text-violet-700">${escapeHTML(measure)} </span>` : ''}<span>${escapeHTML(itemText)}</span>
+                    <li onclick="toggleIngredientCheck(${idx})" class="flex items-start gap-3 p-2 rounded-xl hover:bg-white cursor-pointer select-none">
+                      <span class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 text-[10px] ${done ? 'bg-ink border-ink text-white' : 'border-stone-300 bg-white'}">${done ? '✓' : ''}</span>
+                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through text-stone-400' : 'text-ink'}">
+                        ${measure ? `<span class="font-semibold text-clay">${escapeHTML(measure)} </span>` : ''}<span>${escapeHTML(itemText)}</span>
                       </div>
                     </li>`;
                 }).join('')}
@@ -1528,20 +1472,20 @@
           </div>
 
           <div class="lg:col-span-7">
-            <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 mb-3.5">${t('steps')}</h3>
-            <ol class="space-y-3.5">
+            <h3 class="font-serif text-xl font-semibold text-ink mb-4">${t('steps')}</h3>
+            <ol class="space-y-4">
               ${r.steps.map((step, i) => {
                 const text = convertStepTemps(step.text || step, state.unitSystem);
                 const tMin = step.timerMin, activeT = state.activeTimers[i];
                 const timerLabel = activeT
-                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
-                  : `⏱️ ${tMin}m Timer`;
+                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✓ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
+                  : `⏱ ${tMin}m Timer`;
                 return `
-                  <li class="flex gap-3 bg-white rounded-2xl border border-slate-200/80 p-3.5 sm:p-4 shadow-sm">
-                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-violet-100 to-pink-100 text-violet-700 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">${i + 1}</span>
-                    <div class="flex-1 space-y-2">
-                      <p class="text-sm text-slate-700 leading-relaxed pt-0.5">${escapeHTML(text)}</p>
-                      ${tMin ? `<button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold border border-violet-200">${timerLabel}</button>` : ''}
+                  <li class="flex gap-4 pb-4 border-b border-linen last:border-0">
+                    <span class="font-serif text-lg font-semibold text-clay shrink-0 w-6">${String(i + 1).padStart(2, '0')}</span>
+                    <div class="flex-1 space-y-2.5">
+                      <p class="text-sm text-stone-700 leading-relaxed">${escapeHTML(text)}</p>
+                      ${tMin ? `<button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})" class="no-print inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-linen hover:bg-sand text-ink text-xs font-semibold transition">${timerLabel}</button>` : ''}
                     </div>
                   </li>`;
               }).join('')}
@@ -1567,26 +1511,26 @@
       const text = convertStepTemps(step.text || step, state.unitSystem);
       const tMin = step.timerMin, activeT = state.activeTimers[idx];
       const timerLabel = activeT
-        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
-        : `⏱️ ${tMin}m Timer`;
+        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✓ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
+        : `⏱ ${tMin}m Timer`;
 
       document.getElementById('cookModeOverlay').innerHTML = `
-        <div class="flex items-center justify-between gap-2 px-4 sm:px-8 py-4 border-b border-slate-800">
+        <div class="flex items-center justify-between gap-2 px-5 sm:px-8 py-4 border-b border-white/10">
           <div class="min-w-0">
-            <h3 class="font-display text-base sm:text-xl font-extrabold truncate">${escapeHTML(r.title)}</h3>
-            <p class="text-xs text-slate-400">Step ${idx + 1} / ${total}</p>
+            <h3 class="font-serif text-base sm:text-xl font-semibold truncate">${escapeHTML(r.title)}</h3>
+            <p class="text-xs text-stone-400">Step ${idx + 1} of ${total}</p>
           </div>
-          <button onclick="closeCookMode()" class="shrink-0 px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-bold">${t('exitCook')}</button>
+          <button onclick="closeCookMode()" class="shrink-0 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold">${t('exitCook')}</button>
         </div>
-        <div class="w-full h-1.5 bg-slate-800"><div class="h-full bg-gradient-to-r from-violet-500 via-pink-500 to-orange-500 transition-all" style="width:${((idx + 1) / total) * 100}%"></div></div>
-        <div class="flex-1 overflow-y-auto flex flex-col items-center justify-center px-5 py-8 max-w-3xl mx-auto text-center">
-          <span class="px-4 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 text-xs font-bold uppercase mb-5">Step ${idx + 1}</span>
-          <p class="font-display text-xl sm:text-4xl leading-relaxed text-slate-100">${escapeHTML(text)}</p>
-          ${tMin ? `<button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})" class="mt-7 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-white text-sm sm:text-base font-bold shadow-lg">${timerLabel}</button>` : ''}
+        <div class="w-full h-1 bg-white/10"><div class="h-full bg-clay transition-all" style="width:${((idx + 1) / total) * 100}%"></div></div>
+        <div class="flex-1 overflow-y-auto flex flex-col items-center justify-center px-6 py-8 max-w-3xl mx-auto text-center">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clay mb-5">Step ${idx + 1}</span>
+          <p class="font-serif text-2xl sm:text-4xl leading-relaxed text-alabaster">${escapeHTML(text)}</p>
+          ${tMin ? `<button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})" class="mt-8 px-6 py-3 rounded-full bg-clay hover:bg-clayDark text-white text-sm font-semibold">${timerLabel}</button>` : ''}
         </div>
-        <div class="px-4 sm:px-8 py-4 border-t border-slate-800 grid grid-cols-2 gap-3 max-w-3xl w-full mx-auto">
-          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''} class="py-3 rounded-full bg-slate-800 disabled:opacity-30 text-sm font-bold">${t('previous')}</button>
-          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}" class="py-3 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 text-sm font-bold">${idx === total - 1 ? t('finish') : t('next')}</button>
+        <div class="px-5 sm:px-8 py-5 border-t border-white/10 grid grid-cols-2 gap-3 max-w-3xl w-full mx-auto">
+          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''} class="py-3 rounded-full bg-white/10 disabled:opacity-30 text-sm font-semibold">${t('previous')}</button>
+          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}" class="py-3 rounded-full bg-alabaster text-ink text-sm font-semibold">${idx === total - 1 ? t('finish') : t('next')}</button>
         </div>`;
     }
 
@@ -1605,7 +1549,7 @@
       if (idx > -1) { state.favorites.splice(idx, 1); showToast('Removed from Saved'); }
       else {
         const found = state.displayedRecipes.find(r => r.id === id) || state.mealCache[id];
-        if (found) { state.favorites.push(found); showToast('❤️ Saved!'); }
+        if (found) { state.favorites.push(found); showToast('Saved to collection'); }
       }
       saveFavorites(); applyFiltersAndRender();
     }
@@ -1614,7 +1558,7 @@
       if (!state.activeRecipe) return;
       const idx = state.favorites.findIndex(f => f.id === state.activeRecipe.id);
       if (idx > -1) { state.favorites.splice(idx, 1); showToast('Removed from Saved'); }
-      else { state.favorites.push(state.activeRecipe); showToast('❤️ Saved!'); }
+      else { state.favorites.push(state.activeRecipe); showToast('Saved to collection'); }
       saveFavorites(); renderRecipeModal(); applyFiltersAndRender();
     }
 
