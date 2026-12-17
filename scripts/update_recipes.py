@@ -10,10 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "recipes.json"
 
-# Set to None to include all ~6,800 Indian recipes (warning: makes recipes.json ~8MB)
-MAX_INDIAN_RECIPES = 300
-
-HEADERS = {"User-Agent": "GlobalRecipeHubUpdater/2.0"}
+HEADERS = {"User-Agent": "GlobalRecipeHubUpdater/3.0"}
 
 INDIAN_CSV_MIRRORS = [
     "https://raw.githubusercontent.com/sunn-e/dumy-dataset/main/IndianFoodDatasetCSV.csv",
@@ -21,6 +18,30 @@ INDIAN_CSV_MIRRORS = [
     "https://raw.githubusercontent.com/RIT-INDIA/Recipe-Suggestion-App-/master/IndianFoodDatasetCSV.csv",
     "https://raw.githubusercontent.com/RIT-INDIA/Recipe-Suggestion-App-/main/IndianFoodDatasetCSV.csv",
 ]
+
+# World cuisines present in the CSV that should stay in their own cuisine tab
+WORLD_CUISINE_MAP = {
+    "italian": "Italian",
+    "mexican": "Mexican",
+    "chinese": "Chinese",
+    "thai": "Thai",
+    "japanese": "Japanese",
+    "french": "French",
+    "greek": "Greek",
+    "mediterranean": "Mediterranean",
+    "american": "American",
+    "spanish": "Spanish",
+    "vietnamese": "Vietnamese",
+    "malaysian": "Malaysian",
+    "turkish": "Turkish",
+    "british": "British",
+    "moroccan": "Moroccan",
+    "continental": "Continental",
+    "asian": "Asian",
+    "middle eastern": "Middle Eastern",
+    "african": "African",
+    "korean": "Korean",
+}
 
 NON_VEG_CATEGORIES = {"beef", "chicken", "lamb", "pork", "seafood", "goat"}
 VEG_CATEGORIES = {"vegetarian", "vegan", "dessert"}
@@ -33,27 +54,25 @@ NON_VEG_KEYWORDS = [
     "oyster sauce", "fish sauce", "worcestershire", "gelatin", "chicken stock", "beef stock",
 ]
 
-# Fallback photos for Indian recipes that don't have an image URL in the CSV
-INDIAN_FALLBACK_IMAGES = {
+FALLBACK_IMAGES = {
     "veg": [
         "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80",
     ],
     "nonveg": [
         "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
     ],
 }
 
 
 def fetch_text(url: str) -> str:
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25) as resp:
+    with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
 
@@ -121,57 +140,59 @@ def safe_int(val, default):
         return default
 
 
-def fetch_indian_dataset():
+def resolve_cuisine(raw_cuisine: str):
+    c = (raw_cuisine or "Indian").strip()
+    cl = c.lower()
+    for key, mapped in WORLD_CUISINE_MAP.items():
+        if key in cl:
+            return mapped, c
+    return "Indian", (c if cl != "indian" else "India")
+
+
+def fetch_full_csv_dataset():
     csv_text = None
     for url in INDIAN_CSV_MIRRORS:
         try:
             csv_text = fetch_text(url)
             if csv_text and "TranslatedRecipeName" in csv_text[:1000]:
-                print(f"Loaded Indian dataset from: {url}")
+                print(f"Loaded full CSV dataset from: {url}")
                 break
         except Exception:
             continue
 
     if not csv_text:
-        print("Warning: Could not reach Indian dataset mirrors.")
+        print("Warning: Could not reach CSV mirrors.")
         return []
 
     recipes = []
     reader = csv.DictReader(io.StringIO(csv_text))
     for idx, row in enumerate(reader):
         title = (row.get("TranslatedRecipeName") or row.get("RecipeName") or "").strip()
-        # Clean "- Indian Recipe" suffixes if present
         title = re.sub(r"\s*[-|]\s*.*recipe.*$", "", title, flags=re.I).strip()
         if not title:
             continue
 
         raw_ings = (row.get("TranslatedIngredients") or row.get("Ingredients") or "").strip()
-        ingredients = []
-        for part in raw_ings.split(","):
-            p = part.strip()
-            if p:
-                ingredients.append({"amount": None, "unit": "", "rawMeasure": "", "item": p})
-
-        raw_inst = (row.get("TranslatedInstructions") or row.get("Instructions") or "").strip()
-        steps = extract_steps(raw_inst)
+        ingredients = [{"amount": None, "unit": "", "rawMeasure": "", "item": p.strip()} for p in raw_ings.split(",") if p.strip()]
+        steps = extract_steps((row.get("TranslatedInstructions") or row.get("Instructions") or "").strip())
         if not ingredients or not steps:
             continue
 
         diet_str = (row.get("Diet") or "").strip()
-        region = (row.get("Cuisine") or "Indian").strip()
-        course = (row.get("Course") or "Indian Main").strip()
+        cuisine, region = resolve_cuisine(row.get("Cuisine") or "Indian")
+        course = (row.get("Course") or "Main").strip()
         is_veg = classify_veg(title, diet_str, ingredients, set())
 
         img = (row.get("image-url") or row.get("Image-URL") or "").strip()
         if not img:
-            pool = INDIAN_FALLBACK_IMAGES["veg" if is_veg else "nonveg"]
+            pool = FALLBACK_IMAGES["veg" if is_veg else "nonveg"]
             img = pool[idx % len(pool)]
 
         recipes.append({
-            "id": f"ind-{row.get('Srno') or idx}",
+            "id": f"csv-{row.get('Srno') or idx}",
             "title": title,
-            "cuisine": "Indian",
-            "region": region if region.lower() != "indian" else "India",
+            "cuisine": cuisine,
+            "region": region,
             "category": course,
             "isVeg": is_veg,
             "prepMin": safe_int(row.get("PrepTimeInMins"), 15),
@@ -184,10 +205,7 @@ def fetch_indian_dataset():
             "steps": steps,
         })
 
-        if MAX_INDIAN_RECIPES and len(recipes) >= MAX_INDIAN_RECIPES:
-            break
-
-    print(f"Fetched {len(recipes)} Indian recipes from CSV dataset.")
+    print(f"Fetched {len(recipes)} recipes from full CSV dataset.")
     return recipes
 
 
@@ -251,4 +269,61 @@ def fetch_dummyjson():
         return recipes
 
     for r in data.get("recipes") or []:
-        ingredients =
+        ingredients = [{"amount": None, "unit": "", "rawMeasure": "", "item": str(i).strip()} for i in (r.get("ingredients") or [])]
+        steps = []
+        for s in r.get("instructions") or []:
+            tm = re.search(r"\b(\d{1,2})\s*(?:min|mins|minute|minutes)\b", s, re.I)
+            steps.append({"text": str(s).strip(), "timerMin": int(tm.group(1)) if tm else None})
+
+        title = (r.get("name") or "").strip()
+        cuisine = (r.get("cuisine") or "Global").strip()
+        tags = " ".join(r.get("tags") or [])
+        is_veg = classify_veg(title, tags, ingredients, set())
+
+        recipes.append({
+            "id": f"dummy-{r.get('id')}",
+            "title": title,
+            "cuisine": cuisine,
+            "region": cuisine,
+            "category": (r.get("mealType") or ["Main"])[0],
+            "isVeg": is_veg,
+            "prepMin": r.get("prepTimeMinutes") or 15,
+            "cookMin": r.get("cookTimeMinutes") or 25,
+            "servings": r.get("servings") or 4,
+            "calories": r.get("caloriesPerServing") or (380 if is_veg else 510),
+            "image": r.get("image") or "",
+            "youtube": f"https://www.youtube.com/results?search_query={urllib.request.quote(title + ' recipe')}",
+            "ingredients": ingredients,
+            "steps": steps,
+        })
+    return recipes
+
+
+def norm_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())
+
+
+def main():
+    existing = []
+    if OUTPUT_FILE.exists():
+        try:
+            existing = json.loads(OUTPUT_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+
+    fetched = fetch_full_csv_dataset() + fetch_themealdb() + fetch_dummyjson()
+
+    merged = {}
+    for rec in existing + fetched:
+        key = norm_title(rec.get("title", ""))
+        if key:
+            merged[key] = rec
+
+    final_list = sorted(merged.values(), key=lambda r: (r.get("cuisine", ""), r.get("title", "")))
+    # Minified JSON keeps file size ~30% smaller for fast GitHub Pages loading
+    OUTPUT_FILE.write_text(json.dumps(final_list, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"Saved {len(final_list)} total recipes across all cuisines to {OUTPUT_FILE.name}")
+
+
+if __name__ == "__main__":
+    main()
