@@ -1,36 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="acid">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global &amp; Indian Recipe Hub — Acid-Pop World Kitchen</title>
-
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FLAVOR DROP — Global &amp; Indian Recipe Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Bricolage Grotesque, Space Grotesk & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            paper: '#F6F4EC',
-            ink: '#111111',
-            limepop: '#D4FF00',
-            tangerine: '#FF4D00',
-            violetpop: '#8B5CF6',
-            hotpink: '#FF3EA5',
-            midnight: '#0D0D12',
-            midnightCard: '#171721',
+            display: ['Bricolage Grotesque', 'sans-serif'],
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -38,448 +23,373 @@
   </script>
 
   <style>
-    /* =========================================================================
-       THEME TOKENS (Acid Pop Light & Midnight Neon Dark)
-       ========================================================================= */
-    :root,
-    [data-theme="acid"] {
-      --bg-page: #F6F4EC;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #EFECE0;
-      --text-main: #111111;
-      --text-muted: #4B4A45;
-      --border-ink: #111111;
-      --shadow-ink: #111111;
-      --accent-lime: #D4FF00;
-      --accent-orange: #FF4D00;
-      --accent-violet: #8B5CF6;
-      --accent-pink: #FF3EA5;
-      --grid-dot: rgba(17, 17, 17, 0.08);
+    :root {
+      --bg: #FFFDF5;
+      --surface: #FFFFFF;
+      --surface-alt: #F4F0E6;
+      --text: #0F0F0F;
+      --muted: #525252;
+      --border: #0F0F0F;
+      --shadow: #0F0F0F;
+      --acid: #C6FF00;
+      --coral: #FF4D2D;
+      --violet: #7C3AED;
+      --cyan: #00E5FF;
     }
 
-    [data-theme="midnight"] {
-      --bg-page: #0D0D12;
-      --bg-card: #171722;
-      --bg-subtle: #222233;
-      --text-main: #F8FAFC;
-      --text-muted: #A6AAB8;
-      --border-ink: #D4FF00;
-      --shadow-ink: #FF4D00;
-      --accent-lime: #D4FF00;
-      --accent-orange: #FF4D00;
-      --accent-violet: #A78BFA;
-      --accent-pink: #FF3EA5;
-      --grid-dot: rgba(212, 255, 0, 0.09);
+    body.neon-dark {
+      --bg: #0B0B10;
+      --surface: #151520;
+      --surface-alt: #1E1E2E;
+      --text: #F8FAFC;
+      --muted: #A1A1AA;
+      --border: #C6FF00;
+      --shadow: #C6FF00;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       font-family: 'Space Grotesk', sans-serif;
-      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-image: radial-gradient(color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px);
       background-size: 22px 22px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Neo-Brutalist Surfaces & Tactile Press Effects */
     .neo-box {
-      background-color: var(--bg-card);
-      border: 2.5px solid var(--border-ink);
-      box-shadow: 4px 4px 0px var(--shadow-ink);
-      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: 4px 4px 0 var(--shadow);
     }
 
-    .neo-box-lg {
-      background-color: var(--bg-card);
-      border: 2.5px solid var(--border-ink);
-      box-shadow: 6px 6px 0px var(--shadow-ink);
+    .neo-box-sm {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
     }
 
     .neo-btn {
-      border: 2.5px solid var(--border-ink);
-      box-shadow: 3px 3px 0px var(--shadow-ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 var(--shadow);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
     }
-    .neo-btn:hover:not(:disabled) {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0px var(--shadow-ink);
-    }
-    .neo-btn:active:not(:disabled) {
+    .neo-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px var(--shadow-ink);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+    @media (hover: hover) {
+      .neo-btn:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0 var(--shadow);
+      }
+      .neo-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 7px 7px 0 var(--shadow);
+      }
     }
 
     .neo-card {
-      background-color: var(--bg-card);
-      border: 2.5px solid var(--border-ink);
-      box-shadow: 5px 5px 0px var(--shadow-ink);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .neo-card:hover {
-      transform: translate(-3px, -4px);
-      box-shadow: 8px 9px 0px var(--shadow-ink);
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: 4px 4px 0 var(--shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .neo-input {
-      background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 2.5px solid var(--border-ink);
-      box-shadow: 4px 4px 0px var(--shadow-ink);
-    }
-    .neo-input:focus {
-      outline: none;
-      transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0px var(--accent-orange);
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 
-    .text-muted-var { color: var(--text-muted); }
-    .bg-subtle-var { background-color: var(--bg-subtle); }
-    .border-ink-var { border-color: var(--border-ink); }
-
-    /* Infinite Marquee Ticker */
-    @keyframes marqueeScroll {
+    @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
+      animation: marquee 24s linear infinite;
     }
 
-    /* Hide scrollbar for pill strips */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Animations */
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* FSSAI Veg / Non-Veg Symbol */
+    .diet-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: #ffffff;
+      flex-shrink: 0;
     }
-    .animate-pop-in { animation: popIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    .diet-mark-veg { border: 2px solid #16a34a; }
+    .diet-mark-veg::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #16a34a;
+    }
+    .diet-mark-nonveg { border: 2px solid #dc2626; }
+    .diet-mark-nonveg::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 7px solid #dc2626;
+    }
 
     @keyframes shimmer {
       0% { background-position: -400px 0; }
       100% { background-position: 400px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-card) 50%, var(--bg-subtle) 75%);
+      background: linear-gradient(90deg, rgba(140,140,140,0.16) 25%, rgba(140,140,140,0.28) 50%, rgba(140,140,140,0.16) 75%);
       background-size: 800px 100%;
       animation: shimmer 1.3s infinite linear;
     }
 
-    /* FSSAI-style Veg & Non-Veg Symbol */
-    .diet-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 3px;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-    .diet-mark-veg { border: 2px solid #16A34A; }
-    .diet-mark-veg::after {
-      content: '';
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: #16A34A;
-    }
-    .diet-mark-nonveg { border: 2px solid #DC2626; }
-    .diet-mark-nonveg::after {
-      content: '';
-      width: 0;
-      height: 0;
-      border-left: 4.5px solid transparent;
-      border-right: 4.5px solid transparent;
-      border-bottom: 8px solid #DC2626;
-    }
-
-    /* Clean Print Styles for Active Recipe Modal */
     @media print {
       body * { visibility: hidden; }
       #recipeModalContent, #recipeModalContent * { visibility: visible; }
       #recipeModalContent {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        max-width: 100% !important;
-        box-shadow: none !important;
-        border: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        color: #111111 !important;
+        position: absolute; left: 0; top: 0; width: 100%;
+        box-shadow: none !important; border: none !important;
       }
       .no-print { display: none !important; }
     }
   </style>
 </head>
+<body class="min-h-screen flex flex-col antialiased">
 
-<body class="min-h-screen flex flex-col antialiased selection:bg-limepop selection:text-ink">
-
-  <!-- Top Infinite Acid-Pop Marquee Ticker -->
-  <div class="marquee-wrap bg-ink text-limepop border-b-[2.5px] border-ink overflow-hidden py-2 select-none">
-    <div class="marquee-track font-mono text-xs font-bold tracking-wider uppercase">
-      <span class="px-4">🔥 LIVE GLOBAL &amp; INDIAN KITCHEN</span>
-      <span class="px-4 text-hotpink">•</span>
-      <span class="px-4 text-white">🟢 VEG &amp; 🔴 NON-VEG FSSAI LABELED</span>
-      <span class="px-4 text-tangerine">•</span>
-      <span class="px-4">⚡ AUTO-SYNCED WITH RECIPES.JSON + THEMEALDB</span>
-      <span class="px-4 text-hotpink">•</span>
-      <span class="px-4 text-white">🎲 SPIN SURPRISE ME</span>
-      <span class="px-4 text-tangerine">•</span>
-      <span class="px-4">⏱️ BUILT-IN STEP TIMERS &amp; COOK MODE</span>
-      <span class="px-4 text-hotpink">•</span>
-      <!-- Duplicate for seamless loop -->
-      <span class="px-4">🔥 LIVE GLOBAL &amp; INDIAN KITCHEN</span>
-      <span class="px-4 text-hotpink">•</span>
-      <span class="px-4 text-white">🟢 VEG &amp; 🔴 NON-VEG FSSAI LABELED</span>
-      <span class="px-4 text-tangerine">•</span>
-      <span class="px-4">⚡ AUTO-SYNCED WITH RECIPES.JSON + THEMEALDB</span>
-      <span class="px-4 text-hotpink">•</span>
-      <span class="px-4 text-white">🎲 SPIN SURPRISE ME</span>
-      <span class="px-4 text-tangerine">•</span>
-      <span class="px-4">⏱️ BUILT-IN STEP TIMERS &amp; COOK MODE</span>
-      <span class="px-4 text-hotpink">•</span>
+  <!-- Top Marquee Ticker -->
+  <div class="w-full overflow-hidden border-b-2 border-black bg-[#C6FF00] text-black py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider select-none">
+    <div class="marquee-track">
+      <div class="flex items-center gap-5 px-3">
+        <span>🌶️ INDIAN &amp; WORLD RECIPES</span><span>✦</span>
+        <span>🟢 VEG &amp; 🔴 NON-VEG TAGGED</span><span>✦</span>
+        <span>⏱️ BUILT-IN STEP TIMERS</span><span>✦</span>
+        <span>⚖️ METRIC / IMPERIAL SCALER</span><span>✦</span>
+        <span>👨‍🍳 FULL-SCREEN COOK MODE</span><span>✦</span>
+      </div>
+      <div class="flex items-center gap-5 px-3" aria-hidden="true">
+        <span>🌶️ INDIAN &amp; WORLD RECIPES</span><span>✦</span>
+        <span>🟢 VEG &amp; 🔴 NON-VEG TAGGED</span><span>✦</span>
+        <span>⏱️ BUILT-IN STEP TIMERS</span><span>✦</span>
+        <span>⚖️ METRIC / IMPERIAL SCALER</span><span>✦</span>
+        <span>👨‍🍳 FULL-SCREEN COOK MODE</span><span>✦</span>
+      </div>
     </div>
   </div>
 
-  <!-- Sticky Neo-Brutalist Header -->
-  <header class="sticky top-0 z-30 border-b-[2.5px] border-ink-var backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-page) 92%, transparent);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-      <!-- Row 1: Brand + Search + Vibe/Fav/Spin Controls -->
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex items-center justify-between gap-3">
-          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-3 text-left group">
-            <div class="w-11 h-11 rounded-xl bg-tangerine text-white neo-btn flex items-center justify-center shrink-0 -rotate-3 group-hover:rotate-0 transition-transform">
-              <span class="text-2xl">🍜</span>
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 border-b-2" style="background: color-mix(in srgb, var(--bg) 95%, transparent); border-color: var(--border); backdrop-filter: blur(10px);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
+      <!-- Row 1: Logo + Search + Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-2.5 text-left group min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-[#FF4D2D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center text-lg font-black shrink-0">
+              🍜
             </div>
-            <div>
-              <h1 class="font-display text-lg sm:text-xl font-extrabold tracking-tight leading-none">
-                GLOBAL &amp; INDIAN <span class="px-1.5 py-0.5 rounded-md bg-limepop text-ink border-2 border-ink ml-0.5">HUB</span>
+            <div class="min-w-0">
+              <h1 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight leading-none truncate">
+                FLAVOR<span class="px-1.5 ml-1 rounded bg-[#C6FF00] text-black border border-black">DROP</span>
               </h1>
-              <div class="flex items-center gap-2 mt-1.5">
-                <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-muted-var">
-                  <span class="w-2 h-2 rounded-full bg-tangerine animate-ping"></span>
-                  SYNCING LIVE API...
-                </span>
-              </div>
+              <p class="text-[11px] font-bold opacity-75 mt-1 truncate">Global &amp; Indian Kitchen</p>
             </div>
           </button>
 
-          <!-- Mobile Compact Actions -->
-          <div class="flex lg:hidden items-center gap-2">
-            <button onclick="toggleThemeVibe()" id="mobileThemeBtn" class="neo-btn px-2.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold" title="Switch Theme Vibe">
-              ☀️
-            </button>
-            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white text-ink font-mono text-xs font-extrabold">
-              <span>❤️</span>
-              <span id="mobileFavCount">0</span>
+          <!-- Mobile Actions -->
+          <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+            <button onclick="toggleTheme()" id="mobileThemeBtn" class="neo-btn w-10 h-10 rounded-xl bg-[#7C3AED] text-white text-sm font-bold flex items-center justify-center" aria-label="Toggle theme">🌙</button>
+            <button onclick="openSurpriseRecipe()" class="neo-btn w-10 h-10 rounded-xl bg-[#FF4D2D] text-white text-sm font-bold flex items-center justify-center" aria-label="Random dish">🎲</button>
+            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="neo-btn h-10 px-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1" style="background: var(--surface);" aria-label="Saved recipes">
+              <span>❤️</span><span id="mobileFavCount">0</span>
             </button>
           </div>
         </div>
 
-        <!-- Live Search Bar with '/' Shortcut Hint -->
-        <div class="flex-1 max-w-xl relative">
+        <!-- Search Bar (16px on mobile to prevent iOS zoom) -->
+        <div class="flex-1 lg:max-w-xl relative">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔎</span>
           <input
             id="searchInput"
-            type="text"
-            placeholder="Search Paneer, Biryani, Ramen, Tacos, Pasta..."
-            class="neo-input w-full pl-11 pr-16 py-2.5 rounded-xl text-sm font-medium placeholder:opacity-60"
+            type="search"
+            enterkeyhint="search"
+            placeholder="Search Paneer, Biryani, Pasta, Tacos, Dosa..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl text-base sm:text-sm font-medium focus:outline-none neo-box-sm"
+            style="background: var(--surface); color: var(--text);"
           />
-          <kbd id="searchShortcutHint" class="hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md font-mono text-[11px] font-bold bg-subtle-var border border-ink-var text-muted-var pointer-events-none">/</kbd>
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-hotpink text-white border-2 border-ink font-bold text-xs flex items-center justify-center" aria-label="Clear search">
-            ✕
-          </button>
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 font-bold text-sm w-7 h-7 rounded-lg hover:bg-black/10 flex items-center justify-center" aria-label="Clear search">✕</button>
         </div>
 
         <!-- Desktop Action Buttons -->
-        <div class="hidden lg:flex items-center gap-2.5">
-          <button onclick="toggleThemeVibe()" id="desktopThemeBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold">
-            <span>☀️</span>
-            <span>Acid Pop</span>
+        <div class="hidden lg:flex items-center gap-2 shrink-0">
+          <button onclick="toggleTheme()" id="desktopThemeBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] text-white text-xs font-bold">
+            <span>🌙</span><span>Midnight Neon</span>
           </button>
-
-          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-ink text-xs font-bold">
-            <span>❤️</span>
-            <span>Saved</span>
-            <span id="desktopFavCount" class="px-1.5 py-0.5 rounded-md bg-hotpink text-white font-mono text-[11px] font-extrabold border border-ink">0</span>
+          <button onclick="openSurpriseRecipe()" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF4D2D] text-white text-xs font-bold">
+            <span>🎲</span><span>Spin a Dish</span>
+          </button>
+          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--surface);">
+            <span>❤️</span><span>Saved</span>
+            <span id="desktopFavCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-[#C6FF00] text-black border border-black font-extrabold">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: Segmented FSSAI Diet Filter + Quick (<30m) + Refresh -->
-      <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="inline-flex items-center p-1 rounded-xl neo-box gap-1" role="group" aria-label="Diet Filter">
-          <button id="dietBtnAll" onclick="setDietFilter('all')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+      <!-- Row 2: Diet Filter + Quick Filter (Mobile-safe horizontal scroll if narrow) -->
+      <div class="mt-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <div class="inline-flex items-center p-1 rounded-xl neo-box-sm gap-1 shrink-0" role="group" aria-label="Diet Filter">
+          <button id="dietBtnAll" onclick="setDietFilter('all')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
             <span>All</span>
-            <span id="countAll" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
+            <span id="countAll" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-black/10">0</span>
           </button>
-          <button id="dietBtnVeg" onclick="setDietFilter('veg')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+          <button id="dietBtnVeg" onclick="setDietFilter('veg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-veg"></span>
-            <span>Veg Only</span>
-            <span id="countVeg" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
+            <span>Veg</span>
+            <span id="countVeg" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-green-500/20 text-green-700">0</span>
           </button>
-          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">
+          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-nonveg"></span>
             <span>Non-Veg</span>
-            <span id="countNonVeg" class="font-mono px-1.5 py-0.5 rounded-md text-[11px] border border-current/20">0</span>
+            <span id="countNonVeg" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-red-500/20 text-red-700">0</span>
           </button>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button id="quickFilterBtn" onclick="toggleQuickFilter()"
-            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold">
-            <span>⚡</span>
-            <span>Quick (&lt;30m)</span>
-          </button>
-          <button onclick="refreshCurrentView()"
-            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetpop text-white text-xs sm:text-sm font-bold"
-            title="Refresh Live Recipes">
-            <span>🔄</span>
-            <span class="hidden sm:inline">Refresh</span>
-          </button>
-        </div>
+        <button id="quickFilterBtn" onclick="toggleQuickFilter()" class="neo-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap" style="background: var(--surface);">
+          <span>⚡</span><span>&lt;30m</span>
+        </button>
       </div>
 
-      <!-- Row 3: Horizontally Scrollable Chunky Cuisine Pill Tabs -->
-      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="cuisineTabs">
-        <!-- Populated dynamically -->
-      </div>
+      <!-- Row 3: Scrollable Cuisine Pills -->
+      <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="cuisineTabs"></div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-    <!-- Asymmetric Neo-Brutalist Bento Hero -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-8">
-      <!-- Left Main Bento Tile -->
-      <div class="lg:col-span-8 neo-box-lg rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-violetpop text-white">
-        <!-- Quirky Rotated Sticker Badges -->
-        <div class="flex flex-wrap items-center gap-2.5 mb-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-limepop text-ink border-2 border-ink font-mono text-xs font-extrabold -rotate-2 shadow-[2px_2px_0_#111]">
-            ✨ FRESH DROPS
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-hotpink text-white border-2 border-ink font-mono text-xs font-extrabold rotate-1 shadow-[2px_2px_0_#111]">
-            📡 LIVE API + RECIPES.JSON
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white text-ink border-2 border-ink font-mono text-xs font-bold">
-            <span class="diet-mark diet-mark-veg"></span>
-            <span class="diet-mark diet-mark-nonveg"></span>
-            FSSAI TAGGED
-          </span>
+    <!-- Bento Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 mb-6">
+      <div class="lg:col-span-8 neo-box rounded-2xl sm:rounded-3xl p-5 sm:p-7 relative overflow-hidden bg-[#7C3AED] text-white" style="border-color: var(--border);">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C6FF00] text-black border-2 border-black text-[11px] font-extrabold uppercase tracking-wider mb-2.5 -rotate-1">
+          <span>🔥 GLOBAL + DESI VAULT</span>
         </div>
-
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight">
-          COOK LOUD.<br />
-          <span class="text-limepop">GLOBAL &amp; INDIAN</span> CLASSICS.
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
+          Cook Every Cuisine.<br/>Zero Boring Pages.
         </h2>
-        <p class="mt-3 text-sm sm:text-base text-white/90 max-w-xl font-medium leading-relaxed">
-          28 hand-crafted Indian &amp; World Veg/Non-Veg staples merged live with TheMealDB &amp; your auto-updated <code class="font-mono bg-ink/30 px-1.5 py-0.5 rounded">recipes.json</code>. Scale servings, flip Metric/Imperial, and launch Cook Mode.
+        <p class="text-white/90 text-xs sm:text-base mt-2 max-w-xl font-medium leading-relaxed">
+          Explore authentic Indian regional favorites and world classics with Veg/Non-Veg labels, serving scalers, unit converters, step timers, and Cook Mode.
         </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button onclick="selectCuisine('Indian')" class="neo-btn px-4 py-2.5 rounded-xl bg-[#C6FF00] text-black text-xs font-extrabold">🇮🇳 Explore Indian</button>
+          <button onclick="openSurpriseRecipe()" class="neo-btn px-4 py-2.5 rounded-xl bg-[#FF4D2D] text-white text-xs font-extrabold">🎲 Spin Random Dish</button>
+        </div>
       </div>
 
-      <!-- Right Stacked Bento Tiles -->
-      <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-2 gap-4">
-        <!-- Stat Tile 1: Matching Recipes -->
-        <div class="neo-box rounded-3xl p-4 sm:p-5 bg-limepop text-ink flex flex-col justify-between">
-          <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider opacity-80">Matching Dishes</span>
-          <div id="heroTotalCount" class="font-display text-4xl sm:text-5xl font-extrabold mt-2">--</div>
-          <span class="font-mono text-[11px] font-bold mt-1">READY TO COOK</span>
+      <!-- Bento Stat Tiles -->
+      <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="neo-box rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between bg-[#C6FF00] text-black">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider">Dishes</span>
+          <div id="heroTotalCount" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">--</div>
+          <span class="text-[11px] font-bold opacity-80">Ready to cook</span>
         </div>
-
-        <!-- Stat Tile 2: World Cuisines -->
-        <div class="neo-box rounded-3xl p-4 sm:p-5 bg-hotpink text-white flex flex-col justify-between">
-          <span class="font-mono text-[11px] font-extrabold uppercase tracking-wider opacity-90">World Cuisines</span>
-          <div id="heroCuisineCount" class="font-display text-4xl sm:text-5xl font-extrabold mt-2">--</div>
-          <span class="font-mono text-[11px] font-bold mt-1">COUNTRIES LIVE</span>
+        <div class="neo-box rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between bg-[#00E5FF] text-black">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider">Cuisines</span>
+          <div id="heroCuisineCount" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">--</div>
+          <span class="text-[11px] font-bold opacity-80">World &amp; Regional</span>
         </div>
-
-        <!-- Big Funky Spin Button Tile -->
-        <button onclick="openSurpriseRecipe()"
-          class="col-span-2 neo-btn rounded-3xl p-4 sm:p-5 bg-tangerine text-white flex items-center justify-between gap-3 text-left group">
-          <div>
-            <div class="font-mono text-[11px] font-extrabold uppercase tracking-wider text-limepop">Can't Decide?</div>
-            <div class="font-display text-xl sm:text-2xl font-extrabold leading-tight mt-0.5">Spin a Random Dish</div>
+        <div class="col-span-2 neo-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex items-center justify-between gap-2" style="background: var(--surface);">
+          <div class="flex items-center gap-2 text-xs font-extrabold flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-green-600 bg-green-500/10 text-green-600">
+              <span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span> Veg
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-red-600 bg-red-500/10 text-red-600">
+              <span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span> Non-Veg
+            </span>
           </div>
-          <span class="text-4xl group-hover:rotate-180 transition-transform duration-300">🎲</span>
-        </button>
+          <span class="text-[11px] font-extrabold opacity-70">All Fresh</span>
+        </div>
       </div>
     </section>
 
-    <!-- Live Section Heading & Veg/Non-Veg Breakdown Pill -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div>
-        <h3 id="sectionTitle" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">🌍 All World Cuisines</h3>
-        <p id="sectionSubtitle" class="text-xs sm:text-sm text-muted-var font-medium mt-0.5">Syncing curated classics, recipes.json &amp; live API...</p>
-      </div>
-
-      <div class="neo-box inline-flex items-center gap-3 px-4 py-2 rounded-xl font-mono text-xs font-extrabold">
-        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span> VEG</span>
-        <span class="opacity-30">|</span>
-        <span class="inline-flex items-center gap-1.5"><span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span> NON-VEG</span>
-      </div>
+    <!-- Section Header -->
+    <div class="mb-4 sm:mb-5">
+      <h3 id="sectionTitle" class="font-display text-xl sm:text-3xl font-extrabold">🌍 All World Cuisines</h3>
+      <p id="sectionSubtitle" class="text-xs sm:text-sm font-medium opacity-75 mt-0.5">Loading recipes...</p>
     </div>
 
     <!-- Recipe Grid -->
-    <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      <!-- Skeletons or Recipe Cards -->
+    <div id="recipeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <!-- Load More Pagination -->
+    <div id="loadMoreWrap" class="hidden text-center mt-8 sm:mt-10">
+      <button id="loadMoreBtn" onclick="loadMoreRecipes()"
+        class="neo-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#C6FF00] text-black font-display font-extrabold text-sm sm:text-base">
+        Load More Recipes
+      </button>
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden neo-box-lg rounded-3xl text-center py-14 px-6 max-w-lg mx-auto my-8">
-      <div class="text-6xl mb-3">🍽️</div>
-      <h3 class="font-display text-2xl font-extrabold">No matching recipes found</h3>
-      <p class="text-muted-var text-sm mt-2">Try switching the Diet filter to "All", turning off Quick (&lt;30m), or jumping back to All Cuisines.</p>
-      <button onclick="resetAllFilters()" class="mt-5 neo-btn px-6 py-3 rounded-xl bg-limepop text-ink font-display text-sm font-extrabold">
-        🔄 Reset All Filters
+    <div id="emptyState" class="hidden text-center py-14 px-4 neo-box rounded-3xl mt-4">
+      <div class="text-5xl mb-3">🍽️</div>
+      <h3 class="font-display text-xl sm:text-2xl font-extrabold">No dishes matched that filter</h3>
+      <p class="text-xs sm:text-sm opacity-75 mt-1 max-w-md mx-auto">Try switching Veg/Non-Veg back to All, turning off &lt;30m, or exploring All Cuisines.</p>
+      <button onclick="resetAllFilters()" class="neo-btn mt-4 px-5 py-2.5 rounded-xl bg-[#FF4D2D] text-white text-sm font-extrabold">
+        Reset All Filters
       </button>
     </div>
   </main>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-ink text-limepop border-2 border-limepop font-mono text-xs sm:text-sm font-extrabold shadow-[4px_4px_0_#FF4D00]">
-  </div>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] truncate px-5 py-2.5 rounded-xl bg-[#C6FF00] text-black border-2 border-black shadow-[4px_4px_0_#000] text-xs sm:text-sm font-extrabold"></div>
 
-  <!-- Recipe Detail Modal -->
-  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-2 sm:p-5">
+  <!-- Recipe Detail Modal (Full-screen on mobile) -->
+  <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
     <div class="min-h-full flex items-start justify-center">
-      <div id="recipeModalContent" class="neo-box-lg w-full max-w-4xl rounded-3xl overflow-hidden animate-pop-in my-2 sm:my-4 relative">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="recipeModalContent" class="w-full min-h-screen sm:min-h-0 max-w-4xl rounded-none sm:rounded-3xl overflow-hidden my-0 sm:my-4 relative sm:neo-box" style="background: var(--surface);"></div>
     </div>
   </div>
 
-  <!-- Full-Screen Distraction-Free Cook Mode -->
-  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-midnight text-white flex flex-col">
-    <!-- Populated dynamically -->
-  </div>
+  <!-- Full-Screen Cook Mode -->
+  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-[#0B0B10] text-white flex flex-col"></div>
 
   <!-- Footer -->
-  <footer class="border-t-[2.5px] border-ink-var mt-14 py-6" style="background-color: var(--bg-card);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-muted-var">
-      <p><span class="font-display font-extrabold text-sm" style="color: var(--text-main);">GLOBAL &amp; INDIAN RECIPE HUB</span> · Acid-Pop Bento Edition</p>
-      <p>GitHub Pages Ready · Live TheMealDB + <code class="px-1.5 py-0.5 rounded bg-subtle-var border border-ink-var">./recipes.json</code></p>
+  <footer class="border-t-2 mt-12 py-6" style="border-color: var(--border); background: var(--surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold opacity-80 text-center sm:text-left">
+      <p>FLAVOR DROP · Global &amp; Indian Recipe Hub</p>
+      <p>Made for Home Cooks Everywhere 🌶️</p>
     </div>
   </footer>
 
   <script>
     /* =========================================================================
-       1. CONSTANTS, FLAGS & FSSAI DIET CLASSIFICATION ENGINE
+       1. CONSTANTS, FLAGS, ICON MAPPER & DIET ENGINE
        ========================================================================= */
     const API_BASE = 'https://www.themealdb.com/api/json/v1/1';
+    const PAGE_SIZE = 24;
+
+    // Filter out old generic fallback Unsplash URLs if present in recipes.json
+    const GENERIC_FALLBACK_URLS = new Set([
+      'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80'
+    ]);
 
     const AREA_FLAGS = {
       Indian: '🇮🇳', Italian: '🇮🇹', Japanese: '🇯🇵', Mexican: '🇲🇽',
@@ -489,108 +399,141 @@
       Filipino: '🇵🇭', Irish: '🇮🇪', Jamaican: '🇯🇲', Kenyan: '🇰🇪',
       Malaysian: '🇲🇾', Moroccan: '🇲🇦', Polish: '🇵🇱', Portuguese: '🇵🇹',
       Russian: '🇷🇺', Spanish: '🇪🇸', Tunisian: '🇹🇳', Ukrainian: '🇺🇦',
-      Vietnamese: '🇻🇳', Unknown: '🌍'
+      Vietnamese: '🇻🇳', Korean: '🇰🇷', Continental: '🍽️', Asian: '🥢',
+      'Middle Eastern': '🧆', African: '🌍', Global: '🌍'
     };
 
     const NON_VEG_CATEGORIES = new Set(['beef', 'chicken', 'lamb', 'pork', 'seafood', 'goat']);
     const VEG_CATEGORIES = new Set(['vegetarian', 'vegan', 'dessert']);
-
     const NON_VEG_KEYWORDS = [
       'chicken', 'beef', 'pork', 'lamb', 'mutton', 'goat', 'fish', 'salmon', 'tuna',
       'prawn', 'prawns', 'shrimp', 'crab', 'lobster', 'bacon', 'ham', 'sausage',
-      'turkey', 'duck', 'veal', 'venison', 'anchovy', 'anchovies', 'sardine',
-      'mackerel', 'cod', 'haddock', 'tilapia', 'clam', 'mussel', 'oyster', 'squid',
-      'calamari', 'octopus', 'chorizo', 'pepperoni', 'salami', 'prosciutto', 'steak',
-      'brisket', 'meatball', 'mince', 'keema', 'kheema', 'egg', 'eggs', 'omelette',
-      'frittata', 'birria', 'carnitas', 'tandoori chicken', 'butter chicken',
-      'rogan josh', 'chettinad', 'katsu', 'teriyaki chicken', 'kung pao', 'alfredo chicken',
-      'smash burger', 'burger', 'oyster sauce', 'fish sauce', 'worcestershire', 'gelatin',
-      'bone broth', 'chicken stock', 'beef stock', 'chicken broth', 'beef broth'
+      'turkey', 'duck', 'veal', 'venison', 'anchovy', 'sardine', 'mackerel', 'cod',
+      'clam', 'mussel', 'oyster', 'squid', 'chorizo', 'pepperoni', 'salami', 'steak',
+      'meatball', 'mince', 'keema', 'kheema', 'egg', 'eggs', 'omelette', 'frittata',
+      'oyster sauce', 'fish sauce', 'worcestershire', 'gelatin', 'chicken stock', 'beef stock'
     ];
 
     const vegMealIds = new Set();
 
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getDishIcon(title = '', category = '', isVeg = true) {
+      const t = `${title} ${category}`.toLowerCase();
+      if (/\b(biryani|pulao|rice|khichdi|risotto|fried rice)\b/.test(t)) return '🍚';
+      if (/\b(dosa|idli|uttapam|pancake|crepe|appam|cheela|chilla)\b/.test(t)) return '🥞';
+      if (/\b(pizza)\b/.test(t)) return '🍕';
+      if (/\b(pasta|spaghetti|noodle|ramen|udon|pad thai|macaroni|chowmein|hakka)\b/.test(t)) return '🍜';
+      if (/\b(taco|burrito|quesadilla|wrap|roll|frankie|kathi)\b/.test(t)) return '🌮';
+      if (/\b(burger|sandwich|pav|vada pav|toast|bun)\b/.test(t)) return '🍔';
+      if (/\b(roti|naan|paratha|puri|poori|bhature|chapati|thepla|bhakri|bread|kulcha)\b/.test(t)) return '🫓';
+      if (/\b(soup|rasam|sambar|dal|daal|stew|broth|kadhi|shorba)\b/.test(t)) return '🍲';
+      if (/\b(salad|raita|chaat|bhel|kosambari)\b/.test(t)) return '🥗';
+      if (/\b(cake|sweet|dessert|halwa|kheer|ladoo|laddu|payasam|barfi|burfi|gulab|poli|pudding|cookie|brownie|pie|ice cream|kulfi|jalebi)\b/.test(t)) return '🍮';
+      if (/\b(fish|prawn|shrimp|seafood|salmon|crab|tuna|pomfret|surmai)\b/.test(t)) return '🍤';
+      if (/\b(chicken|mutton|lamb|beef|pork|kebab|tandoori|wings|meat)\b/.test(t)) return '🍗';
+      if (/\b(chutney|pickle|achaar|achar|sauce|dip|pesto|hummus)\b/.test(t)) return '🥣';
+      if (/\b(drink|lassi|chai|tea|coffee|juice|smoothie|shake|sharbat|mojito)\b/.test(t)) return '🥤';
+      if (/\b(samosa|pakora|bhajiya|vada|dhokla|cutlet|tikki|snack|fries)\b/.test(t)) return '🥟';
+      if (/\b(paneer|curry|masala|sabzi|sabji|kofta|korma|bharta|palak|chole|rajma|matar|aloo|gobi|bhindi)\b/.test(t)) return '🍛';
+      return isVeg ? '🥘' : '🍖';
+    }
+
+    function renderIconPlaceholderHTML(title, cuisine, category, isVeg, large = false) {
+      const icon = getDishIcon(title, category, isVeg);
+      const bg = isVeg
+        ? 'linear-gradient(135deg, #16A34A 0%, #7C3AED 100%)'
+        : 'linear-gradient(135deg, #FF4D2D 0%, #7C3AED 100%)';
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center select-none" style="background: ${bg};">
+          <div class="${large ? 'w-24 h-24 text-5xl' : 'w-20 h-20 text-4xl'} rounded-3xl bg-[#FFFDF5] border-2 border-black shadow-[4px_4px_0_#000] flex items-center justify-center">
+            ${icon}
+          </div>
+          <span class="mt-2.5 px-2.5 py-0.5 rounded-full bg-black/45 text-white text-[10px] font-extrabold uppercase tracking-wider">
+            ${escapeHTML(category || cuisine || 'Recipe')}
+          </span>
+        </div>`;
+    }
+
+    function handleBrokenImage(img) {
+      const parent = img.parentElement;
+      if (!parent) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'w-full h-full';
+      wrapper.innerHTML = renderIconPlaceholderHTML(
+        img.dataset.title || '',
+        img.dataset.cuisine || '',
+        img.dataset.category || '',
+        img.dataset.isveg === '1',
+        img.dataset.large === '1'
+      );
+      img.replaceWith(wrapper.firstElementChild);
+    }
+
     function classifyDiet(mealName = '', category = '', ingredients = [], idMeal = '', explicitIsVeg = undefined) {
       if (typeof explicitIsVeg === 'boolean') return explicitIsVeg;
       if (idMeal && vegMealIds.has(String(idMeal))) return true;
-
       const catLower = (category || '').toLowerCase().trim();
       if (NON_VEG_CATEGORIES.has(catLower)) return false;
 
-      const titleLower = (mealName || '').toLowerCase();
-      for (const kw of NON_VEG_KEYWORDS) {
-        const regex = new RegExp(`\\b${kw.replace(/\s+/g, '\\s+')}\\b`, 'i');
-        if (regex.test(titleLower)) {
-          if (kw === 'egg' && /\beggplant\b/i.test(titleLower)) continue;
-          return false;
-        }
-      }
-
-      if (Array.isArray(ingredients) && ingredients.length > 0) {
-        const ingText = ingredients.map(i => (typeof i === 'string' ? i : i.item || '')).join(' ').toLowerCase();
+      const checkText = (txt) => {
+        const lower = (txt || '').toLowerCase();
         for (const kw of NON_VEG_KEYWORDS) {
-          const regex = new RegExp(`\\b${kw.replace(/\s+/g, '\\s+')}\\b`, 'i');
-          if (regex.test(ingText)) {
-            if (kw === 'egg' && /\beggplant\b/i.test(ingText)) continue;
-            return false;
+          const rx = new RegExp(`\\b${kw.replace(/\s+/g, '\\s+')}\\b`, 'i');
+          if (rx.test(lower)) {
+            if (kw === 'egg' && /\beggplant\b/i.test(lower)) continue;
+            return true;
           }
         }
-      }
+        return false;
+      };
 
+      if (checkText(mealName)) return false;
+      if (Array.isArray(ingredients) && ingredients.length) {
+        if (checkText(ingredients.map(i => (typeof i === 'string' ? i : i.item || '')).join(' '))) return false;
+      }
       if (VEG_CATEGORIES.has(catLower)) return true;
-      if (/\b(veg|vegetarian|vegan|paneer|tofu|dal|dosa|idli|dhokla|pav bhaji|misal|vada|chole|palak|falafel|margherita|guacamole|puran poli|aloo|gobi|matar|bhindi)\b/i.test(titleLower)) {
+      if (/\b(veg|vegetarian|vegan|paneer|tofu|dal|dosa|idli|dhokla|pav bhaji|misal|vada|chole|palak|falafel|margherita|guacamole|puran poli|aloo|gobi|matar|bhindi)\b/i.test(mealName)) {
         return true;
       }
-
       return false;
     }
 
     function renderDietBadge(isVeg) {
       if (isVeg) {
-        return `
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-green-700 font-mono text-[11px] font-extrabold shadow-[2px_2px_0_#111]">
-            <span class="diet-mark diet-mark-veg"></span>
-            <span>VEG</span>
-          </span>`;
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] sm:text-[11px] rounded-lg bg-white text-green-700 border-2 border-black font-extrabold shadow-[2px_2px_0_#000]"><span class="diet-mark diet-mark-veg"></span>VEG</span>`;
       }
-      return `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border-2 border-ink text-red-600 font-mono text-[11px] font-extrabold shadow-[2px_2px_0_#111]">
-          <span class="diet-mark diet-mark-nonveg"></span>
-          <span>NON-VEG</span>
-        </span>`;
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] sm:text-[11px] rounded-lg bg-white text-red-700 border-2 border-black font-extrabold shadow-[2px_2px_0_#000]"><span class="diet-mark diet-mark-nonveg"></span>NON-VEG</span>`;
     }
 
     /* =========================================================================
-       2. 28 CURATED INDIAN & WORLD VEG / NON-VEG RECIPES
+       2. CURATED STARTER RECIPES (Verified Matched Photos)
        ========================================================================= */
     const CURATED_RECIPES = [
-      // ==================== INDIAN VEG (11) ====================
       {
         id: 'cur-misal-pav', source: 'curated', isVeg: true,
         title: 'Kolhapuri / Puneri Misal Pav', cuisine: 'Indian', region: 'Maharashtra',
         category: 'Street Food', prepMin: 15, cookMin: 25, servings: 4, calories: 420,
-        image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+maharashtrian+misal+pav+recipe',
+        image: '',
+        youtube: 'https://www.youtube.com/results?search_query=maharashtrian+misal+pav+recipe',
         ingredients: [
           { amount: 250, unit: 'g', item: 'Sprouted matki (moth beans)' },
-          { amount: 8, unit: 'pcs', item: 'Ladi pav (soft Mumbai bread rolls)' },
-          { amount: 150, unit: 'g', item: 'Spicy farsan (sev/chiwda mix)' },
-          { amount: 2, unit: 'pcs', item: 'Onions, finely chopped (divided)' },
-          { amount: 2, unit: 'pcs', item: 'Ripe tomatoes, finely chopped' },
-          { amount: 30, unit: 'g', item: 'Dry grated coconut' },
-          { amount: 2, unit: 'tbsp', item: 'Kolhapuri kanda lasun / goda masala' },
-          { amount: 2, unit: 'tsp', item: 'Kashmiri red chili powder (for tarri)' },
-          { amount: 60, unit: 'ml', item: 'Cooking oil (for rich kat/tarri)' },
-          { amount: 1, unit: 'tsp', item: 'Mustard seeds, cumin & 10 curry leaves' }
+          { amount: 8, unit: 'pcs', item: 'Ladi pav (soft bread rolls)' },
+          { amount: 150, unit: 'g', item: 'Spicy farsan' },
+          { amount: 2, unit: 'pcs', item: 'Onions & 2 tomatoes, finely chopped' },
+          { amount: 2, unit: 'tbsp', item: 'Kolhapuri kanda lasun masala' }
         ],
         steps: [
-          { text: 'Pressure cook sprouted matki with 600ml water, 1/2 tsp turmeric, and salt for 1 whistle until tender yet intact. Reserve the broth.', timerMin: 10 },
-          { text: 'Dry-roast grated dry coconut and half the chopped onion until golden brown. Cool and grind with 1 tbsp ginger-garlic paste into a smooth masala.', timerMin: 5 },
-          { text: 'Heat oil in a deep kadhai. Splutter mustard seeds, cumin, hing, and curry leaves. Sauté the ground paste for 5 minutes until oil separates.', timerMin: 5 },
-          { text: 'Add chopped tomatoes, Kolhapuri masala, and Kashmiri chili powder. Fry 2 minutes on low heat so the red oil (tarri) rises.', timerMin: 3 },
-          { text: 'Pour in cooked matki with its broth and 350ml hot water. Simmer 12 minutes until fragrant.', timerMin: 12 },
-          { text: 'Layer matki in a bowl, top with crunchy farsan, raw onion, and cilantro. Ladle hot tarri over top and serve with buttered pav and lemon.' }
+          { text: 'Pressure cook sprouted matki with 600ml water, turmeric, and salt for 1 whistle. Reserve broth.', timerMin: 10 },
+          { text: 'Sauté onion, dry coconut, and ginger-garlic paste; grind smooth and fry in oil with Kolhapuri masala until red tarri rises.', timerMin: 6 },
+          { text: 'Add cooked matki and broth; simmer 12 minutes. Top with farsan, raw onion, and serve with buttered pav.', timerMin: 12 }
         ]
       },
       {
@@ -598,23 +541,18 @@
         title: 'Smoky Paneer Tikka Masala', cuisine: 'Indian', region: 'North India',
         category: 'Curry', prepMin: 20, cookMin: 25, servings: 4, calories: 480,
         image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#FDE68A', '#8B5CF6'],
-        youtube: 'https://www.youtube.com/results?search_query=restaurant+paneer+tikka+masala+recipe',
+        youtube: 'https://www.youtube.com/results?search_query=paneer+tikka+masala+recipe',
         ingredients: [
-          { amount: 350, unit: 'g', item: 'Fresh paneer, cut into 1-inch cubes' },
+          { amount: 350, unit: 'g', item: 'Fresh paneer cubes' },
           { amount: 150, unit: 'g', item: 'Bell peppers & onion petals' },
-          { amount: 120, unit: 'g', item: 'Thick hung yogurt (curd)' },
-          { amount: 400, unit: 'g', item: 'Ripe tomatoes, pureed' },
-          { amount: 1, unit: 'tbsp', item: 'Roasted besan (gram flour)' },
-          { amount: 2, unit: 'tsp', item: 'Kashmiri chili & garam masala' },
-          { amount: 30, unit: 'g', item: 'Unsalted butter' },
-          { amount: 60, unit: 'ml', item: 'Heavy cream' }
+          { amount: 120, unit: 'g', item: 'Thick hung yogurt' },
+          { amount: 400, unit: 'g', item: 'Tomato puree' },
+          { amount: 60, unit: 'ml', item: 'Heavy cream & 30g butter' }
         ],
         steps: [
-          { text: 'Whisk hung curd, roasted besan, 1 tbsp oil, ginger-garlic paste, Kashmiri chili, and salt. Coat paneer and veggies; rest 15 minutes.', timerMin: 15 },
-          { text: 'Sear marinated paneer and peppers in a hot grill pan at 220°C until lightly charred on the edges.', timerMin: 6 },
-          { text: 'Melt butter in a kadhai, sauté finely chopped onion until golden, then add tomato puree and spices. Cook until oil separates.', timerMin: 10 },
-          { text: 'Add 120ml warm water, fold in charred paneer tikka, heavy cream, and crushed kasuri methi. Simmer 4 minutes and serve with naan.', timerMin: 4 }
+          { text: 'Marinate paneer and peppers in hung yogurt, roasted besan, Kashmiri chili, and garam masala for 15 minutes.', timerMin: 15 },
+          { text: 'Char paneer in a hot pan at 220°C for 6 minutes.', timerMin: 6 },
+          { text: 'Cook onion and tomato puree in butter until oil separates, then fold in charred paneer and cream for 4 minutes.', timerMin: 4 }
         ]
       },
       {
@@ -622,569 +560,120 @@
         title: 'Crispy South Indian Masala Dosa', cuisine: 'Indian', region: 'South India',
         category: 'Breakfast', prepMin: 15, cookMin: 20, servings: 4, calories: 360,
         image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D4FF00', '#FF4D00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=crispy+hotel+masala+dosa+recipe',
+        youtube: 'https://www.youtube.com/results?search_query=crispy+masala+dosa+recipe',
         ingredients: [
           { amount: 600, unit: 'ml', item: 'Fermented rice & urad dal dosa batter' },
-          { amount: 500, unit: 'g', item: 'Boiled potatoes, roughly mashed' },
-          { amount: 2, unit: 'pcs', item: 'Yellow onions, thinly sliced' },
-          { amount: 1, unit: 'tbsp', item: 'Chana dal & 1 tsp mustard seeds' },
-          { amount: 12, unit: 'pcs', item: 'Fresh curry leaves & 2 green chilies' },
-          { amount: 45, unit: 'ml', item: 'Ghee or oil for roasting' }
-        ],
-        steps: [
-          { text: 'Heat 1 tbsp oil. Splutter mustard seeds, chana dal, curry leaves, and slit green chilies until dal turns golden.', timerMin: 2 },
-          { text: 'Sauté sliced onions until translucent, add 1/2 tsp turmeric, mashed potatoes, 60ml water, and salt. Cook 4 minutes.', timerMin: 4 },
-          { text: 'Heat a cast-iron tawa, sprinkle water, wipe clean, and swirl a ladle of batter outward into a paper-thin circle.', timerMin: 2 },
-          { text: 'Drizzle ghee around the edges, roast until deeply golden, place potato masala in the center, fold, and serve with coconut chutney & sambar.' }
-        ]
-      },
-      {
-        id: 'cur-chole-bhature', source: 'curated', isVeg: true,
-        title: 'Punjabi Chole Bhature', cuisine: 'Indian', region: 'Punjab',
-        category: 'North Indian', prepMin: 25, cookMin: 35, servings: 4, calories: 590,
-        image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=900&q=80',
-        palette: ['#8B5CF6', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=delhi+style+chole+bhature+recipe',
-        ingredients: [
-          { amount: 300, unit: 'g', item: 'Kabuli chana (chickpeas), soaked overnight' },
-          { amount: 250, unit: 'g', item: 'All-purpose flour (maida) for bhature' },
-          { amount: 30, unit: 'g', item: 'Fine semolina (sooji) & 60g yogurt' },
-          { amount: 2, unit: 'pcs', item: 'Onions & 2 tomatoes, pureed separately' },
-          { amount: 2, unit: 'tbsp', item: 'Chole masala & 1 tsp amchur powder' },
-          { amount: 1, unit: 'pcs', item: 'Black tea bag (for rich dark gravy)' }
-        ],
-        steps: [
-          { text: 'Pressure cook soaked chickpeas with 1 tea bag, bay leaf, black cardamom, and salt for 5 whistles until tender. Discard tea bag.', timerMin: 18 },
-          { text: 'Sauté onion puree until deep brown, add ginger-garlic paste and tomato puree, and cook until oil separates.', timerMin: 10 },
-          { text: 'Stir in chole masala, amchur, and cooked chickpeas with broth. Simmer 12 minutes, mashing a few chickpeas for thickness.', timerMin: 12 },
-          { text: 'Knead maida, sooji, yogurt, 1/2 tsp baking powder, and warm water into a soft dough; rest 30m. Roll oval discs and deep-fry at 190°C until puffed.' }
-        ]
-      },
-      {
-        id: 'cur-dal-makhani', source: 'curated', isVeg: true,
-        title: 'Slow-Simmered Dal Makhani', cuisine: 'Indian', region: 'Punjab',
-        category: 'Lentil Curry', prepMin: 15, cookMin: 55, servings: 4, calories: 440,
-        image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF3EA5', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=restaurant+dal+makhani+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Whole black urad dal, soaked overnight' },
-          { amount: 50, unit: 'g', item: 'Red kidney beans (rajma), soaked overnight' },
-          { amount: 350, unit: 'ml', item: 'Fresh tomato puree' },
-          { amount: 60, unit: 'g', item: 'Unsalted butter' },
-          { amount: 80, unit: 'ml', item: 'Heavy cream' },
-          { amount: 1.5, unit: 'tbsp', item: 'Ginger-garlic paste & 1.5 tsp Kashmiri chili' }
-        ],
-        steps: [
-          { text: 'Rub soaked urad dal and rajma thoroughly and pressure cook with 1L water and salt for 6 whistles until creamy.', timerMin: 20 },
-          { text: 'Heat half the butter, sauté ginger-garlic paste and Kashmiri chili for 1 min, then cook tomato puree 8 minutes until thick.', timerMin: 8 },
-          { text: 'Add cooked dal, mash lightly, and simmer on very low heat for 30 minutes, stirring frequently.', timerMin: 30 },
-          { text: 'Finish with remaining butter, cream, 1/2 tsp garam masala, and crushed kasuri methi.' }
-        ]
-      },
-      {
-        id: 'cur-palak-paneer', source: 'curated', isVeg: true,
-        title: 'Emerald Palak Paneer', cuisine: 'Indian', region: 'North India',
-        category: 'Curry', prepMin: 10, cookMin: 18, servings: 4, calories: 380,
-        image: 'https://images.unsplash.com/photo-1618449840665-9ed506d73a34?auto=format&fit=crop&w=900&q=80',
-        palette: ['#16A34A', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=dhaba+palak+paneer+recipe',
-        ingredients: [
-          { amount: 400, unit: 'g', item: 'Fresh baby spinach leaves' },
-          { amount: 250, unit: 'g', item: 'Fresh paneer, cubed' },
-          { amount: 1, unit: 'pcs', item: 'Onion & 1 tomato, finely chopped' },
-          { amount: 6, unit: 'pcs', item: 'Garlic cloves, minced + 2 green chilies' },
-          { amount: 30, unit: 'ml', item: 'Ghee & 30ml heavy cream' }
-        ],
-        steps: [
-          { text: 'Blanch spinach in boiling water for 90 seconds, then plunge into ice water to lock in the bright green color. Blend with green chilies.', timerMin: 2 },
-          { text: 'Heat ghee, splutter 1 tsp cumin seeds, and sauté garlic and onion until soft.', timerMin: 5 },
-          { text: 'Add tomato, cook 4 minutes, then stir in spinach puree and simmer gently for 5 minutes.', timerMin: 5 },
-          { text: 'Fold in paneer cubes, 1/2 tsp garam masala, salt, and cream. Cook 2 minutes and serve hot.' }
-        ]
-      },
-      {
-        id: 'cur-pav-bhaji', source: 'curated', isVeg: true,
-        title: 'Mumbai Chowpatty Pav Bhaji', cuisine: 'Indian', region: 'Maharashtra',
-        category: 'Street Food', prepMin: 15, cookMin: 25, servings: 4, calories: 470,
-        image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#FF3EA5', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=mumbai+street+pav+bhaji+recipe',
-        ingredients: [
-          { amount: 450, unit: 'g', item: 'Potatoes, cauliflower & green peas (boiled)' },
-          { amount: 2, unit: 'pcs', item: 'Onions & 1 green bell pepper, finely chopped' },
-          { amount: 3, unit: 'pcs', item: 'Ripe tomatoes, finely chopped' },
-          { amount: 75, unit: 'g', item: 'Salted butter, divided' },
-          { amount: 2.5, unit: 'tbsp', item: 'Pav bhaji masala' },
-          { amount: 8, unit: 'pcs', item: 'Ladi pav buns, slit & butter-toasted' }
-        ],
-        steps: [
-          { text: 'Boil potatoes, cauliflower, and peas until very soft; mash coarsely.', timerMin: 12 },
-          { text: 'Heat 45g butter on a wide tawa; sauté onions and bell pepper until soft.', timerMin: 5 },
-          { text: 'Add ginger-garlic paste, Kashmiri chili paste, tomatoes, and pav bhaji masala. Mash boiled veggies right on the pan with 200ml hot water.', timerMin: 8 },
-          { text: 'Simmer until thick and glossy, finish with remaining butter and cilantro. Toast pav in butter and serve with lime.' }
-        ]
-      },
-      {
-        id: 'cur-vada-pav', source: 'curated', isVeg: true,
-        title: 'Mumbai Style Vada Pav', cuisine: 'Indian', region: 'Maharashtra',
-        category: 'Street Food', prepMin: 12, cookMin: 15, servings: 4, calories: 390,
-        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D4FF00', '#FF4D00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=mumbai+vada+pav+recipe',
-        ingredients: [
           { amount: 500, unit: 'g', item: 'Boiled & mashed potatoes' },
-          { amount: 180, unit: 'g', item: 'Besan (gram flour) + 2 tbsp rice flour' },
-          { amount: 8, unit: 'pcs', item: 'Fresh ladi pav buns' },
-          { amount: 8, unit: 'pcs', item: 'Garlic cloves + 4 green chilies, crushed' },
-          { amount: 4, unit: 'tbsp', item: 'Dry red garlic chutney (lasun chutney)' }
+          { amount: 2, unit: 'pcs', item: 'Sliced onions, mustard seeds & curry leaves' },
+          { amount: 45, unit: 'ml', item: 'Ghee for roasting' }
         ],
         steps: [
-          { text: 'Temper mustard seeds, curry leaves, hing, and crushed chili-garlic in 1 tbsp oil. Mix into mashed potatoes with turmeric and salt; shape into 8 rounds.', timerMin: 5 },
-          { text: 'Whisk besan, rice flour, pinch of turmeric, salt, and water into a smooth ribbon batter.', timerMin: 3 },
-          { text: 'Dip potato rounds in batter and deep-fry at 180°C for 4 minutes until crisp and golden.', timerMin: 4 },
-          { text: 'Slit ladi pav, spread green chutney and dry red garlic chutney, tuck in a hot vada, and serve with a fried green chili.' }
+          { text: 'Temper mustard seeds, chana dal, curry leaves, and onions; mix with turmeric and mashed potatoes for 4 minutes.', timerMin: 4 },
+          { text: 'Swirl dosa batter thin on a hot cast-iron tawa, drizzle ghee, roast golden, stuff with potato masala, and fold.', timerMin: 3 }
         ]
       },
-      {
-        id: 'cur-puran-poli', source: 'curated', isVeg: true,
-        title: 'Maharashtrian Puran Poli', cuisine: 'Indian', region: 'Maharashtra',
-        category: 'Festive Sweet', prepMin: 25, cookMin: 30, servings: 5, calories: 340,
-        image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80',
-        palette: ['#F59E0B', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=maharashtrian+puran+poli+recipe',
-        ingredients: [
-          { amount: 200, unit: 'g', item: 'Chana dal, soaked 2 hours' },
-          { amount: 180, unit: 'g', item: 'Grated organic jaggery (gul)' },
-          { amount: 220, unit: 'g', item: 'Whole wheat flour' },
-          { amount: 1, unit: 'tsp', item: 'Cardamom powder & 1/4 tsp nutmeg' },
-          { amount: 60, unit: 'ml', item: 'Pure desi ghee' }
-        ],
-        steps: [
-          { text: 'Pressure cook soaked chana dal with 700ml water and a pinch of turmeric for 4 whistles. Drain thoroughly.', timerMin: 15 },
-          { text: 'Cook hot dal with grated jaggery over low heat until thick. Mash through a sieve and mix in cardamom and nutmeg; cool.', timerMin: 12 },
-          { text: 'Knead wheat flour, turmeric, salt, and water into a soft dough. Stuff with puran balls, roll thinly, and roast on a tawa with pure ghee.' }
-        ]
-      },
-      {
-        id: 'cur-khaman-dhokla', source: 'curated', isVeg: true,
-        title: 'Spongy Gujarati Khaman Dhokla', cuisine: 'Indian', region: 'Gujarat',
-        category: 'Snack', prepMin: 10, cookMin: 18, servings: 4, calories: 230,
-        image: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D4FF00', '#16A34A', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=soft+spongy+khaman+dhokla+recipe',
-        ingredients: [
-          { amount: 180, unit: 'g', item: 'Fine besan (gram flour), sifted' },
-          { amount: 30, unit: 'ml', item: 'Lemon juice & 2 tbsp sugar' },
-          { amount: 1.5, unit: 'tsp', item: 'Eno fruit salt' },
-          { amount: 1.5, unit: 'tsp', item: 'Ginger-green chili paste' },
-          { amount: 1, unit: 'tsp', item: 'Mustard seeds, sesame & 10 curry leaves' }
-        ],
-        steps: [
-          { text: 'Whisk besan, half the sugar and lemon juice, ginger-chili paste, turmeric, salt, and 220ml water into a smooth batter. Rest 10 minutes.', timerMin: 10 },
-          { text: 'Stir in Eno fruit salt briskly until frothy, pour into a greased tin, and steam on high heat for 15 minutes.', timerMin: 15 },
-          { text: 'Temper mustard seeds, sesame, curry leaves, and slit chilies in oil; add 80ml water, remaining sugar & lemon. Pour over cut dhokla squares.' }
-        ]
-      },
-      {
-        id: 'cur-veg-biryani', source: 'curated', isVeg: true,
-        title: 'Royal Veg Dum Biryani', cuisine: 'Indian', region: 'Hyderabad',
-        category: 'Rice', prepMin: 25, cookMin: 35, servings: 4, calories: 460,
-        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80',
-        palette: ['#8B5CF6', '#D4FF00', '#16A34A'],
-        youtube: 'https://www.youtube.com/results?search_query=hyderabadi+veg+dum+biryani+recipe',
-        ingredients: [
-          { amount: 350, unit: 'g', item: 'Aged basmati rice, soaked 30 min' },
-          { amount: 400, unit: 'g', item: 'Mixed veggies (cauliflower, carrot, beans, peas, paneer)' },
-          { amount: 150, unit: 'g', item: 'Thick yogurt' },
-          { amount: 100, unit: 'g', item: 'Crispy fried onions (birista)' },
-          { amount: 45, unit: 'ml', item: 'Pure ghee & saffron milk' },
-          { amount: 1.5, unit: 'tbsp', item: 'Biryani masala, mint & cilantro' }
-        ],
-        steps: [
-          { text: 'Marinate mixed veggies and paneer with yogurt, ginger-garlic paste, biryani masala, half the birista, and herbs for 20 minutes.', timerMin: 20 },
-          { text: 'Parboil basmati rice with whole spices for 5 minutes until 70% cooked. Drain immediately.', timerMin: 5 },
-          { text: 'Layer marinated veggies in a heavy pot, top with rice, remaining birista, ghee, and saffron milk. Seal and dum-cook on low heat 20 minutes.', timerMin: 20 }
-        ]
-      },
-
-      // ==================== INDIAN NON-VEG (5) ====================
       {
         id: 'cur-butter-chicken', source: 'curated', isVeg: false,
         title: 'Old Delhi Butter Chicken (Murgh Makhani)', cuisine: 'Indian', region: 'North India',
         category: 'Chicken', prepMin: 20, cookMin: 30, servings: 4, calories: 560,
         image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+butter+chicken+recipe',
+        youtube: 'https://www.youtube.com/results?search_query=butter+chicken+recipe',
         ingredients: [
           { amount: 700, unit: 'g', item: 'Boneless chicken thighs, cubed' },
-          { amount: 500, unit: 'g', item: 'Ripe red tomatoes, chopped' },
-          { amount: 120, unit: 'g', item: 'Full-fat yogurt' },
-          { amount: 35, unit: 'g', item: 'Raw cashews, soaked' },
-          { amount: 60, unit: 'g', item: 'Unsalted butter' },
-          { amount: 80, unit: 'ml', item: 'Heavy cream' },
-          { amount: 1, unit: 'tbsp', item: 'Kashmiri chili, 1.5 tsp garam masala & kasuri methi' }
+          { amount: 500, unit: 'g', item: 'Ripe tomatoes & 35g cashews' },
+          { amount: 120, unit: 'g', item: 'Yogurt & 60g butter' },
+          { amount: 80, unit: 'ml', item: 'Heavy cream & kasuri methi' }
         ],
         steps: [
-          { text: 'Marinate chicken in yogurt, ginger-garlic paste, Kashmiri chili, garam masala, and salt for 20 minutes.', timerMin: 20 },
-          { text: 'Sear chicken in 20g butter over high heat until charred at edges (6 minutes). Set aside.', timerMin: 6 },
-          { text: 'Simmer tomatoes, soaked cashews, and remaining butter for 15 minutes; blend smooth and strain.', timerMin: 15 },
-          { text: 'Return chicken to the velvety sauce with cream, 1 tsp honey, and crushed kasuri methi. Simmer 5 minutes.', timerMin: 5 }
+          { text: 'Marinate chicken in yogurt, Kashmiri chili, and ginger-garlic paste for 20 minutes; sear charred on high heat.', timerMin: 20 },
+          { text: 'Simmer tomatoes, cashews, and butter 15 minutes; blend silky smooth.', timerMin: 15 },
+          { text: 'Combine chicken, velvety sauce, cream, and crushed kasuri methi; simmer 5 minutes.', timerMin: 5 }
         ]
       },
       {
-        id: 'cur-hyd-chicken-biryani', source: 'curated', isVeg: false,
+        id: 'cur-hyd-biryani', source: 'curated', isVeg: false,
         title: 'Hyderabadi Chicken Dum Biryani', cuisine: 'Indian', region: 'Hyderabad',
         category: 'Chicken', prepMin: 30, cookMin: 40, servings: 5, calories: 640,
         image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#8B5CF6', '#111111'],
         youtube: 'https://www.youtube.com/results?search_query=hyderabadi+chicken+dum+biryani+recipe',
         ingredients: [
-          { amount: 750, unit: 'g', item: 'Bone-in chicken pieces' },
-          { amount: 400, unit: 'g', item: 'Aged basmati rice, soaked 30 min' },
-          { amount: 150, unit: 'g', item: 'Full-fat yogurt' },
-          { amount: 120, unit: 'g', item: 'Crispy fried onions (birista)' },
-          { amount: 45, unit: 'ml', item: 'Pure ghee & saffron warm milk' },
-          { amount: 2, unit: 'tbsp', item: 'Ginger-garlic paste & 1.5 tbsp biryani masala' }
+          { amount: 750, unit: 'g', item: 'Bone-in chicken' },
+          { amount: 400, unit: 'g', item: 'Aged basmati rice, soaked' },
+          { amount: 150, unit: 'g', item: 'Yogurt & 120g crispy fried onions' },
+          { amount: 45, unit: 'ml', item: 'Ghee & saffron milk' }
         ],
         steps: [
-          { text: 'Marinate chicken with yogurt, ginger-garlic paste, biryani masala, half the birista, mint, cilantro, and lemon juice for 30 minutes.', timerMin: 30 },
-          { text: 'Boil salted water with whole spices and cook basmati rice for 5 minutes until 70% done. Drain.', timerMin: 5 },
-          { text: 'Layer marinated chicken in a heavy handi, cover with rice, birista, ghee, and saffron milk. Seal tight and dum-cook 25 minutes on lowest flame.', timerMin: 25 }
+          { text: 'Marinate chicken with yogurt, biryani masala, fried onions, mint, and cilantro for 30 minutes.', timerMin: 30 },
+          { text: 'Parboil basmati rice 5 minutes until 70% cooked.', timerMin: 5 },
+          { text: 'Layer chicken and rice with ghee and saffron milk; seal and dum-cook 25 minutes on low heat.', timerMin: 25 }
         ]
       },
       {
-        id: 'cur-mutton-rogan-josh', source: 'curated', isVeg: false,
-        title: 'Kashmiri Mutton Rogan Josh', cuisine: 'Indian', region: 'Kashmir',
-        category: 'Lamb', prepMin: 20, cookMin: 60, servings: 4, calories: 610,
-        image: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80',
-        palette: ['#DC2626', '#FF3EA5', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+kashmiri+mutton+rogan+josh+recipe',
-        ingredients: [
-          { amount: 750, unit: 'g', item: 'Bone-in mutton / lamb shoulder pieces' },
-          { amount: 150, unit: 'g', item: 'Whisked yogurt' },
-          { amount: 60, unit: 'ml', item: 'Mustard oil or ghee' },
-          { amount: 2, unit: 'tbsp', item: 'Kashmiri red chili powder' },
-          { amount: 1.5, unit: 'tsp', item: 'Fennel powder (saunf) & 1 tsp dry ginger powder' },
-          { amount: 1, unit: 'tbsp', item: 'Whole spices (black cardamom, cloves, cinnamon, bay leaf)' }
-        ],
-        steps: [
-          { text: 'Heat mustard oil until smoking, cool slightly, and splutter whole spices with a pinch of hing.', timerMin: 3 },
-          { text: 'Sear mutton pieces on medium-high heat for 10 minutes until richly browned.', timerMin: 10 },
-          { text: 'Stir in Kashmiri chili powder dissolved in warm water, fennel powder, dry ginger, and whisked yogurt gradually.', timerMin: 8 },
-          { text: 'Add 400ml warm water, cover, and slow-braise for 45 minutes (or pressure cook 5 whistles) until melt-in-the-mouth tender.', timerMin: 45 }
-        ]
-      },
-      {
-        id: 'cur-goan-fish-curry', source: 'curated', isVeg: false,
-        title: 'Goan Coconut Fish Curry', cuisine: 'Indian', region: 'Goa',
-        category: 'Seafood', prepMin: 15, cookMin: 20, servings: 4, calories: 410,
-        image: 'https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#8B5CF6'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+goan+fish+curry+recipe',
-        ingredients: [
-          { amount: 600, unit: 'g', item: 'Kingfish (Surmai) or Pomfret steaks' },
-          { amount: 150, unit: 'g', item: 'Freshly grated coconut' },
-          { amount: 6, unit: 'pcs', item: 'Dry Kashmiri red chilies' },
-          { amount: 20, unit: 'g', item: 'Tamarind pulp (or 4 kokum petals)' },
-          { amount: 1, unit: 'pcs', item: 'Onion, finely chopped + 2 slit green chilies' },
-          { amount: 1, unit: 'tbsp', item: 'Coriander seeds, 1 tsp cumin & 1/2 tsp turmeric' }
-        ],
-        steps: [
-          { text: 'Rub fish steaks with turmeric, salt, and lemon juice; rest 10 minutes.', timerMin: 10 },
-          { text: 'Grind fresh coconut, Kashmiri chilies, coriander seeds, cumin, garlic, and tamarind with 150ml water into a velvety masala.', timerMin: 4 },
-          { text: 'Heat coconut oil, sauté chopped onion until soft, pour in the ground coconut masala and 250ml water, and bring to a gentle boil.', timerMin: 8 },
-          { text: 'Gently slide in the fish steaks and slit green chilies. Simmer 6 minutes without stirring roughly; serve with steamed red rice.', timerMin: 6 }
-        ]
-      },
-      {
-        id: 'cur-chicken-chettinad', source: 'curated', isVeg: false,
-        title: 'Fiery Chicken Chettinad', cuisine: 'Indian', region: 'Tamil Nadu',
-        category: 'Chicken', prepMin: 20, cookMin: 30, servings: 4, calories: 490,
-        image: 'https://images.unsplash.com/photo-1610057099443-fde8c8d50f9b?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF3EA5', '#FF4D00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+chicken+chettinad+recipe',
-        ingredients: [
-          { amount: 700, unit: 'g', item: 'Bone-in chicken, curry cut' },
-          { amount: 40, unit: 'g', item: 'Fresh grated coconut' },
-          { amount: 2, unit: 'pcs', item: 'Onions & 2 tomatoes, finely chopped' },
-          { amount: 2, unit: 'tbsp', item: 'Whole Chettinad spices (peppercorns, fennel, star anise, kalpasi, coriander)' },
-          { amount: 15, unit: 'pcs', item: 'Fresh curry leaves' },
-          { amount: 45, unit: 'ml', item: 'Gingelly (sesame) oil' }
-        ],
-        steps: [
-          { text: 'Dry-roast peppercorns, coriander seeds, fennel, star anise, cinnamon, red chilies, and coconut until aromatic. Grind into a smooth paste.', timerMin: 6 },
-          { text: 'Heat sesame oil, splutter curry leaves, and sauté onions and ginger-garlic paste until golden.', timerMin: 6 },
-          { text: 'Add tomatoes and chicken pieces; sear 5 minutes, then stir in the freshly ground Chettinad masala and 200ml water.', timerMin: 5 },
-          { text: 'Cover and simmer 18 minutes until chicken is tender and gravy coats the meat richly. Serve with parotta or dosa.', timerMin: 18 }
-        ]
-      },
-
-      // ==================== WORLD VEG (6) ====================
-      {
-        id: 'cur-margherita-pizza', source: 'curated', isVeg: true,
+        id: 'cur-margherita', source: 'curated', isVeg: true,
         title: 'Neapolitan Margherita Pizza', cuisine: 'Italian', region: 'Naples',
         category: 'Vegetarian', prepMin: 15, cookMin: 12, servings: 2, calories: 580,
         image: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#16A34A'],
         youtube: 'https://www.youtube.com/results?search_query=neapolitan+margherita+pizza+recipe',
         ingredients: [
-          { amount: 300, unit: 'g', item: 'Pizza dough ball (00 flour, proofed)' },
+          { amount: 300, unit: 'g', item: 'Proofed 00 pizza dough' },
           { amount: 150, unit: 'g', item: 'Crushed San Marzano tomatoes' },
-          { amount: 150, unit: 'g', item: 'Fresh mozzarella di bufala, torn' },
-          { amount: 10, unit: 'pcs', item: 'Fresh sweet basil leaves' },
-          { amount: 15, unit: 'ml', item: 'Extra-virgin olive oil & sea salt' }
+          { amount: 150, unit: 'g', item: 'Fresh mozzarella & sweet basil' }
         ],
         steps: [
-          { text: 'Preheat oven with a pizza stone or inverted baking sheet to 250°C for at least 20 minutes.', timerMin: 20 },
-          { text: 'Stretch dough gently by hand into a 12-inch round, leaving a puffy outer crust.', timerMin: 3 },
-          { text: 'Spread crushed tomatoes seasoned with sea salt, scatter torn mozzarella, and drizzle olive oil.', timerMin: 2 },
-          { text: 'Bake 9–11 minutes until crust is blistered and cheese is bubbling. Top with fresh basil leaves immediately.', timerMin: 10 }
+          { text: 'Preheat oven to 250°C with a baking stone for 20 minutes.', timerMin: 20 },
+          { text: 'Stretch dough, top with tomatoes and mozzarella, bake 10 minutes until blistered, finish with basil.', timerMin: 10 }
         ]
       },
       {
-        id: 'cur-veg-pad-thai', source: 'curated', isVeg: true,
+        id: 'cur-birria', source: 'curated', isVeg: false,
+        title: 'Crispy Beef Birria Tacos', cuisine: 'Mexican', region: 'Jalisco',
+        category: 'Beef', prepMin: 20, cookMin: 90, servings: 5, calories: 630,
+        image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=900&q=80',
+        youtube: 'https://www.youtube.com/results?search_query=beef+birria+tacos+recipe',
+        ingredients: [
+          { amount: 800, unit: 'g', item: 'Beef chuck roast' },
+          { amount: 6, unit: 'pcs', item: 'Dried guajillo & ancho chilies' },
+          { amount: 10, unit: 'pcs', item: 'Corn tortillas & 200g Oaxaca cheese' }
+        ],
+        steps: [
+          { text: 'Blend soaked chilies, tomatoes, onion, and garlic into adobo; braise beef 80 minutes until shreddable.', timerMin: 80 },
+          { text: 'Dip tortillas in red consomé oil, griddle with cheese and shredded beef until crispy.' }
+        ]
+      },
+      {
+        id: 'cur-pad-thai', source: 'curated', isVeg: true,
         title: 'Crispy Tofu Veg Pad Thai', cuisine: 'Thai', region: 'Bangkok',
         category: 'Vegetarian', prepMin: 15, cookMin: 12, servings: 2, calories: 490,
         image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#8B5CF6', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+vegetarian+pad+thai+recipe',
+        youtube: 'https://www.youtube.com/results?search_query=vegetarian+pad+thai+recipe',
         ingredients: [
-          { amount: 200, unit: 'g', item: 'Flat rice noodles, soaked in warm water' },
-          { amount: 200, unit: 'g', item: 'Extra-firm tofu, cubed' },
-          { amount: 45, unit: 'ml', item: 'Tamarind paste + 30ml soy sauce + 2 tbsp palm sugar' },
-          { amount: 100, unit: 'g', item: 'Fresh bean sprouts & garlic chives' },
-          { amount: 40, unit: 'g', item: 'Roasted peanuts, crushed + lime wedges' }
+          { amount: 200, unit: 'g', item: 'Flat rice noodles & 200g firm tofu' },
+          { amount: 45, unit: 'ml', item: 'Tamarind paste, soy sauce & palm sugar' },
+          { amount: 40, unit: 'g', item: 'Crushed peanuts, bean sprouts & lime' }
         ],
         steps: [
-          { text: 'Whisk tamarind paste, soy sauce, palm sugar, and 2 tbsp water into a tangy-sweet Pad Thai sauce.', timerMin: 2 },
-          { text: 'Pan-fry tofu cubes in a hot wok until golden and crisp on all sides. Set aside.', timerMin: 5 },
-          { text: 'Stir-fry garlic and soaked rice noodles with the sauce on high heat for 3 minutes until glossy and tender.', timerMin: 3 },
-          { text: 'Toss in crispy tofu, bean sprouts, and chives for 1 minute. Garnish with crushed peanuts and fresh lime.' }
-        ]
-      },
-      {
-        id: 'cur-mapo-tofu-veg', source: 'curated', isVeg: true,
-        title: 'Sichuan Veg Mapo Tofu', cuisine: 'Chinese', region: 'Sichuan',
-        category: 'Vegetarian', prepMin: 10, cookMin: 15, servings: 3, calories: 340,
-        image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#FF3EA5', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=vegan+sichuan+mapo+tofu+recipe',
-        ingredients: [
-          { amount: 400, unit: 'g', item: 'Silken or soft tofu, cut into cubes' },
-          { amount: 120, unit: 'g', item: 'Shiitake mushrooms, finely diced' },
-          { amount: 2, unit: 'tbsp', item: 'Pixian doubanjiang (chili bean paste)' },
-          { amount: 1, unit: 'tsp', item: 'Toasted Sichuan peppercorns, ground' },
-          { amount: 250, unit: 'ml', item: 'Vegetable broth + 1 tbsp cornstarch slurry' }
-        ],
-        steps: [
-          { text: 'Gently simmer tofu cubes in salted water for 2 minutes to firm them up; drain carefully.', timerMin: 2 },
-          { text: 'Sauté finely diced shiitake mushrooms, garlic, and ginger in chili oil until fragrant. Stir in doubanjiang for 1 minute.', timerMin: 5 },
-          { text: 'Pour in vegetable broth, slide in tofu cubes, and simmer 5 minutes. Thicken with cornstarch slurry.', timerMin: 5 },
-          { text: 'Top with ground Sichuan peppercorns and sliced scallions. Serve over steamed jasmine rice.' }
-        ]
-      },
-      {
-        id: 'cur-guac-bean-tacos', source: 'curated', isVeg: true,
-        title: 'Guacamole & Spiced Black Bean Tacos', cuisine: 'Mexican', region: 'Oaxaca',
-        category: 'Vegetarian', prepMin: 12, cookMin: 12, servings: 4, calories: 390,
-        image: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=900&q=80',
-        palette: ['#16A34A', '#D4FF00', '#FF4D00'],
-        youtube: 'https://www.youtube.com/results?search_query=black+bean+guacamole+tacos+recipe',
-        ingredients: [
-          { amount: 8, unit: 'pcs', item: 'Warm corn tortillas' },
-          { amount: 400, unit: 'g', item: 'Cooked black beans, rinsed' },
-          { amount: 2, unit: 'pcs', item: 'Ripe avocados (for chunky guacamole)' },
-          { amount: 1, unit: 'tsp', item: 'Ground cumin, smoked paprika & chili powder' },
-          { amount: 1, unit: 'pcs', item: 'Lime, fresh cilantro & diced red onion' }
-        ],
-        steps: [
-          { text: 'Mash ripe avocados with lime juice, diced red onion, cilantro, jalapeño, and sea salt into chunky guacamole.', timerMin: 5 },
-          { text: 'Simmer black beans with cumin, smoked paprika, garlic, and 60ml water for 8 minutes; mash lightly.', timerMin: 8 },
-          { text: 'Char corn tortillas over an open flame for 30 seconds per side. Fill with spiced beans, guacamole, and pickled radish.' }
-        ]
-      },
-      {
-        id: 'cur-tempura-udon', source: 'curated', isVeg: true,
-        title: 'Vegetable Tempura Udon', cuisine: 'Japanese', region: 'Kyoto',
-        category: 'Vegetarian', prepMin: 15, cookMin: 15, servings: 2, calories: 470,
-        image: 'https://images.unsplash.com/photo-1618841557871-b4664fbf0cb3?auto=format&fit=crop&w=900&q=80',
-        palette: ['#8B5CF6', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=vegetarian+tempura+udon+recipe',
-        ingredients: [
-          { amount: 400, unit: 'g', item: 'Fresh thick udon noodles' },
-          { amount: 700, unit: 'ml', item: 'Kombu-shiitake dashi broth + 3 tbsp soy sauce + 2 tbsp mirin' },
-          { amount: 200, unit: 'g', item: 'Sweet potato, zucchini & broccoli florets' },
-          { amount: 100, unit: 'g', item: 'Tempura flour + 150ml ice-cold sparkling water' }
-        ],
-        steps: [
-          { text: 'Simmer kombu-shiitake dashi with soy sauce and mirin for 8 minutes to create a savory broth.', timerMin: 8 },
-          { text: 'Whisk tempura flour and ice-cold sparkling water lightly (lumps are good). Dip veggies and fry at 180°C for 3 minutes until lacy and crisp.', timerMin: 5 },
-          { text: 'Boil udon noodles 2 minutes, place in deep bowls, ladle hot broth over, and crown with crispy tempura and scallions.' }
-        ]
-      },
-      {
-        id: 'cur-falafel-bowl', source: 'curated', isVeg: true,
-        title: 'Crispy Falafel Mezze Bowl', cuisine: 'Greek', region: 'Mediterranean',
-        category: 'Vegetarian', prepMin: 15, cookMin: 15, servings: 4, calories: 450,
-        image: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80',
-        palette: ['#16A34A', '#D4FF00', '#8B5CF6'],
-        youtube: 'https://www.youtube.com/results?search_query=crispy+herb+falafel+mezze+bowl+recipe',
-        ingredients: [
-          { amount: 250, unit: 'g', item: 'Dried chickpeas, soaked overnight (not canned)' },
-          { amount: 60, unit: 'g', item: 'Fresh parsley & cilantro' },
-          { amount: 150, unit: 'g', item: 'Creamy hummus & 60ml tahini sauce' },
-          { amount: 200, unit: 'g', item: 'Cucumber, cherry tomatoes & kalamata olives' },
-          { amount: 1, unit: 'tsp', item: 'Ground cumin, coriander & 4 garlic cloves' }
-        ],
-        steps: [
-          { text: 'Pulse soaked raw chickpeas, herbs, garlic, onion, cumin, coriander, and salt in a food processor until coarse and sandy.', timerMin: 5 },
-          { text: 'Shape into 12 patties and pan-fry or bake at 200°C for 15 minutes until deeply golden and crunchy.', timerMin: 15 },
-          { text: 'Assemble bowls with creamy hummus, crisp cucumber-tomato salad, olives, warm falafel, and a generous drizzle of lemon-tahini.' }
-        ]
-      },
-
-      // ==================== WORLD NON-VEG (6) ====================
-      {
-        id: 'cur-chicken-alfredo', source: 'curated', isVeg: false,
-        title: 'Creamy Chicken Alfredo Pasta', cuisine: 'Italian', region: 'Rome',
-        category: 'Chicken', prepMin: 10, cookMin: 18, servings: 4, calories: 670,
-        image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80',
-        palette: ['#D4FF00', '#8B5CF6', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=creamy+chicken+alfredo+fettuccine+recipe',
-        ingredients: [
-          { amount: 350, unit: 'g', item: 'Fettuccine pasta' },
-          { amount: 450, unit: 'g', item: 'Chicken breasts, seasoned & sliced' },
-          { amount: 250, unit: 'ml', item: 'Heavy cream' },
-          { amount: 100, unit: 'g', item: 'Freshly grated Parmigiano-Reggiano' },
-          { amount: 45, unit: 'g', item: 'Unsalted butter & 3 minced garlic cloves' }
-        ],
-        steps: [
-          { text: 'Boil fettuccine in salted water until al dente (9 minutes). Reserve 120ml pasta water.', timerMin: 9 },
-          { text: 'Sear seasoned chicken breasts in 15g butter until golden and cooked through (6 minutes). Rest and slice.', timerMin: 6 },
-          { text: 'Melt remaining butter, sauté garlic 1 minute, pour in heavy cream and simmer 3 minutes. Whisk in Parmesan until silky.', timerMin: 4 },
-          { text: 'Toss fettuccine in the Alfredo sauce with splashes of pasta water, top with sliced chicken and cracked black pepper.' }
-        ]
-      },
-      {
-        id: 'cur-kung-pao-chicken', source: 'curated', isVeg: false,
-        title: 'Sichuan Kung Pao Chicken', cuisine: 'Chinese', region: 'Sichuan',
-        category: 'Chicken', prepMin: 12, cookMin: 12, servings: 3, calories: 480,
-        image: 'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+kung+pao+chicken+recipe',
-        ingredients: [
-          { amount: 500, unit: 'g', item: 'Boneless chicken thighs, diced' },
-          { amount: 60, unit: 'g', item: 'Roasted unsalted peanuts' },
-          { amount: 8, unit: 'pcs', item: 'Dried red chilies & 1 tsp Sichuan peppercorns' },
-          { amount: 45, unit: 'ml', item: 'Soy sauce + 30ml Chinkiang black vinegar + 1 tbsp sugar' },
-          { amount: 1, unit: 'pcs', item: 'Bell pepper & 4 scallions, chopped' }
-        ],
-        steps: [
-          { text: 'Toss diced chicken with 1 tbsp soy sauce, 1 tbsp Shaoxing wine, and 1 tbsp cornstarch. Whisk sauce ingredients separately.', timerMin: 5 },
-          { text: 'Stir-fry chicken in a smoking-hot wok for 4 minutes until browned. Remove.', timerMin: 4 },
-          { text: 'Bloom dried chilies, Sichuan peppercorns, garlic, and ginger 30 seconds. Toss in chicken, bell pepper, scallions, sauce, and roasted peanuts for 2 minutes.', timerMin: 3 }
-        ]
-      },
-      {
-        id: 'cur-beef-birria-tacos', source: 'curated', isVeg: false,
-        title: 'Crispy Beef Birria Tacos (Quesabirria)', cuisine: 'Mexican', region: 'Jalisco',
-        category: 'Beef', prepMin: 20, cookMin: 90, servings: 5, calories: 630,
-        image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF3EA5', '#FF4D00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+beef+birria+tacos+consomme+recipe',
-        ingredients: [
-          { amount: 800, unit: 'g', item: 'Beef chuck roast, cubed' },
-          { amount: 6, unit: 'pcs', item: 'Dried guajillo & ancho chilies, seeded' },
-          { amount: 10, unit: 'pcs', item: 'Corn tortillas' },
-          { amount: 200, unit: 'g', item: 'Oaxaca or mozzarella cheese, shredded' },
-          { amount: 3, unit: 'pcs', item: 'Roma tomatoes, 1 onion & 4 garlic cloves' }
-        ],
-        steps: [
-          { text: 'Toast and soak dried chilies with charred tomatoes, onion, garlic, oregano, and cumin; blend into a rich red adobo.', timerMin: 12 },
-          { text: 'Sear beef chuck, pour in adobo and 1L beef broth, and braise covered for 80 minutes until shreddable. Reserve the red consomé.', timerMin: 80 },
-          { text: 'Dip tortillas into the red oil on top of the consomé, griddle with melted cheese and shredded beef until crisp. Serve with hot consomé for dipping.' }
-        ]
-      },
-      {
-        id: 'cur-thai-green-curry', source: 'curated', isVeg: false,
-        title: 'Thai Green Chicken Curry', cuisine: 'Thai', region: 'Central Thailand',
-        category: 'Chicken', prepMin: 10, cookMin: 18, servings: 4, calories: 510,
-        image: 'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=900&q=80',
-        palette: ['#16A34A', '#D4FF00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=authentic+thai+green+chicken+curry+recipe',
-        ingredients: [
-          { amount: 550, unit: 'g', item: 'Boneless chicken thighs, sliced' },
-          { amount: 400, unit: 'ml', item: 'Full-fat coconut milk' },
-          { amount: 3, unit: 'tbsp', item: 'Thai green curry paste' },
-          { amount: 150, unit: 'g', item: 'Thai eggplants or bamboo shoots & bell pepper' },
-          { amount: 2, unit: 'tbsp', item: 'Fish sauce, 1 tbsp palm sugar & Thai basil' }
-        ],
-        steps: [
-          { text: 'Fry green curry paste in the thick top cream of coconut milk for 3 minutes until fragrant and oil separates.', timerMin: 3 },
-          { text: 'Add sliced chicken and sear 3 minutes, then pour in remaining coconut milk and 100ml water.', timerMin: 3 },
-          { text: 'Simmer with eggplants/bamboo shoots for 10 minutes. Season with fish sauce, palm sugar, kaffir lime leaves, and fresh Thai basil.', timerMin: 10 }
-        ]
-      },
-      {
-        id: 'cur-chicken-teriyaki', source: 'curated', isVeg: false,
-        title: 'Glazed Chicken Teriyaki Donburi', cuisine: 'Japanese', region: 'Tokyo',
-        category: 'Chicken', prepMin: 10, cookMin: 15, servings: 2, calories: 540,
-        image: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=900&q=80',
-        palette: ['#8B5CF6', '#FF4D00', '#111111'],
-        youtube: 'https://www.youtube.com/results?search_query=japanese+chicken+teriyaki+donburi+recipe',
-        ingredients: [
-          { amount: 400, unit: 'g', item: 'Skin-on boneless chicken thighs' },
-          { amount: 300, unit: 'g', item: 'Steamed Japanese short-grain rice' },
-          { amount: 45, unit: 'ml', item: 'Soy sauce + 45ml mirin + 30ml sake + 1 tbsp sugar' },
-          { amount: 1, unit: 'tbsp', item: 'Toasted sesame seeds & sliced scallions' }
-        ],
-        steps: [
-          { text: 'Pan-sear chicken thighs skin-side down for 6 minutes until deeply crisp and golden; flip and cook 4 minutes.', timerMin: 10 },
-          { text: 'Pour in soy sauce, mirin, sake, and sugar; bubble 3 minutes until reduced into a glossy mahogany glaze.', timerMin: 3 },
-          { text: 'Slice glazed chicken and arrange over warm steamed rice, spooning extra teriyaki glaze, sesame seeds, and scallions on top.' }
-        ]
-      },
-      {
-        id: 'cur-smash-burger', source: 'curated', isVeg: false,
-        title: 'Classic Double Smash Burger', cuisine: 'American', region: 'Midwest',
-        category: 'Beef', prepMin: 8, cookMin: 10, servings: 2, calories: 690,
-        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
-        palette: ['#FF4D00', '#D4FF00', '#FF3EA5'],
-        youtube: 'https://www.youtube.com/results?search_query=classic+crispy+double+smash+burger+recipe',
-        ingredients: [
-          { amount: 360, unit: 'g', item: '80/20 ground beef, rolled into 4 loose balls' },
-          { amount: 2, unit: 'pcs', item: 'Toasted brioche burger buns' },
-          { amount: 4, unit: 'pcs', item: 'American cheddar cheese slices' },
-          { amount: 45, unit: 'ml', item: 'Burger sauce (mayo, ketchup, relish)' },
-          { amount: 6, unit: 'pcs', item: 'Dill pickle chips & thinly sliced onion' }
-        ],
-        steps: [
-          { text: 'Heat a cast-iron skillet until smoking hot (230°C). Toast buttered brioche buns 1 minute and set aside.', timerMin: 2 },
-          { text: 'Place beef balls on dry skillet and smash paper-thin with a heavy spatula. Season with salt and pepper; sear 2 minutes until lacy edges form.', timerMin: 2 },
-          { text: 'Scrape, flip, top each patty with cheddar, and stack double patties onto sauced buns with pickles and onions.' }
+          { text: 'Crisp tofu cubes in a hot wok for 5 minutes.', timerMin: 5 },
+          { text: 'Stir-fry soaked noodles with tamarind sauce, tofu, and bean sprouts 3 minutes; top with peanuts and lime.', timerMin: 3 }
         ]
       }
     ];
 
     /* =========================================================================
-       3. APPLICATION STATE & THEME VIBE
+       3. STATE & THEME TOGGLE
        ========================================================================= */
     const state = {
-      theme: localStorage.getItem('global_hub_theme_v3') || 'acid', // 'acid' | 'midnight'
       areas: [],
       activeCuisine: 'All Cuisines',
-      dietFilter: 'all',          // 'all' | 'veg' | 'nonveg'
+      dietFilter: 'all',
       quickOnly: false,
       showingFavorites: false,
       searchQuery: '',
-      apiConnected: false,
       customRecipes: [],
       rawPool: [],
       displayedRecipes: [],
+      visibleCount: PAGE_SIZE,
       mealCache: {},
-      favorites: JSON.parse(localStorage.getItem('global_indian_hub_favs_v2') || '[]'),
+      favorites: JSON.parse(localStorage.getItem('flavor_drop_favs_v1') || '[]'),
       activeRecipe: null,
       servings: 4,
       unitSystem: 'metric',
@@ -1193,77 +682,46 @@
       cookStepIdx: 0
     };
 
-    function applyThemeVibe() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      localStorage.setItem('global_hub_theme_v3', state.theme);
-      const isDark = state.theme === 'midnight';
-      const desktopBtn = document.getElementById('desktopThemeBtn');
-      const mobileBtn = document.getElementById('mobileThemeBtn');
-      if (desktopBtn) {
-        desktopBtn.innerHTML = isDark ? '<span>🌙</span><span>Midnight Neon</span>' : '<span>☀️</span><span>Acid Pop</span>';
-        desktopBtn.className = isDark
-          ? 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violetpop text-white font-mono text-xs font-extrabold'
-          : 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold';
-      }
-      if (mobileBtn) {
-        mobileBtn.textContent = isDark ? '🌙' : '☀️';
-        mobileBtn.className = isDark
-          ? 'neo-btn px-2.5 py-2 rounded-xl bg-violetpop text-white font-mono text-xs font-extrabold'
-          : 'neo-btn px-2.5 py-2 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold';
-      }
+    function applySavedTheme() {
+      const dark = localStorage.getItem('flavor_drop_theme') === 'dark';
+      document.body.classList.toggle('neon-dark', dark);
+      updateThemeButtons(dark);
     }
 
-    function toggleThemeVibe() {
-      state.theme = state.theme === 'acid' ? 'midnight' : 'acid';
-      applyThemeVibe();
-      showToast(state.theme === 'midnight' ? '🌙 Midnight Neon mode ON' : '☀️ Acid Pop mode ON');
+    function toggleTheme() {
+      const dark = !document.body.classList.contains('neon-dark');
+      document.body.classList.toggle('neon-dark', dark);
+      localStorage.setItem('flavor_drop_theme', dark ? 'dark' : 'light');
+      updateThemeButtons(dark);
     }
 
-    /* =========================================================================
-       4. COLORFUL SVG FALLBACK GENERATOR & WEB AUDIO CHIME
-       ========================================================================= */
-    function generateDishFallbackSVG(title, cuisine, palette) {
-      const [c1, c2, c3] = palette || ['#8B5CF6', '#D4FF00', '#111111'];
-      const flag = AREA_FLAGS[cuisine] || '🍽️';
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
-          <rect width="600" height="400" fill="${c1}"/>
-          <circle cx="300" cy="185" r="118" fill="${c3}"/>
-          <circle cx="294" cy="179" r="115" fill="#F6F4EC" stroke="${c3}" stroke-width="6"/>
-          <circle cx="294" cy="179" r="78" fill="${c2}" stroke="${c3}" stroke-width="5"/>
-          <rect x="130" y="325" width="340" height="46" rx="12" fill="${c2}" stroke="${c3}" stroke-width="5"/>
-          <text x="300" y="356" font-family="monospace" font-size="20" font-weight="bold" fill="${c3}" text-anchor="middle">${flag} ${(cuisine || 'WORLD').toUpperCase()} KITCHEN</text>
-        </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function onImgError(img, title, cuisine) {
-      if (!img.dataset.fallback) {
-        img.dataset.fallback = '1';
-        img.src = generateDishFallbackSVG(title, cuisine);
-      }
+    function updateThemeButtons(dark) {
+      const dBtn = document.getElementById('desktopThemeBtn');
+      const mBtn = document.getElementById('mobileThemeBtn');
+      if (dBtn) dBtn.innerHTML = dark ? '<span>☀️</span><span>Acid Pop</span>' : '<span>🌙</span><span>Midnight Neon</span>';
+      if (mBtn) mBtn.textContent = dark ? '☀️' : '🌙';
     }
 
     function playTimerChime() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'triangle';
+          osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.45);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.5);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.14);
-          osc.stop(ctx.currentTime + i * 0.14 + 0.45);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.5);
         });
       } catch (_) {}
     }
 
     /* =========================================================================
-       5. API HELPERS (TheMealDB + Optional ./recipes.json)
+       4. DATA LOADERS
        ========================================================================= */
     async function fetchJSON(url) {
       const res = await fetch(url);
@@ -1277,23 +735,28 @@
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data)) {
-          state.customRecipes = data.map((r, i) => ({
-            id: r.id || `custom-${i}`,
-            source: 'custom',
-            isVeg: classifyDiet(r.title, r.category, r.ingredients, '', r.isVeg),
-            title: r.title || 'Custom Recipe',
-            cuisine: r.cuisine || 'Indian',
-            region: r.region || r.cuisine || 'Community',
-            category: r.category || 'Custom',
-            prepMin: r.prepMin || 15,
-            cookMin: r.cookMin || 25,
-            servings: r.servings || 4,
-            calories: r.calories || 400,
-            image: r.image || '',
-            youtube: r.youtube || '',
-            ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
-            steps: Array.isArray(r.steps) ? r.steps.map(s => (typeof s === 'string' ? { text: s } : s)) : []
-          }));
+          state.customRecipes = data.map((r, i) => {
+            const rawImg = (r.image || '').trim();
+            // Reject generic fallback photos so unmatched dishes show a clean icon instead
+            const cleanImg = (!rawImg || GENERIC_FALLBACK_URLS.has(rawImg)) ? '' : rawImg;
+            return {
+              id: String(r.id || `custom-${i}`),
+              source: 'custom',
+              isVeg: classifyDiet(r.title, r.category, r.ingredients, '', r.isVeg),
+              title: r.title || 'Recipe',
+              cuisine: r.cuisine || 'Indian',
+              region: r.region || r.cuisine || 'World',
+              category: r.category || 'Main',
+              prepMin: r.prepMin || 15,
+              cookMin: r.cookMin || 25,
+              servings: r.servings || 4,
+              calories: r.calories || 400,
+              image: cleanImg,
+              youtube: r.youtube || '',
+              ingredients: Array.isArray(r.ingredients) ? r.ingredients : [],
+              steps: Array.isArray(r.steps) ? r.steps.map(s => (typeof s === 'string' ? { text: s } : s)) : []
+            };
+          });
         }
       } catch (_) {}
     }
@@ -1302,12 +765,10 @@
       const clean = (str || '').trim();
       const match = clean.match(/^(\d+(?:\.\d+)?|\d+\/\d+)\s*(g|kg|ml|l|oz|lb|cup|cups|tbsp|tsp|pcs)?(.*)$/i);
       if (match) {
-        let num = match[1].includes('/')
+        const num = match[1].includes('/')
           ? match[1].split('/').reduce((a, b) => Number(a) / Number(b))
           : parseFloat(match[1]);
-        const unit = (match[2] || '').toLowerCase();
-        const rest = (match[3] || '').trim();
-        if (!isNaN(num)) return { amount: num, unit: unit || rest, raw: clean };
+        if (!isNaN(num)) return { amount: num, unit: (match[2] || '').toLowerCase() || (match[3] || '').trim(), raw: clean };
       }
       return { amount: null, unit: '', raw: clean || 'To taste' };
     }
@@ -1319,32 +780,21 @@
         const measureStr = (meal[`strMeasure${i}`] || '').trim();
         if (item) {
           const parsed = parseMeasure(measureStr);
-          ingredients.push({
-            amount: parsed.amount,
-            unit: parsed.unit,
-            rawMeasure: parsed.raw,
-            item
-          });
+          ingredients.push({ amount: parsed.amount, unit: parsed.unit, rawMeasure: parsed.raw, item });
         }
       }
-
       const rawInst = (meal.strInstructions || '').replace(/\r\n/g, '\n').trim();
-      let stepTexts = rawInst
-        .split(/\n+/)
-        .map(s => s.replace(/^step\s*\d+[:.)\-\s]*/i, '').trim())
-        .filter(s => s.length > 6);
+      let stepTexts = rawInst.split(/\n+/).map(s => s.replace(/^step\s*\d+[:.)\-\s]*/i, '').trim()).filter(s => s.length > 6);
       if (stepTexts.length <= 1 && rawInst.length > 120) {
         stepTexts = rawInst.split(/(?<=\.)\s+/).filter(s => s.length > 6);
       }
-
       const steps = stepTexts.map(text => {
         const m = text.match(/\b(\d{1,2})\s*(?:min|mins|minute|minutes)\b/i);
         return { text, timerMin: m ? parseInt(m[1], 10) : null };
       });
-
       const isVeg = classifyDiet(meal.strMeal, meal.strCategory, ingredients, meal.idMeal);
       return {
-        id: meal.idMeal,
+        id: String(meal.idMeal),
         source: 'api',
         isVeg,
         title: meal.strMeal,
@@ -1355,56 +805,45 @@
         cookMin: 25,
         servings: 4,
         calories: isVeg ? 390 : 520,
-        image: meal.strMealThumb,
+        image: meal.strMealThumb || '',
         youtube: meal.strYoutube || '',
         ingredients,
         steps
       };
     }
 
-    function updateApiStatusBadge(connected) {
-      state.apiConnected = connected;
-      const el = document.getElementById('apiStatusBadge');
-      const customNote = state.customRecipes.length ? ` + ${state.customRecipes.length} JSON` : '';
-      if (connected) {
-        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-green-500 border border-ink"></span><span class="text-green-600 dark:text-limepop">LIVE API${customNote}</span>`;
-      } else {
-        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-tangerine border border-ink"></span><span class="text-tangerine">CURATED MODE${customNote}</span>`;
-      }
-    }
-
     /* =========================================================================
-       6. INITIALIZATION
+       5. INITIALIZATION & CUISINE TABS
        ========================================================================= */
     async function initApp() {
-      applyThemeVibe();
+      applySavedTheme();
       renderSkeletons(8);
       updateFavUI();
       updateDietFilterButtons();
       await loadCustomRecipesJSON();
 
+      let fetchedAreas = [];
       try {
         const [vegRes, veganRes, areasRes] = await Promise.all([
           fetchJSON(`${API_BASE}/filter.php?c=Vegetarian`).catch(() => ({ meals: [] })),
           fetchJSON(`${API_BASE}/filter.php?c=Vegan`).catch(() => ({ meals: [] })),
           fetchJSON(`${API_BASE}/list.php?a=list`)
         ]);
-
         (vegRes.meals || []).forEach(m => vegMealIds.add(String(m.idMeal)));
         (veganRes.meals || []).forEach(m => vegMealIds.add(String(m.idMeal)));
-
-        const fetchedAreas = (areasRes.meals || [])
-          .map(m => m.strArea)
-          .filter(a => a && a !== 'Unknown');
-
-        const priority = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese', 'French', 'Greek', 'American', 'Turkish'];
-        const rest = fetchedAreas.filter(a => !priority.includes(a)).sort();
-        state.areas = [...priority.filter(a => fetchedAreas.includes(a)), ...rest];
-        updateApiStatusBadge(true);
+        fetchedAreas = (areasRes.meals || []).map(m => m.strArea).filter(a => a && a !== 'Unknown');
       } catch (_) {
-        state.areas = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese', 'French', 'Greek', 'American'];
-        updateApiStatusBadge(false);
+        fetchedAreas = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese', 'French', 'Greek', 'American'];
       }
+
+      const allCuisineSet = new Set(fetchedAreas);
+      state.customRecipes.forEach(r => { if (r.cuisine && r.cuisine !== 'Unknown') allCuisineSet.add(r.cuisine); });
+      CURATED_RECIPES.forEach(r => allCuisineSet.add(r.cuisine));
+
+      const priority = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese', 'French', 'Greek', 'Mediterranean', 'American', 'Turkish', 'Korean', 'Continental'];
+      const uniqueAreas = Array.from(allCuisineSet);
+      const rest = uniqueAreas.filter(a => !priority.includes(a)).sort();
+      state.areas = [...priority.filter(a => allCuisineSet.has(a)), ...rest];
 
       document.getElementById('heroCuisineCount').textContent = state.areas.length;
       renderCuisineTabs();
@@ -1414,32 +853,25 @@
     function renderCuisineTabs() {
       const tabs = [
         { id: 'All Cuisines', label: 'All Cuisines', icon: '🌍' },
-        { id: 'Indian', label: 'Indian', icon: '🇮🇳' },
-        ...state.areas.filter(a => a !== 'Indian').map(a => ({
-          id: a,
-          label: a,
-          icon: AREA_FLAGS[a] || '🍽️'
-        }))
+        ...state.areas.map(a => ({ id: a, label: a, icon: AREA_FLAGS[a] || '🍽️' }))
       ];
-
-      const container = document.getElementById('cuisineTabs');
-      container.innerHTML = tabs.map(t => {
+      document.getElementById('cuisineTabs').innerHTML = tabs.map(t => {
         const active = !state.showingFavorites && !state.searchQuery && state.activeCuisine === t.id;
         return `
-          <button onclick="selectCuisine('${t.id}')"
-            class="shrink-0 neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ${
+          <button onclick="selectCuisine('${escapeHTML(t.id)}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-extrabold transition border-2 ${
               active
-                ? 'bg-limepop text-ink'
-                : 'bg-white text-ink hover:bg-limepop/40'
-            }">
-            <span>${t.icon}</span>
-            <span>${t.label}</span>
+                ? 'bg-[#C6FF00] text-black border-black shadow-[2px_2px_0_#000]'
+                : 'border-black/25'
+            }"
+            style="${active ? '' : 'background: var(--surface); color: var(--text);'}">
+            <span>${t.icon}</span><span>${escapeHTML(t.label)}</span>
           </button>`;
       }).join('');
     }
 
     /* =========================================================================
-       7. LOADING & FILTERING RECIPES
+       6. FILTERING, SEARCH & PAGINATION
        ========================================================================= */
     function deduplicateRecipes(list) {
       const seen = new Set();
@@ -1457,7 +889,6 @@
       state.searchQuery = '';
       document.getElementById('searchInput').value = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
-      document.getElementById('searchShortcutHint').classList.remove('hidden');
       updateFavUI();
       renderCuisineTabs();
       renderSkeletons(8);
@@ -1467,67 +898,55 @@
 
       if (cuisine === 'All Cuisines') {
         titleEl.textContent = '🌍 All World Cuisines';
-        subEl.textContent = 'Curated Veg & Non-Veg classics + recipes.json + live TheMealDB drops';
+        subEl.textContent = `Browse dishes across ${state.areas.length} global & regional cuisines`;
 
-        const fetchAreas = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese'];
         let apiList = [];
-        try {
-          const [vegApi, ...areaResults] = await Promise.all([
-            fetchJSON(`${API_BASE}/filter.php?c=Vegetarian`).catch(() => ({ meals: [] })),
-            ...fetchAreas.map(a =>
-              fetchJSON(`${API_BASE}/filter.php?a=${encodeURIComponent(a)}`)
-                .then(d => ({ area: a, meals: d.meals || [] }))
-                .catch(() => ({ area: a, meals: [] }))
-            )
-          ]);
-
-          (vegApi.meals || []).slice(0, 8).forEach(m => {
-            vegMealIds.add(String(m.idMeal));
-            apiList.push({
-              id: m.idMeal,
-              source: 'api',
-              isVeg: true,
-              title: m.strMeal,
-              cuisine: 'Global',
-              category: 'Vegetarian',
-              prepMin: 15,
-              cookMin: 20,
-              image: m.strMealThumb
-            });
-          });
-
-          areaResults.forEach(({ area, meals }) => {
-            meals.slice(0, 5).forEach(m => {
-              apiList.push({
-                id: m.idMeal,
-                source: 'api',
-                isVeg: classifyDiet(m.strMeal, '', [], m.idMeal),
-                title: m.strMeal,
-                cuisine: area,
-                category: `${area} Live`,
-                prepMin: 15,
-                cookMin: 25,
-                image: m.strMealThumb
+        if (state.customRecipes.length < 50) {
+          const fetchAreas = ['Indian', 'Italian', 'Chinese', 'Mexican', 'Thai', 'Japanese'];
+          try {
+            const results = await Promise.all(
+              fetchAreas.map(a =>
+                fetchJSON(`${API_BASE}/filter.php?a=${encodeURIComponent(a)}`)
+                  .then(d => ({ area: a, meals: d.meals || [] }))
+                  .catch(() => ({ area: a, meals: [] }))
+              )
+            );
+            results.forEach(({ area, meals }) => {
+              meals.slice(0, 6).forEach(m => {
+                apiList.push({
+                  id: String(m.idMeal),
+                  source: 'api',
+                  isVeg: classifyDiet(m.strMeal, '', [], m.idMeal),
+                  title: m.strMeal,
+                  cuisine: area,
+                  category: `${area} Dish`,
+                  prepMin: 15,
+                  cookMin: 25,
+                  image: m.strMealThumb || ''
+                });
               });
             });
-          });
-          updateApiStatusBadge(true);
-        } catch (_) {}
+          } catch (_) {}
+        }
 
-        state.rawPool = deduplicateRecipes([...state.customRecipes, ...CURATED_RECIPES, ...apiList]);
+        state.rawPool = deduplicateRecipes([...CURATED_RECIPES, ...state.customRecipes, ...apiList]);
         applyFiltersAndRender();
         return;
       }
 
       const flag = AREA_FLAGS[cuisine] || '🍽️';
       titleEl.textContent = `${flag} ${cuisine} Cuisine`;
-      subEl.textContent = `Curated Veg & Non-Veg ${cuisine} dishes merged with live API & recipes.json`;
+      subEl.textContent = `Veg & Non-Veg ${cuisine} specialties`;
+
+      const localMatches = [...CURATED_RECIPES, ...state.customRecipes].filter(
+        r => (r.cuisine || '').toLowerCase() === cuisine.toLowerCase()
+      );
 
       let apiMeals = [];
       try {
         const data = await fetchJSON(`${API_BASE}/filter.php?a=${encodeURIComponent(cuisine)}`);
         apiMeals = (data.meals || []).map(m => ({
-          id: m.idMeal,
+          id: String(m.idMeal),
           source: 'api',
           isVeg: classifyDiet(m.strMeal, '', [], m.idMeal),
           title: m.strMeal,
@@ -1535,16 +954,9 @@
           category: `${cuisine} Dish`,
           prepMin: 15,
           cookMin: 25,
-          image: m.strMealThumb
+          image: m.strMealThumb || ''
         }));
-        updateApiStatusBadge(true);
-      } catch (_) {
-        updateApiStatusBadge(false);
-      }
-
-      const localMatches = [...state.customRecipes, ...CURATED_RECIPES].filter(
-        r => (r.cuisine || '').toLowerCase() === cuisine.toLowerCase()
-      );
+      } catch (_) {}
 
       state.rawPool = deduplicateRecipes([...localMatches, ...apiMeals]);
       applyFiltersAndRender();
@@ -1554,38 +966,33 @@
       const q = query.trim();
       state.searchQuery = q;
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
-      document.getElementById('searchShortcutHint').classList.toggle('hidden', !!q);
-
-      if (!q) {
-        selectCuisine(state.activeCuisine);
-        return;
-      }
+      if (!q) { selectCuisine(state.activeCuisine); return; }
 
       state.showingFavorites = false;
       updateFavUI();
       renderCuisineTabs();
       renderSkeletons(6);
 
-      document.getElementById('sectionTitle').textContent = `🔎 Search: "${q}"`;
-      document.getElementById('sectionSubtitle').textContent = 'Scanning curated classics, recipes.json & live global API';
+      document.getElementById('sectionTitle').textContent = `🔎 Results for "${q}"`;
+      document.getElementById('sectionSubtitle').textContent = 'Matching dishes by name, cuisine, or ingredient';
 
       const ql = q.toLowerCase();
-      const localMatches = [...state.customRecipes, ...CURATED_RECIPES].filter(r =>
-        r.title.toLowerCase().includes(ql) ||
-        (r.cuisine && r.cuisine.toLowerCase().includes(ql)) ||
-        (r.region && r.region.toLowerCase().includes(ql)) ||
-        (Array.isArray(r.ingredients) && r.ingredients.some(i => (i.item || '').toLowerCase().includes(ql)))
+      const localMatches = [...CURATED_RECIPES, ...state.customRecipes].filter(r =>
+        (r.title || '').toLowerCase().includes(ql) ||
+        (r.cuisine || '').toLowerCase().includes(ql) ||
+        (r.region || '').toLowerCase().includes(ql) ||
+        (r.category || '').toLowerCase().includes(ql) ||
+        (r.ingredients || []).some(i => (i.item || '').toLowerCase().includes(ql))
       );
 
       let apiMatches = [];
       try {
         const data = await fetchJSON(`${API_BASE}/search.php?s=${encodeURIComponent(q)}`);
         apiMatches = (data.meals || []).map(m => {
-          const normalized = normalizeMealDB(m);
-          state.mealCache[normalized.id] = normalized;
-          return normalized;
+          const n = normalizeMealDB(m);
+          state.mealCache[n.id] = n;
+          return n;
         });
-        updateApiStatusBadge(true);
       } catch (_) {}
 
       state.rawPool = deduplicateRecipes([...localMatches, ...apiMatches]);
@@ -1593,6 +1000,7 @@
     }
 
     function applyFiltersAndRender() {
+      state.visibleCount = PAGE_SIZE;
       const basePool = state.showingFavorites ? state.favorites : state.rawPool;
       const afterQuick = state.quickOnly
         ? basePool.filter(r => ((r.prepMin || 15) + (r.cookMin || 25)) <= 30)
@@ -1615,6 +1023,11 @@
       renderGrid(filtered);
     }
 
+    function loadMoreRecipes() {
+      state.visibleCount += PAGE_SIZE;
+      renderGrid(state.displayedRecipes);
+    }
+
     function setDietFilter(mode) {
       state.dietFilter = mode;
       updateDietFilterButtons();
@@ -1631,15 +1044,10 @@
         if (!btn) return;
         const active = state.dietFilter === key;
         if (active) {
-          if (key === 'veg') {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-green-600 text-white border-2 border-ink';
-          } else if (key === 'nonveg') {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-red-600 text-white border-2 border-ink';
-          } else {
-            btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold bg-limepop text-ink border-2 border-ink';
-          }
+          const bg = key === 'veg' ? 'bg-green-600 text-white' : key === 'nonveg' ? 'bg-red-600 text-white' : 'bg-[#C6FF00] text-black border border-black';
+          btn.className = `inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition whitespace-nowrap ${bg}`;
         } else {
-          btn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold opacity-80 hover:opacity-100 transition';
+          btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap opacity-80';
         }
       });
     }
@@ -1647,11 +1055,8 @@
     function toggleQuickFilter() {
       state.quickOnly = !state.quickOnly;
       const btn = document.getElementById('quickFilterBtn');
-      if (state.quickOnly) {
-        btn.className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-tangerine text-white text-xs sm:text-sm font-extrabold';
-      } else {
-        btn.className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold';
-      }
+      btn.style.background = state.quickOnly ? '#FF4D2D' : 'var(--surface)';
+      btn.style.color = state.quickOnly ? '#FFFFFF' : 'var(--text)';
       applyFiltersAndRender();
     }
 
@@ -1660,7 +1065,9 @@
       state.quickOnly = false;
       state.showingFavorites = false;
       updateDietFilterButtons();
-      document.getElementById('quickFilterBtn').className = 'neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-ink text-xs sm:text-sm font-bold';
+      const qBtn = document.getElementById('quickFilterBtn');
+      qBtn.style.background = 'var(--surface)';
+      qBtn.style.color = 'var(--text)';
       selectCuisine('All Cuisines');
     }
 
@@ -1668,56 +1075,32 @@
       state.showingFavorites = !state.showingFavorites;
       updateFavUI();
       renderCuisineTabs();
-
-      if (!state.showingFavorites) {
-        selectCuisine(state.activeCuisine);
-        return;
-      }
-
-      document.getElementById('sectionTitle').textContent = '❤️ Your Saved Favorites';
-      document.getElementById('sectionSubtitle').textContent = 'Filtered by your active Veg / Non-Veg preference';
+      if (!state.showingFavorites) { selectCuisine(state.activeCuisine); return; }
+      document.getElementById('sectionTitle').textContent = '❤️ Your Saved Vault';
+      document.getElementById('sectionSubtitle').textContent = 'Your favorite recipes in one place';
       applyFiltersAndRender();
     }
 
-    function refreshCurrentView() {
-      if (state.showingFavorites) {
-        applyFiltersAndRender();
-        showToast('❤️ Favorites refreshed');
-      } else if (state.searchQuery) {
-        performLiveSearch(state.searchQuery);
-      } else {
-        selectCuisine(state.activeCuisine);
-        showToast(`🔄 Synced ${state.activeCuisine}`);
-      }
-    }
-
     function openSurpriseRecipe() {
-      const pool = state.displayedRecipes.length > 0 ? state.displayedRecipes : CURATED_RECIPES;
-      const matchingPool = pool.filter(r =>
-        state.dietFilter === 'all' ? true : (state.dietFilter === 'veg' ? r.isVeg : !r.isVeg)
-      );
-      if (matchingPool.length > 0) {
-        const pick = matchingPool[Math.floor(Math.random() * matchingPool.length)];
-        showToast(`🎲 Spin Pick: ${pick.title}`);
-        handleCardClick(pick.id);
-        return;
-      }
-      showToast('No dishes match current filter!');
+      const pool = state.displayedRecipes.length ? state.displayedRecipes : CURATED_RECIPES;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (!pick) return showToast('No matching dishes to spin');
+      showToast(`🎲 ${pick.title}`);
+      handleCardClick(pick.id);
     }
 
     /* =========================================================================
-       8. GRID & SKELETON RENDERING
+       7. GRID RENDERING (WITH SMART ICON FALLBACK)
        ========================================================================= */
     function renderSkeletons(count = 8) {
-      const grid = document.getElementById('recipeGrid');
       document.getElementById('emptyState').classList.add('hidden');
-      grid.innerHTML = Array.from({ length: count }).map(() => `
-        <div class="neo-box rounded-2xl overflow-hidden">
+      document.getElementById('loadMoreWrap').classList.add('hidden');
+      document.getElementById('recipeGrid').innerHTML = Array.from({ length: count }).map(() => `
+        <div class="neo-card rounded-2xl overflow-hidden">
           <div class="aspect-[4/3] skeleton"></div>
-          <div class="p-4 space-y-3">
+          <div class="p-4 space-y-2.5">
             <div class="h-3 w-24 rounded skeleton"></div>
             <div class="h-5 w-3/4 rounded skeleton"></div>
-            <div class="h-8 w-full rounded-xl skeleton"></div>
           </div>
         </div>
       `).join('');
@@ -1726,69 +1109,77 @@
     function renderGrid(recipes) {
       const grid = document.getElementById('recipeGrid');
       const empty = document.getElementById('emptyState');
-      document.getElementById('heroTotalCount').textContent = recipes.length;
+      const loadWrap = document.getElementById('loadMoreWrap');
+      const loadBtn = document.getElementById('loadMoreBtn');
+
+      document.getElementById('heroTotalCount').textContent = recipes.length.toLocaleString();
 
       if (!recipes.length) {
         grid.innerHTML = '';
         empty.classList.remove('hidden');
+        loadWrap.classList.add('hidden');
         return;
       }
       empty.classList.add('hidden');
 
-      grid.innerHTML = recipes.map(r => {
+      const slice = recipes.slice(0, state.visibleCount);
+
+      grid.innerHTML = slice.map(r => {
         const isFav = state.favorites.some(f => f.id === r.id);
         const flag = AREA_FLAGS[r.cuisine] || '🍽️';
         const totalMin = (r.prepMin || 15) + (r.cookMin || 25);
+        const safeId = escapeHTML(r.id);
+        const safeTitle = escapeHTML(r.title);
+        const safeCuisine = escapeHTML(r.cuisine);
+        const safeCategory = escapeHTML(r.category || 'Classic');
+
+        const mediaHTML = r.image
+          ? `<img src="${escapeHTML(r.image)}" alt="${safeTitle}" loading="lazy"
+               data-title="${safeTitle}" data-cuisine="${safeCuisine}" data-category="${safeCategory}" data-isveg="${r.isVeg ? '1' : '0'}"
+               onerror="handleBrokenImage(this)"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
+          : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.isVeg, false);
 
         return `
-          <article onclick="handleCardClick('${r.id}')"
-            class="group neo-card rounded-2xl overflow-hidden cursor-pointer flex flex-col">
-            <div class="relative aspect-[4/3] overflow-hidden bg-subtle-var border-b-[2.5px] border-ink-var">
-              <img src="${r.image}" alt="${r.title}" loading="lazy"
-                onerror="onImgError(this, '${r.title.replace(/'/g, '')}', '${r.cuisine}')"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
-
-              <!-- Top-Left FSSAI Veg / Non-Veg Badge -->
-              <div class="absolute top-3 left-3 z-10">
-                ${renderDietBadge(r.isVeg)}
-              </div>
-
-              <!-- Top-Right Heart Button -->
-              <button onclick="event.stopPropagation(); toggleFavoriteById('${r.id}')"
-                aria-label="Save favorite"
-                class="absolute top-3 right-3 z-10 w-9 h-9 rounded-xl bg-white border-2 border-ink flex items-center justify-center shadow-[2px_2px_0_#111] hover:scale-110 transition">
+          <article onclick="handleCardClick('${safeId}')" class="neo-card rounded-2xl overflow-hidden cursor-pointer flex flex-col group">
+            <div class="relative aspect-[4/3] overflow-hidden border-b-2" style="border-color: var(--border);">
+              ${mediaHTML}
+              <div class="absolute top-2.5 left-2.5 z-10">${renderDietBadge(r.isVeg)}</div>
+              <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}')"
+                class="absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center"
+                aria-label="Save recipe">
                 <span>${isFav ? '❤️' : '🤍'}</span>
               </button>
-
-              <!-- Bottom Tilted Sticker Pills -->
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 font-mono text-[11px] font-extrabold">
-                <span class="px-2.5 py-0.5 rounded-lg bg-limepop text-ink border-2 border-ink -rotate-1 shadow-[2px_2px_0_#111]">${flag} ${r.cuisine}</span>
-                <span class="px-2 py-0.5 rounded-lg bg-white text-ink border-2 border-ink rotate-1 shadow-[2px_2px_0_#111]">⏱️ ${totalMin}m</span>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-extrabold">
+                <span class="px-2 py-0.5 rounded-lg bg-black text-[#C6FF00] border border-[#C6FF00] truncate max-w-[65%]">${flag} ${safeCuisine}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-white text-black border border-black shrink-0">⏱️ ${totalMin}m</span>
               </div>
             </div>
-
-            <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-1.5 font-mono text-[11px] font-bold text-muted-var">
-                <span class="truncate uppercase">${r.region && r.region !== r.cuisine ? r.region + ' · ' : ''}${r.category || 'Classic'}</span>
-                ${r.calories ? `<span class="shrink-0">${r.calories} kcal</span>` : ''}
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+              <div class="text-[11px] font-bold uppercase tracking-wide opacity-65 truncate mb-1">
+                ${escapeHTML(r.region && r.region !== r.cuisine ? r.region + ' · ' : '')}${safeCategory}
               </div>
-              <h3 class="font-display text-lg font-extrabold leading-snug flex-1 group-hover:text-tangerine transition">
-                ${r.title}
+              <h3 class="font-display text-base sm:text-lg font-extrabold leading-snug flex-1">
+                ${safeTitle}
               </h3>
-              <div class="mt-4 pt-3 border-t-2 border-dashed border-ink-var/30 flex items-center justify-between font-mono text-xs font-extrabold">
-                <span class="text-muted-var">TIMERS &amp; SCALE</span>
-                <span class="px-2.5 py-1 rounded-lg bg-tangerine text-white border-2 border-ink group-hover:bg-limepop group-hover:text-ink transition">
-                  LET'S COOK →
-                </span>
+              <div class="mt-3 pt-2.5 border-t border-black/15 flex items-center justify-between text-xs font-extrabold">
+                <span class="opacity-65">${r.calories ? r.calories + ' kcal' : 'Full Recipe'}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[#C6FF00] text-black border border-black">COOK →</span>
               </div>
             </div>
           </article>`;
       }).join('');
+
+      if (recipes.length > state.visibleCount) {
+        loadWrap.classList.remove('hidden');
+        loadBtn.textContent = `Load More (${(recipes.length - state.visibleCount).toLocaleString()} more)`;
+      } else {
+        loadWrap.classList.add('hidden');
+      }
     }
 
     /* =========================================================================
-       9. SERVING SCALER, UNIT CONVERTER & STEP TIMERS
+       8. SERVING SCALER, UNIT CONVERTER & TIMERS
        ========================================================================= */
     function formatNumber(n) {
       if (n === null || n === undefined || isNaN(n)) return '';
@@ -1800,18 +1191,15 @@
     }
 
     function formatIngredientMeasure(ing, baseServings, targetServings, unitSystem) {
-      if (ing.amount === null || ing.amount === undefined) {
-        return ing.rawMeasure || 'To taste';
-      }
+      if (ing.amount === null || ing.amount === undefined) return ing.rawMeasure || '';
       let amt = (ing.amount / (baseServings || 4)) * targetServings;
       let unit = (ing.unit || '').toLowerCase();
-
       if (unitSystem === 'imperial') {
-        if (unit === 'g') { amt = amt * 0.035274; unit = 'oz'; }
-        else if (unit === 'kg') { amt = amt * 2.20462; unit = 'lb'; }
+        if (unit === 'g') { amt *= 0.035274; unit = 'oz'; }
+        else if (unit === 'kg') { amt *= 2.20462; unit = 'lb'; }
         else if (unit === 'ml') {
-          if (amt >= 60) { amt = amt / 236.588; unit = 'cups'; }
-          else { amt = amt / 14.787; unit = 'tbsp'; }
+          if (amt >= 60) { amt /= 236.588; unit = 'cups'; }
+          else { amt /= 14.787; unit = 'tbsp'; }
         }
       }
       return `${formatNumber(amt)} ${unit}`.trim();
@@ -1819,16 +1207,11 @@
 
     function convertStepTemps(text, unitSystem) {
       if (unitSystem === 'metric') return text;
-      return text.replace(/(\d{2,3})\s*°C/g, (_, c) => {
-        const f = Math.round((parseInt(c, 10) * 9) / 5 + 32);
-        return `${f}°F`;
-      });
+      return text.replace(/(\d{2,3})\s*°C/g, (_, c) => `${Math.round((parseInt(c, 10) * 9) / 5 + 32)}°F`);
     }
 
     function clearAllTimers() {
-      Object.values(state.activeTimers).forEach(t => {
-        if (t.intervalId) clearInterval(t.intervalId);
-      });
+      Object.values(state.activeTimers).forEach(t => { if (t.intervalId) clearInterval(t.intervalId); });
       state.activeTimers = {};
     }
 
@@ -1840,13 +1223,11 @@
         updateTimerDisplays();
         return;
       }
-
       if (!existing || existing.remainingSec <= 0) {
         state.activeTimers[stepIdx] = { remainingSec: minutes * 60, running: true, intervalId: null };
       } else {
         state.activeTimers[stepIdx].running = true;
       }
-
       const timer = state.activeTimers[stepIdx];
       timer.intervalId = setInterval(() => {
         timer.remainingSec--;
@@ -1855,7 +1236,7 @@
           timer.running = false;
           timer.remainingSec = 0;
           playTimerChime();
-          showToast(`⏰ Step ${stepIdx + 1} timer finished!`);
+          showToast(`⏰ Step ${stepIdx + 1} timer done!`);
         }
         updateTimerDisplays();
       }, 1000);
@@ -1863,25 +1244,23 @@
     }
 
     function formatSec(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
     function updateTimerDisplays() {
       Object.entries(state.activeTimers).forEach(([idx, t]) => {
         document.querySelectorAll(`[data-timer-btn="${idx}"]`).forEach(el => {
-          el.textContent = t.running ? `⏸ ${formatSec(t.remainingSec)}` : (t.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(t.remainingSec)}`);
+          el.textContent = t.running ? `⏸ ${formatSec(t.remainingSec)}` : (t.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(t.remainingSec)}`);
         });
       });
     }
 
     /* =========================================================================
-       10. RECIPE DETAIL MODAL & COOK MODE
+       9. RECIPE MODAL & COOK MODE (PHONE-OPTIMIZED)
        ========================================================================= */
     async function handleCardClick(id) {
-      const local = [...state.customRecipes, ...CURATED_RECIPES, ...state.favorites].find(r => r.id === id);
-      if (local && local.ingredients && local.ingredients.length > 0) {
+      const local = [...CURATED_RECIPES, ...state.customRecipes, ...state.favorites].find(r => r.id === id);
+      if (local && local.ingredients && local.ingredients.length) {
         openRecipeModalWithData(local);
         return;
       }
@@ -1894,8 +1273,8 @@
       document.body.style.overflow = 'hidden';
       document.getElementById('recipeModalContent').innerHTML = `
         <div class="p-12 text-center space-y-4">
-          <div class="w-12 h-12 mx-auto rounded-full border-4 border-limepop border-t-tangerine animate-spin"></div>
-          <p class="font-display text-xl font-extrabold">Fetching exact recipe &amp; timers...</p>
+          <div class="w-12 h-12 mx-auto rounded-full border-4 border-[#C6FF00] border-t-[#FF4D2D] animate-spin"></div>
+          <p class="font-display text-xl font-extrabold">Loading recipe...</p>
         </div>`;
 
       try {
@@ -1909,18 +1288,18 @@
       } catch (_) {}
 
       closeRecipeModal();
-      showToast('Could not load recipe details. Try again!');
+      showToast('Could not load recipe details.');
     }
 
     function openRecipeModalWithData(recipe) {
       clearAllTimers();
       state.activeRecipe = recipe;
       state.servings = recipe.servings || 4;
-      if (!state.checkedIngredients[recipe.id]) {
-        state.checkedIngredients[recipe.id] = new Set();
-      }
+      if (!state.checkedIngredients[recipe.id]) state.checkedIngredients[recipe.id] = new Set();
       renderRecipeModal();
-      document.getElementById('recipeModal').classList.remove('hidden');
+      const modal = document.getElementById('recipeModal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
@@ -1946,99 +1325,77 @@
       const isFav = state.favorites.some(f => f.id === r.id);
       const checked = state.checkedIngredients[r.id] || new Set();
       const flag = AREA_FLAGS[r.cuisine] || '🍽️';
+      const safeTitle = escapeHTML(r.title);
+      const safeCuisine = escapeHTML(r.cuisine);
+      const safeCategory = escapeHTML(r.category || 'Classic');
+
+      const heroMedia = r.image
+        ? `<img src="${escapeHTML(r.image)}" alt="${safeTitle}"
+             data-title="${safeTitle}" data-cuisine="${safeCuisine}" data-category="${safeCategory}" data-isveg="${r.isVeg ? '1' : '0'}" data-large="1"
+             onerror="handleBrokenImage(this)" class="w-full h-full object-cover opacity-85" />`
+        : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.isVeg, true);
 
       document.getElementById('recipeModalContent').innerHTML = `
-        <!-- Hero Image -->
-        <div class="relative h-64 sm:h-80 bg-ink border-b-[2.5px] border-ink-var">
-          <img src="${r.image}" alt="${r.title}"
-            onerror="onImgError(this, '${r.title.replace(/'/g, '')}', '${r.cuisine}')"
-            class="w-full h-full object-cover opacity-90" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-
-          <div class="no-print absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
+        <div class="relative h-60 sm:h-80 bg-black border-b-2" style="border-color: var(--border);">
+          ${heroMedia}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
+          <div class="no-print absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
               ${renderDietBadge(r.isVeg)}
-              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-limepop text-ink border-2 border-ink font-mono text-xs font-extrabold shadow-[2px_2px_0_#111]">
-                ${flag} ${r.cuisine}
-              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#C6FF00] text-black border-2 border-black text-[11px] font-extrabold">${flag} ${safeCuisine}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="toggleFavoriteActive()" class="neo-btn w-10 h-10 rounded-xl bg-white flex items-center justify-center" title="Save Favorite">
-                ${isFav ? '❤️' : '🤍'}
-              </button>
-              <button onclick="window.print()" class="neo-btn w-10 h-10 rounded-xl bg-white text-ink flex items-center justify-center" title="Print Recipe">
-                🖨️
-              </button>
-              <button onclick="closeRecipeModal()" class="neo-btn w-10 h-10 rounded-xl bg-hotpink text-white flex items-center justify-center font-extrabold" aria-label="Close">
-                ✕
-              </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="toggleFavoriteActive()" class="w-10 h-10 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center" aria-label="Favorite">${isFav ? '❤️' : '🤍'}</button>
+              <button onclick="window.print()" class="hidden sm:flex w-10 h-10 rounded-xl bg-white text-black border-2 border-black shadow-[2px_2px_0_#000] items-center justify-center" aria-label="Print">🖨️</button>
+              <button onclick="closeRecipeModal()" class="w-10 h-10 rounded-xl bg-[#FF4D2D] text-white border-2 border-black shadow-[2px_2px_0_#000] font-extrabold" aria-label="Close">✕</button>
             </div>
           </div>
-
-          <div class="absolute bottom-5 left-5 right-5 text-white">
-            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">${r.title}</h2>
-            <div class="flex flex-wrap items-center gap-2 mt-3 font-mono text-xs font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30">PREP: ${r.prepMin || 15}M</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-sm border border-white/30">COOK: ${r.cookMin || 25}M</span>
-              ${r.calories ? `<span class="px-2.5 py-1 rounded-lg bg-limepop text-ink border border-ink">${r.calories} KCAL</span>` : ''}
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
+            <h2 class="font-display text-xl sm:text-3xl font-extrabold leading-tight">${safeTitle}</h2>
+            <div class="flex flex-wrap gap-1.5 mt-2 text-[11px] font-extrabold">
+              <span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Prep: ${r.prepMin || 15}m</span>
+              <span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Cook: ${r.cookMin || 25}m</span>
+              ${r.calories ? `<span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">${r.calories} kcal</span>` : ''}
             </div>
           </div>
         </div>
 
-        <!-- Precision Controls Bar -->
-        <div class="no-print bg-subtle-var border-b-[2.5px] border-ink-var px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <!-- Servings Scaler -->
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white text-ink border-2 border-ink shadow-[2px_2px_0_#111]">
-              <span class="font-mono text-xs font-extrabold">SERVINGS</span>
-              <button onclick="changeServings(-1)" class="w-7 h-7 rounded-lg bg-limepop border-2 border-ink font-extrabold text-sm">−</button>
-              <span class="w-6 text-center font-mono font-extrabold text-sm">${state.servings}</span>
-              <button onclick="changeServings(1)" class="w-7 h-7 rounded-lg bg-limepop border-2 border-ink font-extrabold text-sm">+</button>
+        <div class="no-print px-4 sm:px-8 py-3 border-b-2 flex flex-wrap items-center justify-between gap-2.5" style="background: var(--surface-alt); border-color: var(--border);">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl neo-box-sm text-xs font-extrabold">
+              <span>Servings</span>
+              <button onclick="changeServings(-1)" class="w-7 h-7 rounded bg-black/10 font-black">−</button>
+              <span class="w-5 text-center">${state.servings}</span>
+              <button onclick="changeServings(1)" class="w-7 h-7 rounded bg-black/10 font-black">+</button>
             </div>
-
-            <!-- Metric / Imperial Toggle -->
-            <div class="inline-flex p-0.5 rounded-xl bg-white text-ink border-2 border-ink shadow-[2px_2px_0_#111] font-mono text-xs font-extrabold">
-              <button onclick="setUnitSystem('metric')" class="px-3 py-1.5 rounded-lg transition ${state.unitSystem === 'metric' ? 'bg-ink text-limepop' : ''}">METRIC</button>
-              <button onclick="setUnitSystem('imperial')" class="px-3 py-1.5 rounded-lg transition ${state.unitSystem === 'imperial' ? 'bg-ink text-limepop' : ''}">IMPERIAL</button>
+            <div class="inline-flex p-0.5 rounded-xl neo-box-sm text-xs font-extrabold">
+              <button onclick="setUnitSystem('metric')" class="px-2.5 py-1.5 rounded-lg ${state.unitSystem === 'metric' ? 'bg-[#C6FF00] text-black' : ''}">Metric</button>
+              <button onclick="setUnitSystem('imperial')" class="px-2.5 py-1.5 rounded-lg ${state.unitSystem === 'imperial' ? 'bg-[#C6FF00] text-black' : ''}">Imperial</button>
             </div>
           </div>
-
-          <div class="flex items-center gap-2.5">
-            ${r.youtube ? `
-              <a href="${r.youtube}" target="_blank" rel="noopener noreferrer"
-                class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600 text-white font-mono text-xs font-extrabold">
-                <span>▶</span>
-                <span>VIDEO</span>
-              </a>` : ''}
-            <button onclick="openCookMode()"
-              class="neo-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tangerine text-white font-mono text-xs sm:text-sm font-extrabold">
-              <span>👨‍🍳</span>
-              <span>LAUNCH COOK MODE</span>
-            </button>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            ${r.youtube ? `<a href="${escapeHTML(r.youtube)}" target="_blank" rel="noopener noreferrer" class="neo-btn flex-1 sm:flex-none text-center px-3.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold">▶ Video</a>` : ''}
+            <button onclick="openCookMode()" class="neo-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#C6FF00] text-black text-xs font-extrabold">👨‍🍳 Cook Mode</button>
           </div>
         </div>
 
-        <!-- Body: Ingredients + Steps -->
-        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10">
           <div class="lg:col-span-5">
-            <div class="neo-box rounded-2xl p-5">
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display text-xl font-extrabold">Ingredients</h3>
-                <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-limepop text-ink border-2 border-ink">${checked.size}/${r.ingredients.length}</span>
+            <div class="rounded-2xl p-4 sm:p-5 neo-box-sm" style="background: var(--surface-alt);">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display text-lg sm:text-xl font-extrabold">Ingredients</h3>
+                <span class="text-xs font-bold opacity-70">${checked.size}/${r.ingredients.length}</span>
               </div>
-              <ul class="space-y-2">
+              <ul class="space-y-1.5">
                 ${r.ingredients.map((ing, idx) => {
                   const done = checked.has(idx);
                   const measure = formatIngredientMeasure(ing, r.servings || 4, state.servings, state.unitSystem);
                   return `
-                    <li onclick="toggleIngredientCheck(${idx})"
-                      class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-subtle-var cursor-pointer transition select-none border-2 border-transparent hover:border-ink-var/20">
-                      <span class="mt-0.5 w-5 h-5 rounded-md border-2 border-ink flex items-center justify-center shrink-0 text-xs font-extrabold transition ${
-                        done ? 'bg-limepop text-ink' : 'bg-white text-transparent'
-                      }">✓</span>
-                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through opacity-45' : ''}">
-                        <span class="font-mono font-extrabold text-tangerine ${done ? '!text-current' : ''}">${measure}</span>
-                        <span class="font-medium"> ${ing.item}</span>
+                    <li onclick="toggleIngredientCheck(${idx})" class="flex items-start gap-3 p-2 rounded-xl hover:bg-black/5 cursor-pointer select-none">
+                      <span class="mt-0.5 w-5 h-5 rounded-md border-2 border-black flex items-center justify-center shrink-0 text-xs font-extrabold ${done ? 'bg-[#C6FF00] text-black' : 'bg-white'}">${done ? '✓' : ''}</span>
+                      <div class="flex-1 text-sm leading-snug ${done ? 'line-through opacity-50' : ''}">
+                        ${measure ? `<span class="font-extrabold text-[#FF4D2D]">${escapeHTML(measure)} </span>` : ''}
+                        <span>${escapeHTML(ing.item)}</span>
                       </div>
                     </li>`;
                 }).join('')}
@@ -2047,28 +1404,21 @@
           </div>
 
           <div class="lg:col-span-7">
-            <h3 class="font-display text-xl font-extrabold mb-4">Step-by-Step Instructions</h3>
-            <ol class="space-y-4">
+            <h3 class="font-display text-lg sm:text-xl font-extrabold mb-3.5">Step-by-Step</h3>
+            <ol class="space-y-3.5">
               ${r.steps.map((step, i) => {
                 const text = convertStepTemps(step.text || step, state.unitSystem);
                 const tMin = step.timerMin;
                 const activeT = state.activeTimers[i];
                 const timerLabel = activeT
-                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(activeT.remainingSec)}`))
-                  : `⏱️ START ${tMin}M TIMER`;
-
+                  ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
+                  : `⏱️ Start ${tMin}m Timer`;
                 return `
-                  <li class="neo-box flex gap-3.5 rounded-2xl p-4">
-                    <span class="w-9 h-9 rounded-xl bg-violetpop text-white border-2 border-ink font-mono font-extrabold text-sm flex items-center justify-center shrink-0">
-                      ${i + 1}
-                    </span>
-                    <div class="flex-1 space-y-3">
-                      <p class="text-sm sm:text-base leading-relaxed font-medium">${text}</p>
-                      ${tMin ? `
-                        <button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})"
-                          class="no-print neo-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-limepop text-ink font-mono text-xs font-extrabold">
-                          ${timerLabel}
-                        </button>` : ''}
+                  <li class="flex gap-3 rounded-2xl p-3.5 sm:p-4 neo-box-sm">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#7C3AED] text-white border-2 border-black font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">${i + 1}</span>
+                    <div class="flex-1 space-y-2">
+                      <p class="text-sm leading-relaxed pt-0.5">${escapeHTML(text)}</p>
+                      ${tMin ? `<button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})" class="no-print neo-btn px-3 py-1.5 rounded-lg bg-[#C6FF00] text-black text-xs font-extrabold">${timerLabel}</button>` : ''}
                     </div>
                   </li>`;
               }).join('')}
@@ -2086,7 +1436,6 @@
       renderRecipeModal();
     }
 
-    // ==================== FULL-SCREEN COOK MODE ====================
     function openCookMode() {
       if (!state.activeRecipe) return;
       state.cookStepIdx = 0;
@@ -2100,8 +1449,7 @@
 
     function navCookStep(delta) {
       if (!state.activeRecipe) return;
-      const max = state.activeRecipe.steps.length - 1;
-      state.cookStepIdx = Math.max(0, Math.min(max, state.cookStepIdx + delta));
+      state.cookStepIdx = Math.max(0, Math.min(state.activeRecipe.steps.length - 1, state.cookStepIdx + delta));
       renderCookMode();
     }
 
@@ -2115,58 +1463,37 @@
       const tMin = step.timerMin;
       const activeT = state.activeTimers[idx];
       const timerLabel = activeT
-        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ DONE' : `▶ ${formatSec(activeT.remainingSec)}`))
-        : `⏱️ START ${tMin}M TIMER`;
+        ? (activeT.running ? `⏸ ${formatSec(activeT.remainingSec)}` : (activeT.remainingSec === 0 ? '✅ Done' : `▶ ${formatSec(activeT.remainingSec)}`))
+        : `⏱️ Start ${tMin}m Timer`;
 
       document.getElementById('cookModeOverlay').innerHTML = `
-        <div class="flex items-center justify-between px-5 sm:px-8 py-4 border-b-2 border-limepop/30">
-          <div class="flex items-center gap-3">
-            ${renderDietBadge(r.isVeg)}
-            <div>
-              <h3 class="font-display text-lg sm:text-xl font-extrabold text-white leading-tight">${r.title}</h3>
-              <p class="font-mono text-xs text-limepop">STEP ${idx + 1} / ${total} · USE ← / → KEYS</p>
-            </div>
+        <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b-2 border-[#C6FF00]">
+          <div class="min-w-0">
+            <h3 class="font-display text-base sm:text-xl font-extrabold truncate">${escapeHTML(r.title)}</h3>
+            <p class="text-xs text-zinc-400">Step ${idx + 1} of ${total}</p>
           </div>
-          <button onclick="closeCookMode()" class="neo-btn px-4 py-2 rounded-xl bg-hotpink text-white font-mono text-xs font-extrabold">
-            EXIT ✕
-          </button>
+          <button onclick="closeCookMode()" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#FF4D2D] text-white font-extrabold text-xs border-2 border-black">Exit ✕</button>
         </div>
-
-        <div class="w-full h-2.5 bg-white/10">
-          <div class="h-full bg-limepop transition-all duration-300" style="width: ${((idx + 1) / total) * 100}%"></div>
+        <div class="w-full h-2 bg-zinc-800">
+          <div class="h-full bg-[#C6FF00] transition-all" style="width: ${((idx + 1) / total) * 100}%"></div>
         </div>
-
-        <div class="flex-1 flex flex-col items-center justify-center px-6 sm:px-12 max-w-3xl mx-auto text-center">
-          <span class="px-4 py-1.5 rounded-xl bg-violetpop text-white border-2 border-limepop font-mono text-xs font-extrabold uppercase tracking-wider mb-6">
-            STEP ${idx + 1} OF ${total}
-          </span>
-          <p class="font-display text-2xl sm:text-4xl font-bold leading-snug text-white">${text}</p>
-          ${tMin ? `
-            <button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})"
-              class="mt-8 neo-btn px-6 py-3.5 rounded-2xl bg-limepop text-ink font-mono text-base font-extrabold">
-              ${timerLabel}
-            </button>` : ''}
+        <div class="flex-1 overflow-y-auto flex flex-col items-center justify-center px-5 py-8 max-w-3xl mx-auto text-center">
+          <span class="px-3.5 py-1 rounded-full bg-[#C6FF00] text-black text-xs font-extrabold uppercase mb-5">Step ${idx + 1}</span>
+          <p class="font-display text-xl sm:text-4xl font-bold leading-relaxed">${escapeHTML(text)}</p>
+          ${tMin ? `<button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})" class="mt-7 px-6 py-3.5 rounded-2xl bg-[#FF4D2D] text-white font-extrabold text-sm sm:text-base border-2 border-[#C6FF00]">${timerLabel}</button>` : ''}
         </div>
-
-        <div class="px-6 sm:px-10 py-5 border-t-2 border-limepop/30 flex items-center justify-between max-w-3xl w-full mx-auto">
-          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''}
-            class="neo-btn px-5 py-3 rounded-xl bg-white text-ink disabled:opacity-30 font-mono text-xs sm:text-sm font-extrabold">
-            ← PREV
-          </button>
-          <span class="font-mono text-sm font-extrabold text-limepop">${idx + 1} / ${total}</span>
-          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}"
-            class="neo-btn px-5 py-3 rounded-xl bg-tangerine text-white font-mono text-xs sm:text-sm font-extrabold">
-            ${idx === total - 1 ? 'FINISH 🎉' : 'NEXT →'}
-          </button>
+        <div class="px-4 sm:px-6 py-4 border-t border-zinc-800 grid grid-cols-2 gap-3 max-w-3xl w-full mx-auto">
+          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''} class="py-3.5 rounded-xl bg-zinc-800 disabled:opacity-30 text-sm font-extrabold">← Previous</button>
+          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}" class="py-3.5 rounded-xl bg-[#C6FF00] text-black text-sm font-extrabold">${idx === total - 1 ? 'Finish 🎉' : 'Next →'}</button>
         </div>
       `;
     }
 
     /* =========================================================================
-       11. FAVORITES & KEYBOARD / INPUT LISTENERS
+       10. FAVORITES & EVENTS
        ========================================================================= */
     function saveFavorites() {
-      localStorage.setItem('global_indian_hub_favs_v2', JSON.stringify(state.favorites));
+      localStorage.setItem('flavor_drop_favs_v1', JSON.stringify(state.favorites));
       updateFavUI();
     }
 
@@ -2174,15 +1501,6 @@
       const count = state.favorites.length;
       document.getElementById('desktopFavCount').textContent = count;
       document.getElementById('mobileFavCount').textContent = count;
-      const dBtn = document.getElementById('desktopFavBtn');
-      const mBtn = document.getElementById('mobileFavBtn');
-      if (state.showingFavorites) {
-        if (dBtn) dBtn.className = 'neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-hotpink text-white text-xs font-extrabold';
-        if (mBtn) mBtn.className = 'neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-hotpink text-white font-mono text-xs font-extrabold';
-      } else {
-        if (dBtn) dBtn.className = 'neo-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-ink text-xs font-bold';
-        if (mBtn) mBtn.className = 'neo-btn inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white text-ink font-mono text-xs font-extrabold';
-      }
     }
 
     function toggleFavoriteById(id) {
@@ -2192,10 +1510,7 @@
         showToast('Removed from Saved');
       } else {
         const found = state.displayedRecipes.find(r => r.id === id) || state.mealCache[id];
-        if (found) {
-          state.favorites.push(found);
-          showToast('❤️ Saved to Favorites');
-        }
+        if (found) { state.favorites.push(found); showToast('❤️ Saved!'); }
       }
       saveFavorites();
       applyFiltersAndRender();
@@ -2203,15 +1518,9 @@
 
     function toggleFavoriteActive() {
       if (!state.activeRecipe) return;
-      const id = state.activeRecipe.id;
-      const idx = state.favorites.findIndex(f => f.id === id);
-      if (idx > -1) {
-        state.favorites.splice(idx, 1);
-        showToast('Removed from Saved');
-      } else {
-        state.favorites.push(state.activeRecipe);
-        showToast('❤️ Saved to Favorites');
-      }
+      const idx = state.favorites.findIndex(f => f.id === state.activeRecipe.id);
+      if (idx > -1) { state.favorites.splice(idx, 1); showToast('Removed from Saved'); }
+      else { state.favorites.push(state.activeRecipe); showToast('❤️ Saved!'); }
       saveFavorites();
       renderRecipeModal();
       applyFiltersAndRender();
@@ -2234,8 +1543,7 @@
     let searchTimeout;
     document.getElementById('searchInput').addEventListener('input', (e) => {
       clearTimeout(searchTimeout);
-      const val = e.target.value;
-      searchTimeout = setTimeout(() => performLiveSearch(val), 320);
+      searchTimeout = setTimeout(() => performLiveSearch(e.target.value), 300);
     });
 
     document.getElementById('recipeModal').addEventListener('click', (e) => {
@@ -2250,18 +1558,9 @@
         else if (e.key === 'Escape') closeCookMode();
         return;
       }
-      if (e.key === 'Escape') {
-        closeRecipeModal();
-        return;
-      }
-      // '/' shortcut to focus search when not typing in an input
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        document.getElementById('searchInput').focus();
-      }
+      if (e.key === 'Escape') closeRecipeModal();
     });
 
-    // Boot App
     initApp();
   </script>
 </body>
