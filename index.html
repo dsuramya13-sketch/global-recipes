@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -15,7 +15,7 @@
         extend: {
           fontFamily: {
             display: ['Bricolage Grotesque', 'sans-serif'],
-            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -23,49 +23,83 @@
   </script>
 
   <style>
+    /* =====================================================================
+       3 EXPRESSIVE THEMES: Spice Pop (default), Cyber Midnight, Matcha Pop
+       ===================================================================== */
     :root {
-      --bg: #FFFDF5;
+      --bg: #FFF7EB;
       --surface: #FFFFFF;
-      --surface-alt: #F4F0E6;
-      --text: #0F0F0F;
-      --muted: #525252;
-      --border: #0F0F0F;
-      --shadow: #0F0F0F;
-      --acid: #C6FF00;
-      --coral: #FF4D2D;
-      --violet: #7C3AED;
-      --cyan: #00E5FF;
+      --surface-alt: #FFEED6;
+      --text: #18121E;
+      --muted: #5E5266;
+      --border: #18121E;
+      --shadow: #18121E;
+      --accent: #FFB800;
+      --accent-ink: #18121E;
+      --hot: #FF3B30;
+      --hero-bg: linear-gradient(135deg, #5B21B6 0%, #9333EA 52%, #FF3B30 100%);
+      --ticker-bg: #FFB800;
+      --ticker-ink: #18121E;
+      --stat-a: #C6FF00;
+      --stat-b: #FF90E8;
     }
 
-    body.neon-dark {
-      --bg: #0B0B10;
-      --surface: #151520;
-      --surface-alt: #1E1E2E;
+    body[data-theme="midnight"] {
+      --bg: #0D0C14;
+      --surface: #171624;
+      --surface-alt: #222036;
       --text: #F8FAFC;
       --muted: #A1A1AA;
-      --border: #C6FF00;
-      --shadow: #C6FF00;
+      --border: #D4FF00;
+      --shadow: #D4FF00;
+      --accent: #D4FF00;
+      --accent-ink: #0D0C14;
+      --hot: #FF2E93;
+      --hero-bg: linear-gradient(135deg, #1E1B4B 0%, #701A75 55%, #BE185D 100%);
+      --ticker-bg: #D4FF00;
+      --ticker-ink: #0D0C14;
+      --stat-a: #D4FF00;
+      --stat-b: #00F0FF;
+    }
+
+    body[data-theme="matcha"] {
+      --bg: #F3F7EC;
+      --surface: #FFFFFF;
+      --surface-alt: #E4EED8;
+      --text: #132A1E;
+      --muted: #4A6355;
+      --border: #132A1E;
+      --shadow: #132A1E;
+      --accent: #FFE66D;
+      --accent-ink: #132A1E;
+      --hot: #FF6B35;
+      --hero-bg: linear-gradient(135deg, #134E4A 0%, #15803D 60%, #65A30D 100%);
+      --ticker-bg: #132A1E;
+      --ticker-ink: #FFE66D;
+      --stat-a: #FFE66D;
+      --stat-b: #FF9F68;
     }
 
     html, body {
       max-width: 100%;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Space Grotesk', sans-serif;
-      background-image: radial-gradient(color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px);
-      background-size: 22px 22px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(color-mix(in srgb, var(--text) 11%, transparent) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .neo-box {
       background: var(--surface);
       border: 2.5px solid var(--border);
-      box-shadow: 4px 4px 0 var(--shadow);
+      box-shadow: 5px 5px 0 var(--shadow);
     }
 
     .neo-box-sm {
@@ -77,21 +111,24 @@
     .neo-btn {
       border: 2px solid var(--border);
       box-shadow: 3px 3px 0 var(--shadow);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      transition: transform 0.14s cubic-bezier(.34,1.56,.64,1), box-shadow 0.14s ease;
       touch-action: manipulation;
     }
     .neo-btn:active {
-      transform: translate(2px, 2px);
+      transform: translate(2px, 2px) scale(0.98);
       box-shadow: 1px 1px 0 var(--shadow);
     }
     @media (hover: hover) {
       .neo-btn:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 4px 4px 0 var(--shadow);
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 4.5px 4.5px 0 var(--shadow);
       }
       .neo-card:hover {
-        transform: translate(-3px, -3px);
-        box-shadow: 7px 7px 0 var(--shadow);
+        transform: translate(-4px, -4px) rotate(-0.35deg);
+        box-shadow: 8px 8px 0 var(--shadow);
+      }
+      .neo-card:hover .poster-emoji {
+        transform: scale(1.14) rotate(-6deg);
       }
     }
 
@@ -99,8 +136,28 @@
       background: var(--surface);
       border: 2.5px solid var(--border);
       box-shadow: 4px 4px 0 var(--shadow);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease;
+      animation: cardPop 0.32s cubic-bezier(.22,1,.36,1) both;
     }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+    .animate-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .animate-float-delay { animation: floatSlow 4.2s ease-in-out 0.8s infinite; }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.3s ease; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -113,6 +170,31 @@
       display: flex;
       width: max-content;
       animation: marquee 24s linear infinite;
+    }
+
+    /* Illustrated Poster Patterns for Icon Cards */
+    .pattern-dots {
+      background-image: radial-gradient(rgba(255,255,255,0.24) 2px, transparent 2px);
+      background-size: 16px 16px;
+    }
+    .pattern-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.12) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+    .pattern-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .poster-emoji {
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1);
     }
 
     /* FSSAI Veg / Non-Veg Symbol */
@@ -149,7 +231,7 @@
       100% { background-position: 400px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, rgba(140,140,140,0.16) 25%, rgba(140,140,140,0.28) 50%, rgba(140,140,140,0.16) 75%);
+      background: linear-gradient(90deg, rgba(140,140,140,0.15) 25%, rgba(140,140,140,0.28) 50%, rgba(140,140,140,0.15) 75%);
       background-size: 800px 100%;
       animation: shimmer 1.3s infinite linear;
     }
@@ -165,57 +247,61 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased" data-theme="spice">
 
-  <!-- Top Marquee Ticker -->
-  <div class="w-full overflow-hidden border-b-2 border-black bg-[#C6FF00] text-black py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider select-none">
+  <!-- Expressive Top Ticker -->
+  <div class="w-full overflow-hidden border-b-2 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider select-none"
+       style="background: var(--ticker-bg); color: var(--ticker-ink); border-color: var(--border);">
     <div class="marquee-track">
       <div class="flex items-center gap-5 px-3">
-        <span>🌶️ INDIAN &amp; WORLD RECIPES</span><span>✦</span>
+        <span>🌶️ DESI CLASSICS + WORLD HITS</span><span>✦</span>
         <span>🟢 VEG &amp; 🔴 NON-VEG TAGGED</span><span>✦</span>
-        <span>⏱️ BUILT-IN STEP TIMERS</span><span>✦</span>
-        <span>⚖️ METRIC / IMPERIAL SCALER</span><span>✦</span>
-        <span>👨‍🍳 FULL-SCREEN COOK MODE</span><span>✦</span>
+        <span>⏱️ SMART STEP TIMERS</span><span>✦</span>
+        <span>⚖️ SERVING &amp; UNIT SCALER</span><span>✦</span>
+        <span>👨‍🍳 HANDS-FREE COOK MODE</span><span>✦</span>
       </div>
       <div class="flex items-center gap-5 px-3" aria-hidden="true">
-        <span>🌶️ INDIAN &amp; WORLD RECIPES</span><span>✦</span>
+        <span>🌶️ DESI CLASSICS + WORLD HITS</span><span>✦</span>
         <span>🟢 VEG &amp; 🔴 NON-VEG TAGGED</span><span>✦</span>
-        <span>⏱️ BUILT-IN STEP TIMERS</span><span>✦</span>
-        <span>⚖️ METRIC / IMPERIAL SCALER</span><span>✦</span>
-        <span>👨‍🍳 FULL-SCREEN COOK MODE</span><span>✦</span>
+        <span>⏱️ SMART STEP TIMERS</span><span>✦</span>
+        <span>⚖️ SERVING &amp; UNIT SCALER</span><span>✦</span>
+        <span>👨‍🍳 HANDS-FREE COOK MODE</span><span>✦</span>
       </div>
     </div>
   </div>
 
   <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-30 border-b-2" style="background: color-mix(in srgb, var(--bg) 95%, transparent); border-color: var(--border); backdrop-filter: blur(10px);">
+  <header class="sticky top-0 z-30 border-b-2" style="background: color-mix(in srgb, var(--bg) 94%, transparent); border-color: var(--border); backdrop-filter: blur(12px);">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-      <!-- Row 1: Logo + Search + Actions -->
+      <!-- Row 1: Brand + Search + Desktop Actions -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
         <div class="flex items-center justify-between gap-2">
-          <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-2.5 text-left group min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-[#FF4D2D] text-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center text-lg font-black shrink-0">
-              🍜
+          <button onclick="resetAllFilters()" class="flex items-center gap-2.5 text-left group min-w-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl text-white border-2 border-black shadow-[3px_3px_0_#000] flex items-center justify-center text-xl shrink-0 group-hover:rotate-12 transition"
+                 style="background: var(--hot);">
+              🌶️
             </div>
             <div class="min-w-0">
-              <h1 class="font-display text-lg sm:text-2xl font-extrabold tracking-tight leading-none truncate">
-                FLAVOR<span class="px-1.5 ml-1 rounded bg-[#C6FF00] text-black border border-black">DROP</span>
+              <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none flex items-center gap-1">
+                <span>FLAVOR</span>
+                <span class="px-1.5 py-0.5 rounded-lg border-2 border-black text-sm sm:text-base -rotate-2 inline-block"
+                      style="background: var(--accent); color: var(--accent-ink);">DROP</span>
               </h1>
-              <p class="text-[11px] font-bold opacity-75 mt-1 truncate">Global &amp; Indian Kitchen</p>
+              <p class="text-[11px] font-bold opacity-70 mt-1 truncate">What's sizzling today?</p>
             </div>
           </button>
 
-          <!-- Mobile Actions -->
+          <!-- Mobile Quick Theme Toggle -->
           <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-            <button onclick="toggleTheme()" id="mobileThemeBtn" class="neo-btn w-10 h-10 rounded-xl bg-[#7C3AED] text-white text-sm font-bold flex items-center justify-center" aria-label="Toggle theme">🌙</button>
-            <button onclick="openSurpriseRecipe()" class="neo-btn w-10 h-10 rounded-xl bg-[#FF4D2D] text-white text-sm font-bold flex items-center justify-center" aria-label="Random dish">🎲</button>
-            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="neo-btn h-10 px-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1" style="background: var(--surface);" aria-label="Saved recipes">
-              <span>❤️</span><span id="mobileFavCount">0</span>
+            <button onclick="cycleTheme()" id="mobileThemeBtn"
+              class="neo-btn h-10 px-3 rounded-xl text-xs font-extrabold flex items-center gap-1.5"
+              style="background: var(--accent); color: var(--accent-ink);" aria-label="Change vibe">
+              <span>🎨</span><span>Vibe</span>
             </button>
           </div>
         </div>
 
-        <!-- Search Bar (16px on mobile to prevent iOS zoom) -->
+        <!-- Search Bar (16px on mobile to prevent iOS auto-zoom) -->
         <div class="flex-1 lg:max-w-xl relative">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base pointer-events-none">🔎</span>
           <input
@@ -223,90 +309,106 @@
             type="search"
             enterkeyhint="search"
             placeholder="Search Paneer, Biryani, Pasta, Tacos, Dosa..."
-            class="w-full pl-10 pr-10 py-2.5 rounded-xl text-base sm:text-sm font-medium focus:outline-none neo-box-sm"
+            class="w-full pl-10 pr-10 py-2.5 rounded-2xl text-base sm:text-sm font-semibold focus:outline-none neo-box-sm"
             style="background: var(--surface); color: var(--text);"
           />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 font-bold text-sm w-7 h-7 rounded-lg hover:bg-black/10 flex items-center justify-center" aria-label="Clear search">✕</button>
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 font-extrabold text-sm w-7 h-7 rounded-lg hover:bg-black/10 flex items-center justify-center" aria-label="Clear search">✕</button>
         </div>
 
         <!-- Desktop Action Buttons -->
         <div class="hidden lg:flex items-center gap-2 shrink-0">
-          <button onclick="toggleTheme()" id="desktopThemeBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] text-white text-xs font-bold">
-            <span>🌙</span><span>Midnight Neon</span>
+          <button onclick="cycleTheme()" id="desktopThemeBtn"
+            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold"
+            style="background: var(--accent); color: var(--accent-ink);">
+            <span>🌶️</span><span>Spice Pop</span>
           </button>
-          <button onclick="openSurpriseRecipe()" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FF4D2D] text-white text-xs font-bold">
+          <button onclick="openSurpriseRecipe()"
+            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-white text-xs font-extrabold"
+            style="background: var(--hot);">
             <span>🎲</span><span>Spin a Dish</span>
           </button>
-          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold" style="background: var(--surface);">
+          <button onclick="toggleFavoritesTab()" id="desktopFavBtn"
+            class="neo-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold"
+            style="background: var(--surface);">
             <span>❤️</span><span>Saved</span>
-            <span id="desktopFavCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-[#C6FF00] text-black border border-black font-extrabold">0</span>
+            <span id="desktopFavCount" class="px-1.5 py-0.5 text-[11px] rounded-full border border-black font-extrabold"
+                  style="background: var(--accent); color: var(--accent-ink);">0</span>
           </button>
         </div>
       </div>
 
-      <!-- Row 2: Diet Filter + Quick Filter (Mobile-safe horizontal scroll if narrow) -->
-      <div class="mt-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <div class="inline-flex items-center p-1 rounded-xl neo-box-sm gap-1 shrink-0" role="group" aria-label="Diet Filter">
-          <button id="dietBtnAll" onclick="setDietFilter('all')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+      <!-- Row 2: Diet Filter + Mood Chips -->
+      <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <div class="inline-flex items-center p-1 rounded-2xl neo-box-sm gap-1 shrink-0" role="group" aria-label="Diet Filter">
+          <button id="dietBtnAll" onclick="setDietFilter('all')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap">
             <span>All</span>
             <span id="countAll" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-black/10">0</span>
           </button>
-          <button id="dietBtnVeg" onclick="setDietFilter('veg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+          <button id="dietBtnVeg" onclick="setDietFilter('veg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-veg"></span>
             <span>Veg</span>
             <span id="countVeg" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-green-500/20 text-green-700">0</span>
           </button>
-          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+          <button id="dietBtnNonVeg" onclick="setDietFilter('nonveg')" class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap">
             <span class="diet-mark diet-mark-nonveg"></span>
             <span>Non-Veg</span>
             <span id="countNonVeg" class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-red-500/20 text-red-700">0</span>
           </button>
         </div>
 
-        <button id="quickFilterBtn" onclick="toggleQuickFilter()" class="neo-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap" style="background: var(--surface);">
-          <span>⚡</span><span>&lt;30m</span>
-        </button>
+        <!-- Expressive Mood Filters -->
+        <div class="flex items-center gap-1.5 shrink-0" id="moodChips"></div>
       </div>
 
       <!-- Row 3: Scrollable Cuisine Pills -->
-      <div class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="cuisineTabs"></div>
+      <div class="mt-2 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="cuisineTabs"></div>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-    <!-- Bento Hero Section -->
+    <!-- Expressive Bento Hero -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 mb-6">
-      <div class="lg:col-span-8 neo-box rounded-2xl sm:rounded-3xl p-5 sm:p-7 relative overflow-hidden bg-[#7C3AED] text-white" style="border-color: var(--border);">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C6FF00] text-black border-2 border-black text-[11px] font-extrabold uppercase tracking-wider mb-2.5 -rotate-1">
-          <span>🔥 GLOBAL + DESI VAULT</span>
+      <div class="lg:col-span-8 neo-box rounded-3xl p-5 sm:p-8 relative overflow-hidden text-white" style="background: var(--hero-bg);">
+        <!-- Floating decorative food stickers -->
+        <div class="hidden sm:flex absolute right-6 top-5 text-5xl animate-float select-none pointer-events-none drop-shadow-lg">🍛</div>
+        <div class="hidden sm:flex absolute right-24 bottom-5 text-4xl animate-float-delay select-none pointer-events-none drop-shadow-lg">🌮</div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border-2 border-black text-[11px] font-extrabold uppercase tracking-wider mb-3 -rotate-1 shadow-[2px_2px_0_#000]"
+             style="background: var(--accent); color: var(--accent-ink);">
+          <span>🔥 BOLD FLAVORS · ZERO FLUFF</span>
         </div>
-        <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">
-          Cook Every Cuisine.<br/>Zero Boring Pages.
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.06] tracking-tight max-w-xl">
+          Cook Loud.<br/>Eat Everywhere.
         </h2>
-        <p class="text-white/90 text-xs sm:text-base mt-2 max-w-xl font-medium leading-relaxed">
-          Explore authentic Indian regional favorites and world classics with Veg/Non-Veg labels, serving scalers, unit converters, step timers, and Cook Mode.
+        <p class="text-white/90 text-xs sm:text-base mt-2.5 max-w-lg font-medium leading-relaxed">
+          From street-style Indian classics to global comfort food — complete with serving scalers, step timers, and hands-free Cook Mode.
         </p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <button onclick="selectCuisine('Indian')" class="neo-btn px-4 py-2.5 rounded-xl bg-[#C6FF00] text-black text-xs font-extrabold">🇮🇳 Explore Indian</button>
-          <button onclick="openSurpriseRecipe()" class="neo-btn px-4 py-2.5 rounded-xl bg-[#FF4D2D] text-white text-xs font-extrabold">🎲 Spin Random Dish</button>
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <button onclick="selectCuisine('Indian')" class="neo-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold"
+                  style="background: var(--accent); color: var(--accent-ink);">
+            🇮🇳 Dive into Indian
+          </button>
+          <button onclick="openSurpriseRecipe()" class="neo-btn px-4 py-2.5 rounded-2xl bg-white text-black text-xs sm:text-sm font-extrabold">
+            🎲 Surprise Me
+          </button>
         </div>
       </div>
 
-      <!-- Bento Stat Tiles -->
+      <!-- Expressive Stat Bento Tiles -->
       <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
-        <div class="neo-box rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between bg-[#C6FF00] text-black">
+        <div class="neo-box rounded-3xl p-4 sm:p-5 flex flex-col justify-between text-black relative overflow-hidden" style="background: var(--stat-a);">
           <span class="text-[11px] font-extrabold uppercase tracking-wider">Dishes</span>
           <div id="heroTotalCount" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">--</div>
           <span class="text-[11px] font-bold opacity-80">Ready to cook</span>
         </div>
-        <div class="neo-box rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between bg-[#00E5FF] text-black">
+        <div class="neo-box rounded-3xl p-4 sm:p-5 flex flex-col justify-between text-black relative overflow-hidden" style="background: var(--stat-b);">
           <span class="text-[11px] font-extrabold uppercase tracking-wider">Cuisines</span>
           <div id="heroCuisineCount" class="font-display text-3xl sm:text-4xl font-extrabold mt-1">--</div>
-          <span class="text-[11px] font-bold opacity-80">World &amp; Regional</span>
+          <span class="text-[11px] font-bold opacity-80">World &amp; Desi</span>
         </div>
-        <div class="col-span-2 neo-box rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 flex items-center justify-between gap-2" style="background: var(--surface);">
+        <div class="col-span-2 neo-box rounded-3xl p-3.5 sm:p-4 flex items-center justify-between gap-2" style="background: var(--surface);">
           <div class="flex items-center gap-2 text-xs font-extrabold flex-wrap">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-green-600 bg-green-500/10 text-green-600">
               <span class="diet-mark diet-mark-veg"></span><span id="bannerVegCount">0</span> Veg
@@ -315,15 +417,17 @@
               <span class="diet-mark diet-mark-nonveg"></span><span id="bannerNonVegCount">0</span> Non-Veg
             </span>
           </div>
-          <span class="text-[11px] font-extrabold opacity-70">All Fresh</span>
+          <span class="text-xs font-extrabold opacity-75">Chef's Kiss ✨</span>
         </div>
       </div>
     </section>
 
     <!-- Section Header -->
-    <div class="mb-4 sm:mb-5">
-      <h3 id="sectionTitle" class="font-display text-xl sm:text-3xl font-extrabold">🌍 All World Cuisines</h3>
-      <p id="sectionSubtitle" class="text-xs sm:text-sm font-medium opacity-75 mt-0.5">Loading recipes...</p>
+    <div class="flex flex-wrap items-end justify-between gap-2 mb-4 sm:mb-5">
+      <div>
+        <h3 id="sectionTitle" class="font-display text-2xl sm:text-3xl font-extrabold">🌍 All World Cuisines</h3>
+        <p id="sectionSubtitle" class="text-xs sm:text-sm font-semibold opacity-70 mt-0.5">Loading kitchen...</p>
+      </div>
     </div>
 
     <!-- Recipe Grid -->
@@ -332,24 +436,45 @@
     <!-- Load More Pagination -->
     <div id="loadMoreWrap" class="hidden text-center mt-8 sm:mt-10">
       <button id="loadMoreBtn" onclick="loadMoreRecipes()"
-        class="neo-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#C6FF00] text-black font-display font-extrabold text-sm sm:text-base">
-        Load More Recipes
+        class="neo-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base"
+        style="background: var(--accent); color: var(--accent-ink);">
+        Load More Dishes
       </button>
     </div>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-14 px-4 neo-box rounded-3xl mt-4">
       <div class="text-5xl mb-3">🍽️</div>
-      <h3 class="font-display text-xl sm:text-2xl font-extrabold">No dishes matched that filter</h3>
-      <p class="text-xs sm:text-sm opacity-75 mt-1 max-w-md mx-auto">Try switching Veg/Non-Veg back to All, turning off &lt;30m, or exploring All Cuisines.</p>
-      <button onclick="resetAllFilters()" class="neo-btn mt-4 px-5 py-2.5 rounded-xl bg-[#FF4D2D] text-white text-sm font-extrabold">
-        Reset All Filters
+      <h3 class="font-display text-xl sm:text-2xl font-extrabold">Nothing matched that craving</h3>
+      <p class="text-xs sm:text-sm opacity-75 mt-1 max-w-md mx-auto">Try switching Veg/Non-Veg to All, clearing the mood filter, or exploring All Cuisines.</p>
+      <button onclick="resetAllFilters()" class="neo-btn mt-4 px-5 py-2.5 rounded-2xl text-white text-sm font-extrabold" style="background: var(--hot);">
+        Reset Filters
       </button>
     </div>
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] truncate px-5 py-2.5 rounded-xl bg-[#C6FF00] text-black border-2 border-black shadow-[4px_4px_0_#000] text-xs sm:text-sm font-extrabold"></div>
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] truncate px-5 py-2.5 rounded-2xl border-2 border-black shadow-[4px_4px_0_#000] text-xs sm:text-sm font-extrabold"
+       style="background: var(--accent); color: var(--accent-ink);"></div>
+
+  <!-- Native-Style Floating Mobile Bottom Dock -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-30 neo-box rounded-2xl px-2 py-1.5 grid grid-cols-4 gap-1"
+       style="background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(12px);"
+       aria-label="Mobile Navigation">
+    <button onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'});" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition">
+      <span class="text-base">🏠</span><span>Explore</span>
+    </button>
+    <button onclick="focusSearchMobile()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition">
+      <span class="text-base">🔎</span><span>Search</span>
+    </button>
+    <button onclick="openSurpriseRecipe()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition text-white border border-black" style="background: var(--hot);">
+      <span class="text-base">🎲</span><span>Spin</span>
+    </button>
+    <button onclick="toggleFavoritesTab()" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition relative">
+      <span class="text-base">❤️</span>
+      <span>Saved (<span id="mobileFavCount">0</span>)</span>
+    </button>
+  </nav>
 
   <!-- Recipe Detail Modal (Full-screen on mobile) -->
   <div id="recipeModal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm overflow-y-auto p-0 sm:p-4 md:p-6">
@@ -359,24 +484,38 @@
   </div>
 
   <!-- Full-Screen Cook Mode -->
-  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-[#0B0B10] text-white flex flex-col"></div>
+  <div id="cookModeOverlay" class="fixed inset-0 z-50 hidden bg-[#0D0C14] text-white flex flex-col"></div>
 
-  <!-- Footer -->
-  <footer class="border-t-2 mt-12 py-6" style="border-color: var(--border); background: var(--surface);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold opacity-80 text-center sm:text-left">
-      <p>FLAVOR DROP · Global &amp; Indian Recipe Hub</p>
-      <p>Made for Home Cooks Everywhere 🌶️</p>
+  <!-- Footer (extra bottom padding on mobile for floating dock) -->
+  <footer class="border-t-2 mt-12 pt-6 pb-24 md:pb-8" style="border-color: var(--border); background: var(--surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-extrabold opacity-80 text-center sm:text-left">
+      <p>🌶️ FLAVOR DROP · Global &amp; Indian Kitchen</p>
+      <p>Cook bold, eat happy ✨</p>
     </div>
   </footer>
 
   <script>
     /* =========================================================================
-       1. CONSTANTS, FLAGS, ICON MAPPER & DIET ENGINE
+       1. CONSTANTS, THEMES, MOODS & EXPRESSIVE POSTER GENERATOR
        ========================================================================= */
     const API_BASE = 'https://www.themealdb.com/api/json/v1/1';
     const PAGE_SIZE = 24;
 
-    // Filter out old generic fallback Unsplash URLs if present in recipes.json
+    const THEMES = [
+      { id: 'spice', label: 'Spice Pop', icon: '🌶️' },
+      { id: 'midnight', label: 'Cyber Neon', icon: '⚡' },
+      { id: 'matcha', label: 'Matcha Pop', icon: '🍵' }
+    ];
+
+    const MOODS = [
+      { id: 'all', label: 'All Vibes', icon: '✨' },
+      { id: 'quick', label: '<30m Fast', icon: '⚡' },
+      { id: 'curry', label: 'Curries', icon: '🍛' },
+      { id: 'street', label: 'Street & Snacks', icon: '🥟' },
+      { id: 'rice', label: 'Biryani & Rice', icon: '🍚' },
+      { id: 'sweet', label: 'Sweet Tooth', icon: '🍮' }
+    ];
+
     const GENERIC_FALLBACK_URLS = new Set([
       'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
@@ -425,6 +564,12 @@
         .replace(/'/g, '&#39;');
     }
 
+    function hashString(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+      return Math.abs(h);
+    }
+
     function getDishIcon(title = '', category = '', isVeg = true) {
       const t = `${title} ${category}`.toLowerCase();
       if (/\b(biryani|pulao|rice|khichdi|risotto|fried rice)\b/.test(t)) return '🍚';
@@ -446,18 +591,35 @@
       return isVeg ? '🥘' : '🍖';
     }
 
+    // Expressive Zine-Poster Icon Card (for dishes without a matched photo)
     function renderIconPlaceholderHTML(title, cuisine, category, isVeg, large = false) {
       const icon = getDishIcon(title, category, isVeg);
-      const bg = isVeg
-        ? 'linear-gradient(135deg, #16A34A 0%, #7C3AED 100%)'
-        : 'linear-gradient(135deg, #FF4D2D 0%, #7C3AED 100%)';
+      const h = hashString(`${title}-${cuisine}`);
+      const vegGradients = [
+        'linear-gradient(135deg, #059669 0%, #65A30D 100%)',
+        'linear-gradient(135deg, #0D9488 0%, #2563EB 100%)',
+        'linear-gradient(135deg, #16A34A 0%, #7C3AED 100%)',
+        'linear-gradient(135deg, #CA8A04 0%, #16A34A 100%)'
+      ];
+      const nonVegGradients = [
+        'linear-gradient(135deg, #DC2626 0%, #EA580C 100%)',
+        'linear-gradient(135deg, #E11D48 0%, #7C3AED 100%)',
+        'linear-gradient(135deg, #B91C1C 0%, #D97706 100%)',
+        'linear-gradient(135deg, #9333EA 0%, #FF3B30 100%)'
+      ];
+      const patterns = ['pattern-dots', 'pattern-stripes', 'pattern-grid'];
+      const bg = (isVeg ? vegGradients : nonVegGradients)[h % 4];
+      const pat = patterns[h % 3];
+      const stamp = cuisine === 'Indian' ? 'DESI PICK' : 'WORLD HIT';
+
       return `
-        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center select-none" style="background: ${bg};">
-          <div class="${large ? 'w-24 h-24 text-5xl' : 'w-20 h-20 text-4xl'} rounded-3xl bg-[#FFFDF5] border-2 border-black shadow-[4px_4px_0_#000] flex items-center justify-center">
+        <div class="w-full h-full relative flex flex-col items-center justify-center p-4 text-center select-none overflow-hidden" style="background: ${bg};">
+          <div class="absolute inset-0 ${pat} pointer-events-none"></div>
+          <div class="poster-emoji relative z-10 ${large ? 'w-24 h-24 text-5xl' : 'w-20 h-20 text-4xl'} rounded-3xl bg-[#FFFDF7] border-2 border-black shadow-[4px_4px_0_#000] flex items-center justify-center -rotate-3">
             ${icon}
           </div>
-          <span class="mt-2.5 px-2.5 py-0.5 rounded-full bg-black/45 text-white text-[10px] font-extrabold uppercase tracking-wider">
-            ${escapeHTML(category || cuisine || 'Recipe')}
+          <span class="relative z-10 mt-2.5 px-2.5 py-0.5 rounded-full bg-black/75 text-[#FFB800] text-[10px] font-extrabold uppercase tracking-wider border border-white/25">
+            ${escapeHTML(category || stamp)}
           </span>
         </div>`;
     }
@@ -514,7 +676,7 @@
     }
 
     /* =========================================================================
-       2. CURATED STARTER RECIPES (Verified Matched Photos)
+       2. CURATED STARTER RECIPES
        ========================================================================= */
     const CURATED_RECIPES = [
       {
@@ -575,7 +737,7 @@
       {
         id: 'cur-butter-chicken', source: 'curated', isVeg: false,
         title: 'Old Delhi Butter Chicken (Murgh Makhani)', cuisine: 'Indian', region: 'North India',
-        category: 'Chicken', prepMin: 20, cookMin: 30, servings: 4, calories: 560,
+        category: 'Chicken Curry', prepMin: 20, cookMin: 30, servings: 4, calories: 560,
         image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80',
         youtube: 'https://www.youtube.com/results?search_query=butter+chicken+recipe',
         ingredients: [
@@ -593,7 +755,7 @@
       {
         id: 'cur-hyd-biryani', source: 'curated', isVeg: false,
         title: 'Hyderabadi Chicken Dum Biryani', cuisine: 'Indian', region: 'Hyderabad',
-        category: 'Chicken', prepMin: 30, cookMin: 40, servings: 5, calories: 640,
+        category: 'Biryani', prepMin: 30, cookMin: 40, servings: 5, calories: 640,
         image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80',
         youtube: 'https://www.youtube.com/results?search_query=hyderabadi+chicken+dum+biryani+recipe',
         ingredients: [
@@ -627,7 +789,7 @@
       {
         id: 'cur-birria', source: 'curated', isVeg: false,
         title: 'Crispy Beef Birria Tacos', cuisine: 'Mexican', region: 'Jalisco',
-        category: 'Beef', prepMin: 20, cookMin: 90, servings: 5, calories: 630,
+        category: 'Street Food', prepMin: 20, cookMin: 90, servings: 5, calories: 630,
         image: 'https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=900&q=80',
         youtube: 'https://www.youtube.com/results?search_query=beef+birria+tacos+recipe',
         ingredients: [
@@ -643,7 +805,7 @@
       {
         id: 'cur-pad-thai', source: 'curated', isVeg: true,
         title: 'Crispy Tofu Veg Pad Thai', cuisine: 'Thai', region: 'Bangkok',
-        category: 'Vegetarian', prepMin: 15, cookMin: 12, servings: 2, calories: 490,
+        category: 'Noodles', prepMin: 15, cookMin: 12, servings: 2, calories: 490,
         image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=900&q=80',
         youtube: 'https://www.youtube.com/results?search_query=vegetarian+pad+thai+recipe',
         ingredients: [
@@ -659,13 +821,14 @@
     ];
 
     /* =========================================================================
-       3. STATE & THEME TOGGLE
+       3. STATE & THEME CYCLER
        ========================================================================= */
     const state = {
+      themeIdx: 0,
       areas: [],
       activeCuisine: 'All Cuisines',
       dietFilter: 'all',
-      quickOnly: false,
+      moodFilter: 'all',
       showingFavorites: false,
       searchQuery: '',
       customRecipes: [],
@@ -682,24 +845,32 @@
       cookStepIdx: 0
     };
 
-    function applySavedTheme() {
-      const dark = localStorage.getItem('flavor_drop_theme') === 'dark';
-      document.body.classList.toggle('neon-dark', dark);
-      updateThemeButtons(dark);
-    }
-
-    function toggleTheme() {
-      const dark = !document.body.classList.contains('neon-dark');
-      document.body.classList.toggle('neon-dark', dark);
-      localStorage.setItem('flavor_drop_theme', dark ? 'dark' : 'light');
-      updateThemeButtons(dark);
-    }
-
-    function updateThemeButtons(dark) {
+    function applyThemeByIndex(idx) {
+      state.themeIdx = idx % THEMES.length;
+      const t = THEMES[state.themeIdx];
+      document.body.setAttribute('data-theme', t.id);
+      localStorage.setItem('flavor_drop_theme_v2', t.id);
       const dBtn = document.getElementById('desktopThemeBtn');
       const mBtn = document.getElementById('mobileThemeBtn');
-      if (dBtn) dBtn.innerHTML = dark ? '<span>☀️</span><span>Acid Pop</span>' : '<span>🌙</span><span>Midnight Neon</span>';
-      if (mBtn) mBtn.textContent = dark ? '☀️' : '🌙';
+      if (dBtn) dBtn.innerHTML = `<span>${t.icon}</span><span>${t.label}</span>`;
+      if (mBtn) mBtn.innerHTML = `<span>${t.icon}</span><span>${t.label.split(' ')[0]}</span>`;
+    }
+
+    function applySavedTheme() {
+      const saved = localStorage.getItem('flavor_drop_theme_v2');
+      const idx = THEMES.findIndex(t => t.id === saved);
+      applyThemeByIndex(idx >= 0 ? idx : 0);
+    }
+
+    function cycleTheme() {
+      applyThemeByIndex(state.themeIdx + 1);
+      const t = THEMES[state.themeIdx];
+      showToast(`${t.icon} Vibe switched: ${t.label}`);
+    }
+
+    function focusSearchMobile() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => document.getElementById('searchInput').focus(), 250);
     }
 
     function playTimerChime() {
@@ -737,7 +908,6 @@
         if (Array.isArray(data)) {
           state.customRecipes = data.map((r, i) => {
             const rawImg = (r.image || '').trim();
-            // Reject generic fallback photos so unmatched dishes show a clean icon instead
             const cleanImg = (!rawImg || GENERIC_FALLBACK_URLS.has(rawImg)) ? '' : rawImg;
             return {
               id: String(r.id || `custom-${i}`),
@@ -813,13 +983,14 @@
     }
 
     /* =========================================================================
-       5. INITIALIZATION & CUISINE TABS
+       5. INITIALIZATION, MOOD CHIPS & CUISINE TABS
        ========================================================================= */
     async function initApp() {
       applySavedTheme();
       renderSkeletons(8);
       updateFavUI();
       updateDietFilterButtons();
+      renderMoodChips();
       await loadCustomRecipesJSON();
 
       let fetchedAreas = [];
@@ -850,6 +1021,37 @@
       await selectCuisine('All Cuisines');
     }
 
+    function renderMoodChips() {
+      document.getElementById('moodChips').innerHTML = MOODS.map(m => {
+        const active = state.moodFilter === m.id;
+        return `
+          <button onclick="setMoodFilter('${m.id}')"
+            class="neo-btn shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap"
+            style="${active
+              ? 'background: var(--hot); color: #FFFFFF;'
+              : 'background: var(--surface); color: var(--text);'}">
+            <span>${m.icon}</span><span>${m.label}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function setMoodFilter(id) {
+      state.moodFilter = id;
+      renderMoodChips();
+      applyFiltersAndRender();
+    }
+
+    function matchesMood(r, mood) {
+      if (mood === 'all') return true;
+      if (mood === 'quick') return ((r.prepMin || 15) + (r.cookMin || 25)) <= 30;
+      const blob = `${r.title || ''} ${r.category || ''}`.toLowerCase();
+      if (mood === 'curry') return /\b(curry|masala|dal|daal|korma|sabzi|sabji|paneer|gravy|stew|sambar|rasam|kadhi|chole|rajma)\b/.test(blob);
+      if (mood === 'street') return /\b(street|snack|chaat|pav|vada|samosa|pakora|dhokla|taco|burger|roll|frankie|dosa|idli|tikki|bhel|sandwich)\b/.test(blob);
+      if (mood === 'rice') return /\b(biryani|pulao|rice|khichdi|risotto|fried rice)\b/.test(blob);
+      if (mood === 'sweet') return /\b(dessert|sweet|cake|halwa|kheer|ladoo|laddu|payasam|barfi|burfi|gulab|poli|pudding|cookie|brownie|pie|kulfi|jalebi)\b/.test(blob);
+      return true;
+    }
+
     function renderCuisineTabs() {
       const tabs = [
         { id: 'All Cuisines', label: 'All Cuisines', icon: '🌍' },
@@ -859,12 +1061,10 @@
         const active = !state.showingFavorites && !state.searchQuery && state.activeCuisine === t.id;
         return `
           <button onclick="selectCuisine('${escapeHTML(t.id)}')"
-            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-extrabold transition border-2 ${
-              active
-                ? 'bg-[#C6FF00] text-black border-black shadow-[2px_2px_0_#000]'
-                : 'border-black/25'
-            }"
-            style="${active ? '' : 'background: var(--surface); color: var(--text);'}">
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-extrabold transition border-2"
+            style="${active
+              ? 'background: var(--accent); color: var(--accent-ink); border-color: var(--border); box-shadow: 2.5px 2.5px 0 var(--shadow);'
+              : 'background: var(--surface); color: var(--text); border-color: color-mix(in srgb, var(--border) 30%, transparent);'}">
             <span>${t.icon}</span><span>${escapeHTML(t.label)}</span>
           </button>`;
       }).join('');
@@ -898,7 +1098,7 @@
 
       if (cuisine === 'All Cuisines') {
         titleEl.textContent = '🌍 All World Cuisines';
-        subEl.textContent = `Browse dishes across ${state.areas.length} global & regional cuisines`;
+        subEl.textContent = `Fresh flavors across ${state.areas.length} global & regional kitchens`;
 
         let apiList = [];
         if (state.customRecipes.length < 50) {
@@ -936,7 +1136,7 @@
 
       const flag = AREA_FLAGS[cuisine] || '🍽️';
       titleEl.textContent = `${flag} ${cuisine} Cuisine`;
-      subEl.textContent = `Veg & Non-Veg ${cuisine} specialties`;
+      subEl.textContent = `Handpicked Veg & Non-Veg ${cuisine} dishes`;
 
       const localMatches = [...CURATED_RECIPES, ...state.customRecipes].filter(
         r => (r.cuisine || '').toLowerCase() === cuisine.toLowerCase()
@@ -1002,20 +1202,18 @@
     function applyFiltersAndRender() {
       state.visibleCount = PAGE_SIZE;
       const basePool = state.showingFavorites ? state.favorites : state.rawPool;
-      const afterQuick = state.quickOnly
-        ? basePool.filter(r => ((r.prepMin || 15) + (r.cookMin || 25)) <= 30)
-        : basePool;
+      const afterMood = basePool.filter(r => matchesMood(r, state.moodFilter));
 
-      const vegList = afterQuick.filter(r => r.isVeg);
-      const nonVegList = afterQuick.filter(r => !r.isVeg);
+      const vegList = afterMood.filter(r => r.isVeg);
+      const nonVegList = afterMood.filter(r => !r.isVeg);
 
-      document.getElementById('countAll').textContent = afterQuick.length;
+      document.getElementById('countAll').textContent = afterMood.length;
       document.getElementById('countVeg').textContent = vegList.length;
       document.getElementById('countNonVeg').textContent = nonVegList.length;
       document.getElementById('bannerVegCount').textContent = vegList.length;
       document.getElementById('bannerNonVegCount').textContent = nonVegList.length;
 
-      let filtered = afterQuick;
+      let filtered = afterMood;
       if (state.dietFilter === 'veg') filtered = vegList;
       else if (state.dietFilter === 'nonveg') filtered = nonVegList;
 
@@ -1044,30 +1242,29 @@
         if (!btn) return;
         const active = state.dietFilter === key;
         if (active) {
-          const bg = key === 'veg' ? 'bg-green-600 text-white' : key === 'nonveg' ? 'bg-red-600 text-white' : 'bg-[#C6FF00] text-black border border-black';
-          btn.className = `inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold transition whitespace-nowrap ${bg}`;
+          if (key === 'veg') {
+            btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap bg-green-600 text-white';
+            btn.style = '';
+          } else if (key === 'nonveg') {
+            btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap bg-red-600 text-white';
+            btn.style = '';
+          } else {
+            btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-extrabold transition whitespace-nowrap border border-black';
+            btn.style = 'background: var(--accent); color: var(--accent-ink);';
+          }
         } else {
-          btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap opacity-80';
+          btn.className = 'inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap opacity-75';
+          btn.style = '';
         }
       });
     }
 
-    function toggleQuickFilter() {
-      state.quickOnly = !state.quickOnly;
-      const btn = document.getElementById('quickFilterBtn');
-      btn.style.background = state.quickOnly ? '#FF4D2D' : 'var(--surface)';
-      btn.style.color = state.quickOnly ? '#FFFFFF' : 'var(--text)';
-      applyFiltersAndRender();
-    }
-
     function resetAllFilters() {
       state.dietFilter = 'all';
-      state.quickOnly = false;
+      state.moodFilter = 'all';
       state.showingFavorites = false;
       updateDietFilterButtons();
-      const qBtn = document.getElementById('quickFilterBtn');
-      qBtn.style.background = 'var(--surface)';
-      qBtn.style.color = 'var(--text)';
+      renderMoodChips();
       selectCuisine('All Cuisines');
     }
 
@@ -1077,7 +1274,7 @@
       renderCuisineTabs();
       if (!state.showingFavorites) { selectCuisine(state.activeCuisine); return; }
       document.getElementById('sectionTitle').textContent = '❤️ Your Saved Vault';
-      document.getElementById('sectionSubtitle').textContent = 'Your favorite recipes in one place';
+      document.getElementById('sectionSubtitle').textContent = 'All your bookmarked recipes in one place';
       applyFiltersAndRender();
     }
 
@@ -1085,18 +1282,18 @@
       const pool = state.displayedRecipes.length ? state.displayedRecipes : CURATED_RECIPES;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       if (!pick) return showToast('No matching dishes to spin');
-      showToast(`🎲 ${pick.title}`);
+      showToast(`🎲 Chef picked: ${pick.title}`);
       handleCardClick(pick.id);
     }
 
     /* =========================================================================
-       7. GRID RENDERING (WITH SMART ICON FALLBACK)
+       7. EXPRESSIVE GRID RENDERING
        ========================================================================= */
     function renderSkeletons(count = 8) {
       document.getElementById('emptyState').classList.add('hidden');
       document.getElementById('loadMoreWrap').classList.add('hidden');
       document.getElementById('recipeGrid').innerHTML = Array.from({ length: count }).map(() => `
-        <div class="neo-card rounded-2xl overflow-hidden">
+        <div class="neo-card rounded-3xl overflow-hidden">
           <div class="aspect-[4/3] skeleton"></div>
           <div class="p-4 space-y-2.5">
             <div class="h-3 w-24 rounded skeleton"></div>
@@ -1124,7 +1321,7 @@
 
       const slice = recipes.slice(0, state.visibleCount);
 
-      grid.innerHTML = slice.map(r => {
+      grid.innerHTML = slice.map((r, idx) => {
         const isFav = state.favorites.some(f => f.id === r.id);
         const flag = AREA_FLAGS[r.cuisine] || '🍽️';
         const totalMin = (r.prepMin || 15) + (r.cookMin || 25);
@@ -1132,6 +1329,7 @@
         const safeTitle = escapeHTML(r.title);
         const safeCuisine = escapeHTML(r.cuisine);
         const safeCategory = escapeHTML(r.category || 'Classic');
+        const delay = Math.min((idx % PAGE_SIZE) * 20, 260);
 
         const mediaHTML = r.image
           ? `<img src="${escapeHTML(r.image)}" alt="${safeTitle}" loading="lazy"
@@ -1141,22 +1339,23 @@
           : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.isVeg, false);
 
         return `
-          <article onclick="handleCardClick('${safeId}')" class="neo-card rounded-2xl overflow-hidden cursor-pointer flex flex-col group">
+          <article onclick="handleCardClick('${safeId}')" style="animation-delay: ${delay}ms;"
+            class="neo-card rounded-3xl overflow-hidden cursor-pointer flex flex-col group">
             <div class="relative aspect-[4/3] overflow-hidden border-b-2" style="border-color: var(--border);">
               ${mediaHTML}
               <div class="absolute top-2.5 left-2.5 z-10">${renderDietBadge(r.isVeg)}</div>
-              <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}')"
-                class="absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center"
+              <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}', this)"
+                class="absolute top-2.5 right-2.5 z-10 w-9 h-9 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center active:scale-90 transition"
                 aria-label="Save recipe">
                 <span>${isFav ? '❤️' : '🤍'}</span>
               </button>
               <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-extrabold">
-                <span class="px-2 py-0.5 rounded-lg bg-black text-[#C6FF00] border border-[#C6FF00] truncate max-w-[65%]">${flag} ${safeCuisine}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-black/85 text-white border border-white/25 truncate max-w-[65%]">${flag} ${safeCuisine}</span>
                 <span class="px-2 py-0.5 rounded-lg bg-white text-black border border-black shrink-0">⏱️ ${totalMin}m</span>
               </div>
             </div>
-            <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
-              <div class="text-[11px] font-bold uppercase tracking-wide opacity-65 truncate mb-1">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="text-[11px] font-extrabold uppercase tracking-wide opacity-60 truncate mb-1">
                 ${escapeHTML(r.region && r.region !== r.cuisine ? r.region + ' · ' : '')}${safeCategory}
               </div>
               <h3 class="font-display text-base sm:text-lg font-extrabold leading-snug flex-1">
@@ -1164,7 +1363,8 @@
               </h3>
               <div class="mt-3 pt-2.5 border-t border-black/15 flex items-center justify-between text-xs font-extrabold">
                 <span class="opacity-65">${r.calories ? r.calories + ' kcal' : 'Full Recipe'}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-[#C6FF00] text-black border border-black">COOK →</span>
+                <span class="px-3 py-1 rounded-xl border-2 border-black shadow-[2px_2px_0_#000]"
+                      style="background: var(--accent); color: var(--accent-ink);">COOK →</span>
               </div>
             </div>
           </article>`;
@@ -1256,7 +1456,7 @@
     }
 
     /* =========================================================================
-       9. RECIPE MODAL & COOK MODE (PHONE-OPTIMIZED)
+       9. RECIPE MODAL & COOK MODE
        ========================================================================= */
     async function handleCardClick(id) {
       const local = [...CURATED_RECIPES, ...state.customRecipes, ...state.favorites].find(r => r.id === id);
@@ -1272,9 +1472,9 @@
       document.getElementById('recipeModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       document.getElementById('recipeModalContent').innerHTML = `
-        <div class="p-12 text-center space-y-4">
-          <div class="w-12 h-12 mx-auto rounded-full border-4 border-[#C6FF00] border-t-[#FF4D2D] animate-spin"></div>
-          <p class="font-display text-xl font-extrabold">Loading recipe...</p>
+        <div class="p-14 text-center space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full border-4 border-black border-t-[#FF3B30] animate-spin"></div>
+          <p class="font-display text-xl font-extrabold">Prepping the recipe...</p>
         </div>`;
 
       try {
@@ -1288,7 +1488,7 @@
       } catch (_) {}
 
       closeRecipeModal();
-      showToast('Could not load recipe details.');
+      showToast('Could not open recipe. Try again.');
     }
 
     function openRecipeModalWithData(recipe) {
@@ -1336,55 +1536,57 @@
         : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.isVeg, true);
 
       document.getElementById('recipeModalContent').innerHTML = `
-        <div class="relative h-60 sm:h-80 bg-black border-b-2" style="border-color: var(--border);">
+        <div class="relative h-64 sm:h-80 bg-black border-b-2" style="border-color: var(--border);">
           ${heroMedia}
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
           <div class="no-print absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${renderDietBadge(r.isVeg)}
-              <span class="px-2.5 py-0.5 rounded-lg bg-[#C6FF00] text-black border-2 border-black text-[11px] font-extrabold">${flag} ${safeCuisine}</span>
+              <span class="px-2.5 py-0.5 rounded-lg border-2 border-black text-[11px] font-extrabold"
+                    style="background: var(--accent); color: var(--accent-ink);">${flag} ${safeCuisine}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button onclick="toggleFavoriteActive()" class="w-10 h-10 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0_#000] flex items-center justify-center" aria-label="Favorite">${isFav ? '❤️' : '🤍'}</button>
               <button onclick="window.print()" class="hidden sm:flex w-10 h-10 rounded-xl bg-white text-black border-2 border-black shadow-[2px_2px_0_#000] items-center justify-center" aria-label="Print">🖨️</button>
-              <button onclick="closeRecipeModal()" class="w-10 h-10 rounded-xl bg-[#FF4D2D] text-white border-2 border-black shadow-[2px_2px_0_#000] font-extrabold" aria-label="Close">✕</button>
+              <button onclick="closeRecipeModal()" class="w-10 h-10 rounded-xl text-white border-2 border-black shadow-[2px_2px_0_#000] font-extrabold" style="background: var(--hot);" aria-label="Close">✕</button>
             </div>
           </div>
           <div class="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 text-white">
-            <h2 class="font-display text-xl sm:text-3xl font-extrabold leading-tight">${safeTitle}</h2>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight">${safeTitle}</h2>
             <div class="flex flex-wrap gap-1.5 mt-2 text-[11px] font-extrabold">
-              <span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Prep: ${r.prepMin || 15}m</span>
-              <span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Cook: ${r.cookMin || 25}m</span>
-              ${r.calories ? `<span class="px-2 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">${r.calories} kcal</span>` : ''}
+              <span class="px-2.5 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Prep: ${r.prepMin || 15}m</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">Cook: ${r.cookMin || 25}m</span>
+              ${r.calories ? `<span class="px-2.5 py-0.5 rounded-lg bg-white/20 backdrop-blur-sm">${r.calories} kcal</span>` : ''}
             </div>
           </div>
         </div>
 
-        <div class="no-print px-4 sm:px-8 py-3 border-b-2 flex flex-wrap items-center justify-between gap-2.5" style="background: var(--surface-alt); border-color: var(--border);">
+        <div class="no-print px-4 sm:px-8 py-3.5 border-b-2 flex flex-wrap items-center justify-between gap-2.5" style="background: var(--surface-alt); border-color: var(--border);">
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl neo-box-sm text-xs font-extrabold">
               <span>Servings</span>
-              <button onclick="changeServings(-1)" class="w-7 h-7 rounded bg-black/10 font-black">−</button>
+              <button onclick="changeServings(-1)" class="w-7 h-7 rounded-lg bg-black/10 font-black">−</button>
               <span class="w-5 text-center">${state.servings}</span>
-              <button onclick="changeServings(1)" class="w-7 h-7 rounded bg-black/10 font-black">+</button>
+              <button onclick="changeServings(1)" class="w-7 h-7 rounded-lg bg-black/10 font-black">+</button>
             </div>
             <div class="inline-flex p-0.5 rounded-xl neo-box-sm text-xs font-extrabold">
-              <button onclick="setUnitSystem('metric')" class="px-2.5 py-1.5 rounded-lg ${state.unitSystem === 'metric' ? 'bg-[#C6FF00] text-black' : ''}">Metric</button>
-              <button onclick="setUnitSystem('imperial')" class="px-2.5 py-1.5 rounded-lg ${state.unitSystem === 'imperial' ? 'bg-[#C6FF00] text-black' : ''}">Imperial</button>
+              <button onclick="setUnitSystem('metric')" class="px-2.5 py-1.5 rounded-lg" style="${state.unitSystem === 'metric' ? 'background: var(--accent); color: var(--accent-ink);' : ''}">Metric</button>
+              <button onclick="setUnitSystem('imperial')" class="px-2.5 py-1.5 rounded-lg" style="${state.unitSystem === 'imperial' ? 'background: var(--accent); color: var(--accent-ink);' : ''}">Imperial</button>
             </div>
           </div>
           <div class="flex items-center gap-2 w-full sm:w-auto">
-            ${r.youtube ? `<a href="${escapeHTML(r.youtube)}" target="_blank" rel="noopener noreferrer" class="neo-btn flex-1 sm:flex-none text-center px-3.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold">▶ Video</a>` : ''}
-            <button onclick="openCookMode()" class="neo-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[#C6FF00] text-black text-xs font-extrabold">👨‍🍳 Cook Mode</button>
+            ${r.youtube ? `<a href="${escapeHTML(r.youtube)}" target="_blank" rel="noopener noreferrer" class="neo-btn flex-1 sm:flex-none text-center px-3.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-extrabold">▶ Watch</a>` : ''}
+            <button onclick="openCookMode()" class="neo-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-extrabold"
+                    style="background: var(--accent); color: var(--accent-ink);">👨‍🍳 Cook Mode</button>
           </div>
         </div>
 
-        <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-10">
+        <div class="p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-12">
           <div class="lg:col-span-5">
-            <div class="rounded-2xl p-4 sm:p-5 neo-box-sm" style="background: var(--surface-alt);">
+            <div class="rounded-3xl p-4 sm:p-5 neo-box-sm" style="background: var(--surface-alt);">
               <div class="flex items-center justify-between mb-3">
                 <h3 class="font-display text-lg sm:text-xl font-extrabold">Ingredients</h3>
-                <span class="text-xs font-bold opacity-70">${checked.size}/${r.ingredients.length}</span>
+                <span class="text-xs font-extrabold opacity-70">${checked.size}/${r.ingredients.length}</span>
               </div>
               <ul class="space-y-1.5">
                 ${r.ingredients.map((ing, idx) => {
@@ -1392,9 +1594,10 @@
                   const measure = formatIngredientMeasure(ing, r.servings || 4, state.servings, state.unitSystem);
                   return `
                     <li onclick="toggleIngredientCheck(${idx})" class="flex items-start gap-3 p-2 rounded-xl hover:bg-black/5 cursor-pointer select-none">
-                      <span class="mt-0.5 w-5 h-5 rounded-md border-2 border-black flex items-center justify-center shrink-0 text-xs font-extrabold ${done ? 'bg-[#C6FF00] text-black' : 'bg-white'}">${done ? '✓' : ''}</span>
+                      <span class="mt-0.5 w-5 h-5 rounded-md border-2 border-black flex items-center justify-center shrink-0 text-xs font-extrabold"
+                            style="${done ? 'background: var(--accent); color: var(--accent-ink);' : 'background: #fff;'}">${done ? '✓' : ''}</span>
                       <div class="flex-1 text-sm leading-snug ${done ? 'line-through opacity-50' : ''}">
-                        ${measure ? `<span class="font-extrabold text-[#FF4D2D]">${escapeHTML(measure)} </span>` : ''}
+                        ${measure ? `<span class="font-extrabold" style="color: var(--hot);">${escapeHTML(measure)} </span>` : ''}
                         <span>${escapeHTML(ing.item)}</span>
                       </div>
                     </li>`;
@@ -1415,10 +1618,10 @@
                   : `⏱️ Start ${tMin}m Timer`;
                 return `
                   <li class="flex gap-3 rounded-2xl p-3.5 sm:p-4 neo-box-sm">
-                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#7C3AED] text-white border-2 border-black font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">${i + 1}</span>
+                    <span class="w-8 h-8 rounded-xl bg-[#7C3AED] text-white border-2 border-black font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">${i + 1}</span>
                     <div class="flex-1 space-y-2">
                       <p class="text-sm leading-relaxed pt-0.5">${escapeHTML(text)}</p>
-                      ${tMin ? `<button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})" class="no-print neo-btn px-3 py-1.5 rounded-lg bg-[#C6FF00] text-black text-xs font-extrabold">${timerLabel}</button>` : ''}
+                      ${tMin ? `<button data-timer-btn="${i}" onclick="toggleStepTimer(${i}, ${tMin})" class="no-print neo-btn px-3 py-1.5 rounded-xl text-xs font-extrabold" style="background: var(--accent); color: var(--accent-ink);">${timerLabel}</button>` : ''}
                     </div>
                   </li>`;
               }).join('')}
@@ -1467,24 +1670,24 @@
         : `⏱️ Start ${tMin}m Timer`;
 
       document.getElementById('cookModeOverlay').innerHTML = `
-        <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b-2 border-[#C6FF00]">
+        <div class="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 border-b-2 border-[#FFB800]">
           <div class="min-w-0">
             <h3 class="font-display text-base sm:text-xl font-extrabold truncate">${escapeHTML(r.title)}</h3>
             <p class="text-xs text-zinc-400">Step ${idx + 1} of ${total}</p>
           </div>
-          <button onclick="closeCookMode()" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#FF4D2D] text-white font-extrabold text-xs border-2 border-black">Exit ✕</button>
+          <button onclick="closeCookMode()" class="shrink-0 px-3.5 py-2 rounded-xl bg-[#FF3B30] text-white font-extrabold text-xs border-2 border-black">Exit ✕</button>
         </div>
         <div class="w-full h-2 bg-zinc-800">
-          <div class="h-full bg-[#C6FF00] transition-all" style="width: ${((idx + 1) / total) * 100}%"></div>
+          <div class="h-full bg-[#FFB800] transition-all" style="width: ${((idx + 1) / total) * 100}%"></div>
         </div>
         <div class="flex-1 overflow-y-auto flex flex-col items-center justify-center px-5 py-8 max-w-3xl mx-auto text-center">
-          <span class="px-3.5 py-1 rounded-full bg-[#C6FF00] text-black text-xs font-extrabold uppercase mb-5">Step ${idx + 1}</span>
+          <span class="px-3.5 py-1 rounded-full bg-[#FFB800] text-black text-xs font-extrabold uppercase mb-5">Step ${idx + 1}</span>
           <p class="font-display text-xl sm:text-4xl font-bold leading-relaxed">${escapeHTML(text)}</p>
-          ${tMin ? `<button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})" class="mt-7 px-6 py-3.5 rounded-2xl bg-[#FF4D2D] text-white font-extrabold text-sm sm:text-base border-2 border-[#C6FF00]">${timerLabel}</button>` : ''}
+          ${tMin ? `<button data-timer-btn="${idx}" onclick="toggleStepTimer(${idx}, ${tMin})" class="mt-7 px-6 py-3.5 rounded-2xl bg-[#FF3B30] text-white font-extrabold text-sm sm:text-base border-2 border-[#FFB800]">${timerLabel}</button>` : ''}
         </div>
         <div class="px-4 sm:px-6 py-4 border-t border-zinc-800 grid grid-cols-2 gap-3 max-w-3xl w-full mx-auto">
-          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''} class="py-3.5 rounded-xl bg-zinc-800 disabled:opacity-30 text-sm font-extrabold">← Previous</button>
-          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}" class="py-3.5 rounded-xl bg-[#C6FF00] text-black text-sm font-extrabold">${idx === total - 1 ? 'Finish 🎉' : 'Next →'}</button>
+          <button onclick="navCookStep(-1)" ${idx === 0 ? 'disabled' : ''} class="py-3.5 rounded-2xl bg-zinc-800 disabled:opacity-30 text-sm font-extrabold">← Previous</button>
+          <button onclick="${idx === total - 1 ? 'closeCookMode()' : 'navCookStep(1)'}" class="py-3.5 rounded-2xl bg-[#FFB800] text-black text-sm font-extrabold">${idx === total - 1 ? 'Finish 🎉' : 'Next →'}</button>
         </div>
       `;
     }
@@ -1503,14 +1706,19 @@
       document.getElementById('mobileFavCount').textContent = count;
     }
 
-    function toggleFavoriteById(id) {
+    function toggleFavoriteById(id, btnEl) {
+      if (btnEl) {
+        btnEl.classList.remove('heart-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('heart-pop');
+      }
       const idx = state.favorites.findIndex(f => f.id === id);
       if (idx > -1) {
         state.favorites.splice(idx, 1);
         showToast('Removed from Saved');
       } else {
         const found = state.displayedRecipes.find(r => r.id === id) || state.mealCache[id];
-        if (found) { state.favorites.push(found); showToast('❤️ Saved!'); }
+        if (found) { state.favorites.push(found); showToast('❤️ Saved to Vault!'); }
       }
       saveFavorites();
       applyFiltersAndRender();
@@ -1520,7 +1728,7 @@
       if (!state.activeRecipe) return;
       const idx = state.favorites.findIndex(f => f.id === state.activeRecipe.id);
       if (idx > -1) { state.favorites.splice(idx, 1); showToast('Removed from Saved'); }
-      else { state.favorites.push(state.activeRecipe); showToast('❤️ Saved!'); }
+      else { state.favorites.push(state.activeRecipe); showToast('❤️ Saved to Vault!'); }
       saveFavorites();
       renderRecipeModal();
       applyFiltersAndRender();
