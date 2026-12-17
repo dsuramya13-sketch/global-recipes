@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" id="metaThemeColor" content="#F7F7F9" />
+  <meta name="theme-color" id="metaThemeColor" content="#FBF9F6" />
   <title>FlavorDrop — Global &amp; Indian Recipe Stories</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,12 +21,12 @@
             sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
           },
           colors: {
-            accent: '#FF5A1F',
-            accentHover: '#E54810',
-            bgLight: '#F7F7F9',
+            accent: '#FF4F1F',
+            accentHover: '#E53E10',
+            bgLight: '#FBF9F6',
             surfaceLight: '#FFFFFF',
-            bgDark: '#09090B',
-            surfaceDark: '#131317',
+            bgDark: '#07070A',
+            surfaceDark: '#121217',
           }
         }
       }
@@ -37,15 +37,52 @@
     html { color-scheme: light; }
     html.dark { color-scheme: dark; }
     html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; transition: background-color 0.28s ease, color 0.28s ease; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 
+    /* Soft New-Gen Ambient Aura */
+    .ambient-aura {
+      background:
+        radial-gradient(600px circle at 12% 8%, rgba(255, 79, 31, 0.13), transparent 55%),
+        radial-gradient(540px circle at 88% 12%, rgba(124, 58, 237, 0.11), transparent 55%),
+        radial-gradient(480px circle at 50% 0%, rgba(244, 63, 94, 0.08), transparent 60%);
+    }
+    .dark .ambient-aura {
+      background:
+        radial-gradient(620px circle at 12% 8%, rgba(255, 79, 31, 0.18), transparent 55%),
+        radial-gradient(560px circle at 88% 12%, rgba(139, 92, 246, 0.18), transparent 55%),
+        radial-gradient(500px circle at 50% 0%, rgba(244, 63, 94, 0.12), transparent 60%);
+    }
+
+    /* Glass Header & Elevated New-Gen Cards */
+    .glass-bar {
+      background: rgba(251, 249, 246, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+    .dark .glass-bar {
+      background: rgba(7, 7, 10, 0.78);
+    }
+
+    .chef-pick-btn {
+      background: linear-gradient(135deg, #FF4F1F 0%, #F43F5E 55%, #8B5CF6 100%);
+      background-size: 160% 160%;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background-position 0.35s ease;
+    }
+    .chef-pick-btn:hover {
+      background-position: 100% 50%;
+      box-shadow: 0 10px 24px -6px rgba(244, 63, 94, 0.45);
+    }
+    .chef-pick-btn:active {
+      transform: scale(0.96);
+    }
+
     /* Story Avatar Ring */
     .story-ring {
       padding: 2.5px;
-      background: linear-gradient(135deg, #FF5A1F 0%, #EC4899 52%, #7C3AED 100%);
+      background: linear-gradient(135deg, #FF4F1F 0%, #F43F5E 50%, #8B5CF6 100%);
     }
     .story-ring-seen {
       padding: 2.5px;
@@ -56,15 +93,25 @@
     }
 
     .ng-card {
-      transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease, border-color 0.28s ease;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px -6px rgba(17, 17, 20, 0.05);
+      transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .dark .ng-card {
+      background: rgba(18, 18, 23, 0.86);
+      box-shadow: 0 4px 22px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     @media (hover: hover) {
       .ng-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 22px 38px -14px rgba(0, 0, 0, 0.12);
+        transform: translateY(-6px);
+        box-shadow: 0 24px 42px -14px rgba(17, 17, 20, 0.13);
+        border-color: rgba(255, 79, 31, 0.35);
       }
       .dark .ng-card:hover {
-        box-shadow: 0 22px 38px -14px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 24px 44px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 79, 31, 0.45);
       }
     }
 
@@ -94,68 +141,72 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased bg-bgLight text-zinc-900 dark:bg-bgDark dark:text-zinc-100 selection:bg-accent/20 selection:text-accent">
 
-  <!-- Subtle Ambient Top Glow -->
-  <div class="fixed inset-x-0 top-0 h-80 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-    <div class="mx-auto max-w-4xl h-full opacity-35 dark:opacity-20 blur-3xl"
-         style="background: radial-gradient(circle at 25% 20%, #FF5A1F 0%, transparent 45%), radial-gradient(circle at 75% 15%, #7C3AED 0%, transparent 45%);"></div>
-  </div>
+  <!-- Subtle New-Gen Ambient Aura -->
+  <div class="fixed inset-0 pointer-events-none -z-10 ambient-aura" aria-hidden="true"></div>
 
-  <!-- Sleek Glass Header -->
-  <header class="sticky top-0 z-30 bg-bgLight/80 dark:bg-bgDark/80 backdrop-blur-xl border-b border-zinc-200/80 dark:border-zinc-800/80">
+  <!-- Sleek Frosted Glass Header -->
+  <header class="sticky top-0 z-30 glass-bar border-b border-zinc-200/70 dark:border-white/[0.08]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <!-- Row 1: FlavorDrop Brand + Search + Actions -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div class="flex items-center justify-between gap-2">
           <button onclick="selectCuisine('All Cuisines')" class="flex items-center gap-2.5 text-left group min-w-0">
-            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-accent to-pink-600 text-white flex items-center justify-center shadow-md shadow-accent/25 group-hover:scale-105 transition shrink-0">
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-accent via-rose-500 to-violet-600 text-white flex items-center justify-center shadow-md shadow-rose-500/25 group-hover:scale-105 transition shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 2.5-4 5-4 8.5a4 4 0 008 0C16 8 13.5 5.5 12 3z" />
               </svg>
             </div>
             <div class="min-w-0">
               <h1 class="font-display text-xl font-extrabold tracking-tight leading-none truncate">
-                Flavor<span class="text-accent">Drop</span>
+                Flavor<span class="bg-gradient-to-r from-accent via-rose-500 to-violet-500 bg-clip-text text-transparent">Drop</span>
               </h1>
               <p id="brandTagline" class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">Recipes &amp; Food Stories</p>
             </div>
           </button>
 
-          <!-- Mobile Actions -->
+          <!-- Mobile Actions (Theme + Lang + Saved) -->
           <div class="flex lg:hidden items-center gap-1.5 shrink-0">
-            <button onclick="toggleTheme()" id="mobileThemeBtn" class="w-8 h-8 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-zinc-800 text-xs flex items-center justify-center" aria-label="Toggle theme">🌙</button>
+            <button onclick="toggleTheme()" id="mobileThemeBtn" class="w-8 h-8 rounded-full bg-white/90 dark:bg-surfaceDark border border-zinc-200/80 dark:border-zinc-800 text-xs flex items-center justify-center shadow-sm" aria-label="Toggle theme">🌙</button>
             <div class="inline-flex bg-zinc-200/70 dark:bg-zinc-800/80 p-0.5 rounded-full text-[11px] font-semibold">
               <button onclick="setLanguage('en')" data-lang-btn="en" class="px-2 py-1 rounded-full transition">EN</button>
               <button onclick="setLanguage('hi')" data-lang-btn="hi" class="px-2 py-1 rounded-full transition">हिंदी</button>
             </div>
-            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-zinc-800 text-xs font-semibold" aria-label="Saved">
-              <span class="text-accent">♥</span><span id="mobileFavCount">0</span>
+            <button onclick="toggleFavoritesTab()" id="mobileFavBtn" class="inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-white/90 dark:bg-surfaceDark border border-zinc-200/80 dark:border-zinc-800 text-xs font-semibold shadow-sm" aria-label="Saved">
+              <span class="text-rose-500">♥</span><span id="mobileFavCount">0</span>
             </button>
           </div>
         </div>
 
-        <!-- Search Pill (16px on mobile to prevent iOS auto-zoom) -->
-        <div class="flex-1 lg:max-w-md relative">
-          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
-          </svg>
-          <input id="searchInput" type="search" enterkeyhint="search"
-            placeholder="Search Butter Chicken, Paneer, Biryani, Sabudana..."
-            class="w-full pl-10 pr-9 py-2 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-zinc-800 text-base sm:text-sm placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition" />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 text-xs p-1" aria-label="Clear search">✕</button>
+        <!-- Search Pill + Prominent Mobile Chef's Pick Button -->
+        <div class="flex items-center gap-2 flex-1 lg:max-w-md">
+          <div class="flex-1 relative">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input id="searchInput" type="search" enterkeyhint="search"
+              placeholder="Search Butter Chicken, Paneer, Biryani, Sabudana..."
+              class="w-full pl-10 pr-9 py-2 rounded-full bg-white/90 dark:bg-surfaceDark border border-zinc-200/80 dark:border-zinc-800 text-base sm:text-sm placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition shadow-sm" />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 text-xs p-1" aria-label="Clear search">✕</button>
+          </div>
+          <!-- Mobile Chef's Pick Pill (Always visible on phone!) -->
+          <button onclick="openSurpriseRecipe()" id="mobileSurpriseBtn"
+            class="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full chef-pick-btn text-white text-xs font-bold shadow-md shadow-rose-500/25 whitespace-nowrap">
+            <span>✨</span><span id="mobileSurpriseLabel">Chef's Pick</span>
+          </button>
         </div>
 
-        <!-- Desktop Actions -->
+        <!-- Desktop Actions (Theme + Lang + Chef's Pick + Saved) -->
         <div class="hidden lg:flex items-center gap-2 shrink-0">
-          <button onclick="toggleTheme()" id="desktopThemeBtn" class="w-9 h-9 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-sm flex items-center justify-center transition" title="Toggle Dark Mode">🌙</button>
+          <button onclick="toggleTheme()" id="desktopThemeBtn" class="w-9 h-9 rounded-full bg-white/90 dark:bg-surfaceDark border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-sm flex items-center justify-center transition shadow-sm" title="Toggle Dark Mode">🌙</button>
           <div class="inline-flex bg-zinc-200/70 dark:bg-zinc-800/80 p-0.5 rounded-full text-xs font-semibold">
             <button onclick="setLanguage('en')" data-lang-btn="en" class="px-3 py-1.5 rounded-full transition">EN</button>
             <button onclick="setLanguage('hi')" data-lang-btn="hi" class="px-3 py-1.5 rounded-full transition">हिंदी</button>
           </div>
-          <button onclick="openSurpriseRecipe()" class="px-4 py-2 rounded-full bg-accent hover:bg-accentHover text-white text-xs font-semibold shadow-sm shadow-accent/25 transition">
-            <span id="surpriseLabel">Chef's Pick</span>
+          <button onclick="openSurpriseRecipe()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full chef-pick-btn text-white text-xs font-bold shadow-md shadow-rose-500/25">
+            <span>✨</span><span id="surpriseLabel">Chef's Pick</span>
           </button>
-          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white dark:bg-surfaceDark border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-xs font-semibold transition">
-            <span class="text-accent">♥</span><span id="favLabel">Saved</span>
+          <button onclick="toggleFavoritesTab()" id="desktopFavBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/90 dark:bg-surfaceDark border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 text-xs font-semibold transition shadow-sm">
+            <span class="text-rose-500">♥</span><span id="favLabel">Saved</span>
             <span id="desktopFavCount" class="text-zinc-400">0</span>
           </button>
         </div>
@@ -862,7 +913,7 @@
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
       const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) metaTheme.setAttribute('content', dark ? '#09090B' : '#F7F7F9');
+      if (metaTheme) metaTheme.setAttribute('content', dark ? '#07070A' : '#FBF9F6');
       const icon = dark ? '☀️' : '🌙';
       const d = document.getElementById('desktopThemeBtn');
       const m = document.getElementById('mobileThemeBtn');
@@ -882,6 +933,8 @@
       document.getElementById('brandTagline').textContent = t('brandTagline');
       document.getElementById('searchInput').placeholder = t('searchPlaceholder');
       document.getElementById('surpriseLabel').textContent = t('surprise');
+      const mSurp = document.getElementById('mobileSurpriseLabel');
+      if (mSurp) mSurp.textContent = t('surprise');
       document.getElementById('favLabel').textContent = t('favorites');
       document.getElementById('labelDietAll').textContent = t('all');
       document.getElementById('labelDietVeg').textContent = t('veg');
@@ -1458,24 +1511,25 @@
           : renderIconPlaceholderHTML(r.title, r.cuisine, r.category, r.diet, false);
 
         return `
-          <article onclick="handleCardClick('${safeId}')" class="group ng-card bg-white dark:bg-surfaceDark rounded-3xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden cursor-pointer flex flex-col">
+          <article onclick="handleCardClick('${safeId}')" class="group ng-card rounded-3xl border border-zinc-200/75 dark:border-white/[0.08] overflow-hidden cursor-pointer flex flex-col">
             <div class="relative aspect-[4/3] overflow-hidden bg-zinc-100 dark:bg-zinc-900">
               ${mediaHTML}
+              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/55 to-transparent pointer-events-none"></div>
               <div class="absolute top-3 left-3 z-10">${renderDietBadge(r.diet)}</div>
               <button onclick="event.stopPropagation(); toggleFavoriteById('${safeId}')" aria-label="Save recipe"
-                class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 text-zinc-900 backdrop-blur-sm flex items-center justify-center text-sm shadow-sm hover:scale-105 transition">
-                <span class="${isFav ? 'text-accent' : ''}">${isFav ? '♥' : '♡'}</span>
+                class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 text-zinc-900 backdrop-blur-md flex items-center justify-center text-sm shadow-sm hover:scale-110 transition">
+                <span class="${isFav ? 'text-rose-500' : ''}">${isFav ? '♥' : '♡'}</span>
               </button>
+              <div class="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between text-[11px] font-semibold text-white">
+                <span class="px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 truncate max-w-[60%]">${safeCuisine}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15 shrink-0">${totalMin}m${viewsStr ? ` · ${viewsStr}` : ''}</span>
+              </div>
             </div>
             <div class="p-4 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-zinc-400 mb-1.5">
-                <span class="uppercase tracking-wider truncate">${safeCuisine}</span>
-                <span class="shrink-0">${totalMin}m${viewsStr ? ` · ${viewsStr}` : ''}</span>
-              </div>
               <h3 data-card-title="${safeId}" class="font-display text-lg font-bold group-hover:text-accent transition leading-snug flex-1">${safeTitle}</h3>
-              <div class="mt-3 pt-2.5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-xs">
-                <span class="text-zinc-400 truncate max-w-[60%]">${safeCategory}</span>
-                <span class="font-bold text-accent">${t('cookCta')}</span>
+              <div class="mt-3 pt-2.5 border-t border-zinc-200/60 dark:border-white/[0.07] flex items-center justify-between text-xs">
+                <span class="text-zinc-500 dark:text-zinc-400 truncate max-w-[60%]">${safeCategory}</span>
+                <span class="font-bold bg-gradient-to-r from-accent to-rose-500 bg-clip-text text-transparent">${t('cookCta')}</span>
               </div>
             </div>
           </article>`;
