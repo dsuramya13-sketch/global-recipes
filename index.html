@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" id="metaThemeColor" content="#F7F7F9" />
   <title>FlavorDrop — Global &amp; Indian Recipe Stories</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,6 +34,8 @@
   </script>
 
   <style>
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
     html, body { max-width: 100%; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
     body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
 
@@ -856,6 +860,9 @@
     function applySavedTheme() {
       const dark = localStorage.getItem('flavordrop_dark') === '1';
       document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', dark ? '#09090B' : '#F7F7F9');
       const icon = dark ? '☀️' : '🌙';
       const d = document.getElementById('desktopThemeBtn');
       const m = document.getElementById('mobileThemeBtn');
