@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "recipes.json"
 
-HEADERS = {"User-Agent": "GlobalRecipeHubUpdater/3.0"}
+HEADERS = {"User-Agent": "GlobalRecipeHubUpdater/3.1"}
 
 INDIAN_CSV_MIRRORS = [
     "https://raw.githubusercontent.com/sunn-e/dumy-dataset/main/IndianFoodDatasetCSV.csv",
@@ -19,7 +19,6 @@ INDIAN_CSV_MIRRORS = [
     "https://raw.githubusercontent.com/RIT-INDIA/Recipe-Suggestion-App-/main/IndianFoodDatasetCSV.csv",
 ]
 
-# World cuisines present in the CSV that should stay in their own cuisine tab
 WORLD_CUISINE_MAP = {
     "italian": "Italian",
     "mexican": "Mexican",
@@ -53,21 +52,6 @@ NON_VEG_KEYWORDS = [
     "meatball", "mince", "keema", "kheema", "egg", "eggs", "omelette", "frittata",
     "oyster sauce", "fish sauce", "worcestershire", "gelatin", "chicken stock", "beef stock",
 ]
-
-FALLBACK_IMAGES = {
-    "veg": [
-        "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80",
-    ],
-    "nonveg": [
-        "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=900&q=80",
-    ],
-}
 
 
 def fetch_text(url: str) -> str:
@@ -173,7 +157,10 @@ def fetch_full_csv_dataset():
             continue
 
         raw_ings = (row.get("TranslatedIngredients") or row.get("Ingredients") or "").strip()
-        ingredients = [{"amount": None, "unit": "", "rawMeasure": "", "item": p.strip()} for p in raw_ings.split(",") if p.strip()]
+        ingredients = [
+            {"amount": None, "unit": "", "rawMeasure": "", "item": p.strip()}
+            for p in raw_ings.split(",") if p.strip()
+        ]
         steps = extract_steps((row.get("TranslatedInstructions") or row.get("Instructions") or "").strip())
         if not ingredients or not steps:
             continue
@@ -183,10 +170,10 @@ def fetch_full_csv_dataset():
         course = (row.get("Course") or "Main").strip()
         is_veg = classify_veg(title, diet_str, ingredients, set())
 
+        # Keep only real dish-specific image URLs; leave empty so UI shows smart dish icon
         img = (row.get("image-url") or row.get("Image-URL") or "").strip()
-        if not img:
-            pool = FALLBACK_IMAGES["veg" if is_veg else "nonveg"]
-            img = pool[idx % len(pool)]
+        if not img.startswith("http"):
+            img = ""
 
         recipes.append({
             "id": f"csv-{row.get('Srno') or idx}",
@@ -252,8 +239,8 @@ def fetch_themealdb():
                 "cookMin": 25,
                 "servings": 4,
                 "calories": 390 if is_veg else 520,
-                "image": meal.get("strMealThumb") or "",
-                "youtube": meal.get("strYoutube") or "",
+                "image": (meal.get("strMealThumb") or "").strip(),
+                "youtube": (meal.get("strYoutube") or "").strip(),
                 "ingredients": ingredients,
                 "steps": extract_steps(meal.get("strInstructions") or ""),
             })
@@ -269,7 +256,10 @@ def fetch_dummyjson():
         return recipes
 
     for r in data.get("recipes") or []:
-        ingredients = [{"amount": None, "unit": "", "rawMeasure": "", "item": str(i).strip()} for i in (r.get("ingredients") or [])]
+        ingredients = [
+            {"amount": None, "unit": "", "rawMeasure": "", "item": str(i).strip()}
+            for i in (r.get("ingredients") or [])
+        ]
         steps = []
         for s in r.get("instructions") or []:
             tm = re.search(r"\b(\d{1,2})\s*(?:min|mins|minute|minutes)\b", s, re.I)
@@ -291,7 +281,7 @@ def fetch_dummyjson():
             "cookMin": r.get("cookTimeMinutes") or 25,
             "servings": r.get("servings") or 4,
             "calories": r.get("caloriesPerServing") or (380 if is_veg else 510),
-            "image": r.get("image") or "",
+            "image": (r.get("image") or "").strip(),
             "youtube": f"https://www.youtube.com/results?search_query={urllib.request.quote(title + ' recipe')}",
             "ingredients": ingredients,
             "steps": steps,
@@ -320,7 +310,6 @@ def main():
             merged[key] = rec
 
     final_list = sorted(merged.values(), key=lambda r: (r.get("cuisine", ""), r.get("title", "")))
-    # Minified JSON keeps file size ~30% smaller for fast GitHub Pages loading
     OUTPUT_FILE.write_text(json.dumps(final_list, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(f"Saved {len(final_list)} total recipes across all cuisines to {OUTPUT_FILE.name}")
 
